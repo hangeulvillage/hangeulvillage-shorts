@@ -1,0 +1,242 @@
+{
+ "id": "deadline-top5-1130",
+ "format": "ranking",
+ "program": "마감 임박 지원금 TOP 4 (11월 30일 기준)",
+ "short_name": "마감 임박 TOP 4",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 24 % 3] = target",
+ "structure": "viral",
+ "style": "ember",
+ "headline": [
+  "어르신·대학생·수급 가구",
+  "마감 임박 {TOP 4}"
+ ],
+ "headline_type": "closing",
+ "rank_by": "마감 임박순 · 11월 30일 기준",
+ "publish_date": "2026-11-30",
+ "deadline": "2026-12-11",
+ "items": [
+  {
+   "rank": 1,
+   "name": "농식품바우처",
+   "who": "생계급여 가구 (임산부·아이·청년)",
+   "amount": "월 4만 ~ 18만 7천 원",
+   "deadline": "2026-12-11",
+   "apply": "주민센터 · 전화 · 온라인"
+  },
+  {
+   "rank": 2,
+   "name": "노인일자리",
+   "who": "60세 이상 (사업별 다름)",
+   "amount": "내년 118만 개 모집",
+   "deadline": "2026-12-24",
+   "apply": "행정복지센터 · 수행기관 · 온라인"
+  },
+  {
+   "rank": 3,
+   "name": "에너지바우처",
+   "who": "수급 가구 (어르신·영유아·장애인 등)",
+   "amount": "연 최대 701,300원",
+   "deadline": "2026-12-31",
+   "apply": "읍·면·동 행정복지센터"
+  },
+  {
+   "rank": 4,
+   "name": "국가장학금 1차",
+   "who": "대학생 (재학·신입·편입·복학 등)",
+   "amount": "소득 구간별 등록금 지원",
+   "deadline": "2027-01-07",
+   "apply": "한국장학재단 누리집·앱"
+  }
+ ],
+ "beats": {
+  "hook": [
+   {
+    "say": "마감이 다가오는 지원금 네 개, 마감 순서대로 정리했어요.",
+    "cap": "마감 임박 지원금 TOP 4"
+   },
+   {
+    "say": "일 위는 마지막에 공개할게요.",
+    "cap": "1위는 마지막에 공개"
+   }
+  ],
+  "items": [
+   {
+    "rank": 3,
+    "say": "삼 위, 에너지바우처. 어르신이나 영유아가 있는 수급 가구, 연 최대 칠십만 천삼백 원이고 올해 마지막 날까지 신청해요.",
+    "cap": "3위 에너지바우처 · 연 최대 701,300원 · 12/31 마감"
+   },
+   {
+    "rank": 2,
+    "say": "이 위, 노인일자리. 내년 일자리 백십팔만 개, 사업에 따라 육십 세 이상이면 신청하고 십이월 이십사 일 마감이에요.",
+    "cap": "2위 노인일자리 · 118만 개 모집 · 12/24 마감"
+   },
+   {
+    "rank": 4,
+    "say": "사 위, 국가장학금 일차. 대학생은 내년 일월 칠 일 저녁 여섯 시까지 신청해요.",
+    "cap": "4위 국가장학금 1차 · 1/7 18시 마감"
+   },
+   {
+    "rank": 1,
+    "say": "대망의 일 위, 농식품바우처. 생계급여 가구에 아이나 청년이 있으면 매달 최대 십팔만 칠천 원, 십이월 십일 일 마감이에요.",
+    "cap": "1위 농식품바우처 · 월 최대 18만 7천 원 · 12/11 마감"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "1위 농식품바우처": "생계급여(기준 중위소득 32%이하) 수급가구 중 임산부·영유아·아동·청년 포함가구. 가구원 수별 월 40,000원(1인) ~ 187,000원(10인 이상). 신청기간 2025년 12월 22일 ~ 2026년 12월 11일, 주소지 읍면동 행정복지센터 방문·고객지원센터 전화(1551-0857)·온라인. 일부 기초지자체 미추진",
+  "2위 노인일자리": "2027년 노인 일자리 및 사회활동 지원사업 참여자 모집 11월 27일(금)부터 12월 24일(목)까지(지방정부 여건에 따라 모집 시기 상이). 역대 최대 118만 개 제공 예정. 노인공익활동사업은 기초연금 수급 65세 이상, 노인역량활용사업 65세 이상(일부 60세 이상), 공동체사업단 60세 이상. 행정복지센터·시니어클럽·노인복지관·대한노인회 등 수행기관 방문 또는 온라인 '노인일자리 여기'. 상담 1544-3388",
+  "3위 에너지바우처": "생계·의료·주거·교육급여 수급자 중 노인·영유아·장애인·임산부·중증질환자·한부모·소년소녀가정·다자녀 세대. 2026년도 총액 1인 세대 295,200원 ~ 4인 이상 세대 701,300원(월별 금액 아님). 신청기간 2026년 6월 15일 ~ 2026년 12월 31일, 읍·면·동 행정복지센터",
+  "4위 국가장학금 1차": "2027년 1학기 1차 학생 신청 '26. 11. 24.(화) 9시 ~ '27. 1. 7.(목) 18시. 재학생·신입생·편입생·재입학생·복학생 등 모든 학적. 재학생은 1차 신청이 원칙. 지원 금액은 학자금 지원구간에 따라 결정. 한국장학재단 누리집·앱, 콜센터 1599-2000",
+  "신청": "농식품바우처 행정복지센터·1551-0857·온라인(12.11까지) · 노인일자리 행정복지센터·수행기관·노인일자리 여기(12.24까지) · 에너지바우처 행정복지센터(12.31까지) · 국가장학금 한국장학재단 누리집·앱(1.7 18시까지)"
+ },
+ "evidence": [
+  {
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21508",
+   "quote": "가. 학생 신청: '26. 11. 24.(화) 9시 ~ '27. 1. 7.(목) 18시까지",
+   "snapshot": "radar/evidence/deadline-top5-1130/4.txt"
+  },
+  {
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21508",
+   "quote": "콜센터 1599-2000",
+   "snapshot": "radar/evidence/deadline-top5-1130/4.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "총액 295,200원\n(40,700원) 407,500원\n(58,800원) 532,700원\n(75,800원) 701,300원",
+   "snapshot": "radar/evidence/deadline-top5-1130/5.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "- (신청기간) 2026년 6월 15일 ~ 2026년 12월 31일",
+   "snapshot": "radar/evidence/deadline-top5-1130/5.txt"
+  },
+  {
+   "url": "https://www.foodvoucher.go.kr/view/fm/vucintro/sprtCn",
+   "quote": "생계급여(기준 중위소득 32%이하) 수급가구 중 임산부·영유아·아동·청년 포함가구",
+   "snapshot": "radar/evidence/deadline-top5-1130/6.txt"
+  },
+  {
+   "url": "https://www.foodvoucher.go.kr/view/fm/vucintro/sprtCn",
+   "quote": "지원금액\t40,000원\t65,000원\t83,000원\t100,000원\t116,000원\t131,000원\t145,000원\t159,000원\t173,000원\t187,000원",
+   "snapshot": "radar/evidence/deadline-top5-1130/6.txt"
+  },
+  {
+   "url": "https://www.foodvoucher.go.kr/view/fm/vucintro/sprtCn",
+   "quote": "가구원 수\t1인\t2인\t3인\t4인\t5인\t6인\t7인\t8인\t9인\t10인 이상",
+   "snapshot": "radar/evidence/deadline-top5-1130/6.txt"
+  },
+  {
+   "url": "https://www.foodvoucher.go.kr/view/fm/vucaply/vucOfLnAply",
+   "quote": "2025년 12월 22일 부터 2026년 12월 11일 까지",
+   "snapshot": "radar/evidence/deadline-top5-1130/7.txt"
+  },
+  {
+   "url": "https://www.foodvoucher.go.kr/view/fm/vucaply/vucOfLnAply",
+   "quote": "전화신청 고객지원센터 (1551-0857)",
+   "snapshot": "radar/evidence/deadline-top5-1130/7.txt"
+  },
+  {
+   "url": "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21508",
+   "quote": "2027년 1학기 국가장학금 1차 신청 일정 및 신청매뉴얼 안내",
+   "snapshot": "radar/evidence/deadline-top5-1130/4.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "2) 위 금액은 2026년도 총 지원금액으로 월별 지원금액이 아님",
+   "snapshot": "radar/evidence/deadline-top5-1130/5.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "보건복지부(장관 정은경)는 11월 27일(금)부터 12월 24일(목)까지 2027년 노인 일자리 및 사회활동 지원사업(노인공익활동사업, 노인역량활용사업, 공동체사업단) 참여자를 모집한다고 밝혔다.",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "* 지방정부 여건에 따라 기간 중 모집 시기 등은 상이할 수 있음",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "역대 최대인 118만 개의 노인일자리를 제공할 예정이다.",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "노인공익활동사업은 기초연금을 수급하는 65세 이상 어르신이면 신청 가능하고, 노인역량활용사업은 65세 이상(일부 사업 60세 이상), 공동체사업단은 60세 이상이면 누구나 신청할 수 있다.",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "노인일자리 상담 대표 전화(☏1544-3388)로 문의하면",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "일자리 신청은 주소지 시군구 내의 가까운 행정복지센터(구, 동사무소), 시니어클럽, 노인복지관, 대한노인회 등 노인일자리사업 수행기관에서 가능하고, 온라인 신청은 ‘노인일자리 여기’(www.seniorro.or.kr)를 통해 가능하다.",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+   "quote": "참여자 선정은 소득 수준, 활동 역량 및 경력 등 선발기준*에 따라 점수가 높은 순으로 선발되며, 최종 선발 여부는 접수한 기관에서 올해 12월 중순부터 2027년 1월 초에 개별 통보할 예정이다.",
+   "snapshot": "radar/evidence/deadline-top5-1130/8.txt"
+  }
+ ],
+ "source": "각 기관 공식 누리집 (11.29 확인)",
+ "source_urls": [
+  "https://www.foodvoucher.go.kr/view/fm/vucaply/vucOfLnAply",
+  "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1492669",
+  "https://www.energyv.or.kr/info/support_info.do",
+  "https://www.kosaf.go.kr/ko/notice.do?mode=view&searchStr=&searchType=&page=1&ctgrId1=&ctgrId2=&seqNo=21508"
+ ],
+ "verified": {
+  "at": "2026-11-29",
+  "official_page_opened": true,
+  "notes": "모두 이번 실행(11/29 18시대)에서 공식 페이지를 Chrome으로 다시 열어 핵심 문장을 확인. 농식품바우처 foodvoucher sprtCn(생계급여 32% 이하 수급가구 중 임산부·영유아·아동·청년 포함, 월 40,000~187,000원)·vucOfLnAply(신청 2025.12.22~2026.12.11, 1551-0857) — 본문 그대로, 11/22 스냅샷 사용. 노인일자리 보건복지부 보도자료 1492669(11/27~12/24, 118만 개, 65세/60세 조건, 1544-3388) — 6개 문장 모두 재확인, 11/26 스냅샷 사용. 에너지바우처 energyv support_info(신청 2026.6.15~12.31, 295,200~701,300원, 연간 총액) — 재확인, 11/22 스냅샷 사용. 국가장학금 kosaf 21508(11/24 9시~1/7 18시, 1599-2000) — 재확인, 11/21 스냅샷 사용. 근로장려금 기한 후 신청(12/1)은 게시일+3일 규칙에 걸려 제외, 5번째 항목은 찾지 못해 TOP 4."
+ },
+ "tags": [
+  "지원금",
+  "마감임박",
+  "농식품바우처",
+  "노인일자리",
+  "에너지바우처",
+  "국가장학금"
+ ],
+ "title": "12/11 마감 1위부터, 놓치면 끝나는 지원금 TOP 4",
+ "title_pattern": "countdown",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "12월 넘기면 못 받는 지원금 TOP 4"
+  },
+  {
+   "pattern": "surprise",
+   "title": "아직 신청 안 끝났어요, 마감 임박 지원금 TOP 4"
+  },
+  {
+   "pattern": "question",
+   "title": "이 지원금 신청하셨어요? 12월 마감 TOP 4"
+  },
+  {
+   "pattern": "countdown",
+   "title": "12/11 마감 1위부터, 놓치면 끝나는 지원금 TOP 4"
+  },
+  {
+   "pattern": "check",
+   "title": "어르신·대학생·수급 가구 확인, 마감 임박 TOP 4"
+  }
+ ],
+ "hook_line": "1위는 12월 11일 마감",
+ "intro_s": 1.2
+}
