@@ -1,0 +1,193 @@
+{
+ "id": "seoul-postpartum-care-2026",
+ "program": "서울형 산후조리경비 (서울특별시)",
+ "short_name": "서울형 산후조리경비",
+ "region": "서울",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 25 % 3] = deadline, 상시라 check (lesson 2026-11-21_hook-deadline-sangsi)",
+ "structure": "viral",
+ "style": "forest",
+ "headline": [
+  "서울에서 아이 낳은 집",
+  "180일 넘기면 못 받아요"
+ ],
+ "headline_type": "loss",
+ "audience": "서울 출산 가정",
+ "audience_sub": "산후조리경비 바우처",
+ "audience_noun": "",
+ "amount": "100만 원부터",
+ "amount_short": "100만원",
+ "pay_note": "출생아 1명당 · 바우처",
+ "deadline": null,
+ "deadline_text": "출산 후 180일 안에 신청",
+ "publish_date": "2026-12-01",
+ "beats": {
+  "hook": [
+   {
+    "say": "서울에서 아이 낳으셨어요?",
+    "cap": "서울에서 아이 낳으셨어요?"
+   },
+   {
+    "say": "산후조리경비 백만 원을 바우처로 받아요.",
+    "cap": "산후조리경비 100만 원 바우처",
+    "expect": [
+     "100"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "둘째 120 · 셋째 150만",
+    "sub": "26년 1월 1일 이후 출생아",
+    "say": "둘째는 백이십만 원, 셋째부터 백오십만 원이에요.",
+    "cap": "둘째 120만 원 · 셋째 이상 150만 원",
+    "expect": [
+     "120",
+     "150"
+    ]
+   },
+   {
+    "main": "서울 3개월 이상 거주",
+    "sub": "신청일 기준 90일 이상",
+    "say": "신청일 기준 서울에 석 달 이상 살아야 해요.",
+    "cap": "신청일 기준 서울 3개월(90일) 이상 거주"
+   },
+   {
+    "main": "출산 180일 지나면 X",
+    "sub": "신청은 출산 후 180일 안에",
+    "bad": true,
+    "say": "출산 후 백팔십 일이 지나면 신청 못 해요.",
+    "cap": "출산 후 180일 지나면 신청 불가",
+    "expect": [
+     "180"
+    ]
+   }
+  ],
+  "steps": [
+   {
+    "main": "탄생육아 몽땅정보통",
+    "sub": "누리집에서 신청",
+    "say": "탄생육아 몽땅정보통 누리집에서 신청하고,",
+    "cap": "탄생육아 몽땅정보통 누리집에서 신청"
+   },
+   {
+    "main": "건강관리·한약·산후운동",
+    "sub": "심리상담·건강식품도",
+    "say": "산후 건강관리, 한약, 산후운동에 써요.",
+    "cap": "산모·신생아 건강관리, 한약, 산후운동, 심리상담 등"
+   },
+   {
+    "main": "출산 후 1년까지 사용",
+    "sub": "서울 안에서만 사용",
+    "say": "출산 후 일 년까지, 서울 안에서 쓸 수 있어요.",
+    "cap": "출산 후 1년까지 · 서울 안에서만 사용"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "서울 거주 산모, 2026년 1월 1일 이후 출생한 자녀부터 자녀 수에 따라 차등 지원",
+  "금액": "출생아 1인당 첫째 100만 원, 둘째 120만 원, 셋째 이상 150만 원 (바우처)",
+  "거주": "2026년 7월 1일부터 신청일 기준 3개월(90일) 이상 서울에 거주한 경우에만 신청 가능",
+  "신청기한": "출산 후 180일 이내 신청 (예전 60일에서 확대)",
+  "사용": "산모·신생아 건강관리, 의약 및 건강식품 구매, 한약 조제, 산후운동, 심리상담 등. 출산 후 1년까지, 서울 내에서만 사용",
+  "신청": "탄생육아 몽땅정보통 누리집(umppa.seoul.go.kr)에서 신청",
+  "문의": "탄생육아 몽땅정보통 누리집 또는 ☎120 다산콜센터"
+ },
+ "evidence": [
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "먼저 출생아 1인당 100만 원을 지원하던 ‘서울형 산후조리경비’는 첫째 100만 원, 둘째 120만 원, 셋째 이상 150만 원으로 차등 지원키로 했다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "’26.1.1 이후 출생아",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "산모·신생아 건강관리, 의약 및 건강식품 구매, 한약 조제, 산후운동, 심리상담 등에 사용할 수 있다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "당초 출산 후 60일 이내 신청해야 했던 ‘서울형 산후조리경비’는 180일 이내로,",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "바우처 사용기한도 출산 후 1년까지로 늘어난다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "'26.7.1.(수)부터는 두 사업 모두 신청일 기준 3개월(90일) 이상 서울에 거주한 경우에만 신청할 수 있도록 새 기준을 마련한다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "‘산후조리경비’는 서울 내에서만 사용토록 사용 지역도 조정된다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  },
+  {
+   "url": "https://news.seoul.go.kr/welfare/archives/577980",
+   "quote": "서울시 산후조리경비와 임산부 교통비 지원은 ‘탄생육아 몽땅정보통 누리집(umppa.seoul.go.kr)’을 통해 신청 가능하며, 제출 서류 등 자세한 정보는 누리집 또는 ☎120다산콜센터를 통해 확인할 수 있다.",
+   "snapshot": "radar/evidence/seoul-postpartum-care-2026/1.txt"
+  }
+ ],
+ "source": "서울시 보도자료 (2026.3)",
+ "source_urls": [
+  "https://news.seoul.go.kr/welfare/archives/577980",
+  "https://mediahub.seoul.go.kr/archives/2017499"
+ ],
+ "verified": {
+  "at": "2026-11-30",
+  "official_page_opened": true,
+  "notes": "서울시 복지분야 보도자료(news.seoul.go.kr/welfare/archives/577980)와 내 손안에 서울(mediahub 2017499, 2026.3.18) 원문 확인, 두 글 일치: 첫째 100만·둘째 120만·셋째 이상 150만 원(2026.1.1 이후 출생아), 출산 후 180일 이내 신청, 출산 후 1년까지 서울 안에서만 사용, 2026.7.1부터 신청일 기준 3개월(90일) 이상 서울 거주, 탄생육아 몽땅정보통 신청, 120 다산콜센터. 고정 마감 없음(출산일 기준 기한). 소득 기준은 원문에 없어 언급하지 않음. 협약카드사 목록은 보도자료에 없어 뺌."
+ },
+ "tags": [
+  "서울형산후조리경비",
+  "산후조리경비",
+  "서울출산지원",
+  "출산지원금",
+  "지원금"
+ ],
+ "title": "서울 출산 가정 100만원, 180일 지나면 못 받아요",
+ "title_pattern": "loss",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "서울 출산 가정 100만원, 180일 지나면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "서울에서 둘째 낳으면 120만원, 셋째는 150만원"
+  },
+  {
+   "pattern": "question",
+   "title": "서울에서 아이 낳으셨어요? 산후조리경비 100만원 받으셨나요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "출산 후 180일 안에 신청, 서울 산후조리경비 100만원"
+  },
+  {
+   "pattern": "check",
+   "title": "서울 3개월 이상 살고 아이 낳았으면 100만원 나와요"
+  }
+ ],
+ "hook_line": "서울에서 아이 낳으셨어요?",
+ "pill": "서울시 · 산후조리경비",
+ "intro_s": 1.2,
+ "thumb_sub": "산후조리경비 바우처"
+}
