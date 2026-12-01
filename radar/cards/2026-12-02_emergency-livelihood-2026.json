@@ -1,0 +1,168 @@
+{
+ "id": "emergency-livelihood-2026",
+ "program": "긴급복지 생계지원 (보건복지부)",
+ "short_name": "긴급복지 생계지원",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 26 % 3] = check",
+ "structure": "viral",
+ "style": "navy",
+ "headline": [
+  "갑자기 실직·폐업한 집",
+  "모르면 못 받는 생계비"
+ ],
+ "headline_type": "loss",
+ "audience": "실직·폐업 위기 가구",
+ "audience_sub": "긴급복지 생계지원",
+ "audience_noun": "",
+ "amount": "월 78만 3천원",
+ "amount_short": "월 78.3만원",
+ "pay_note": "1인 가구 기준 · 현금 지급",
+ "deadline": null,
+ "deadline_text": "위기 상황 때 바로 요청",
+ "publish_date": "2026-12-02",
+ "beats": {
+  "hook": [
+   {
+    "say": "갑자기 실직하거나 폐업하셨어요?",
+    "cap": "갑자기 실직·폐업하셨어요?"
+   },
+   {
+    "say": "긴급 생계비가 한 명이면 한 달 칠십팔만 삼천 원이에요.",
+    "cap": "긴급 생계비 1인 월 78만 3,000원",
+    "expect": [
+     "78"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "실직·폐업·중한 질병",
+    "sub": "주소득자 소득을 잃은 위기 가구",
+    "say": "주소득자가 실직, 폐업, 큰 병으로 생계가 막힌 집이에요.",
+    "cap": "주소득자 실직·폐업·중한 질병 등 위기 가구"
+   },
+   {
+    "main": "중위소득 75% 이하",
+    "sub": "1인 192만 3천 · 4인 487만 1천 원",
+    "say": "기준 중위소득 칠십오 퍼센트 이하여야 해요.",
+    "cap": "기준 중위소득 75% 이하 (1인 192만 3천 원)"
+   },
+   {
+    "main": "재산 기준 넘으면 X",
+    "sub": "대도시 2억 4,100만 원 이하",
+    "bad": true,
+    "say": "재산이 대도시 기준 이억 사천백만 원을 넘으면 안 돼요.",
+    "cap": "재산 대도시 2억 4,100만 원 넘으면 제외"
+   }
+  ],
+  "steps": [
+   {
+    "main": "☎ 129 상담 · 시군구 요청",
+    "sub": "본인·관계인 요청, 신고도 가능",
+    "say": "백이십구에 상담하고 시군구에 지원을 요청하면,",
+    "cap": "☎129 상담 후 시군구에 지원 요청"
+   },
+   {
+    "main": "4인 가족 월 199만 4,600원",
+    "sub": "2인 128만 6,600 · 3인 164만 4,000원",
+    "say": "조사와 심사를 거쳐 네 식구면 한 달 백구십구만 사천육백 원을 줘요.",
+    "cap": "조사·심사 후 4인 월 199만 4,600원 지급"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "본인 또는 함께 사는 가구원이 주소득자 사망·가출, 실직, 휴업·폐업, 중한 질병·부상 등 위기사유로 생계유지가 어려워진 가구",
+  "소득": "기준 중위소득 75% 이하 (1인기준 1,923천원, 4인기준 4,871천원)",
+  "재산": "지역별 재산 기준금액 이하: 대도시 2억 4,100만원 이하, 중소도시 1억 5,200만원 이하, 농어촌 1억 3,000만원 이하 / 금융재산 1인 8,564천원 이하",
+  "금액": "가구원 수별 정액(월): 1인 783,000원, 2인 1,286,600원, 3인 1,644,000원, 4인 1,994,600원 (식료품비·의복비·냉방비 등 생계비)",
+  "신청": "별도 신청사항 없이 직접 지원 (대상자·관계인의 지원요청 및 신고 포함). 시군구가 조사·심사 후 지급",
+  "문의": "보건복지상담센터 129"
+ },
+ "evidence": [
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "1인 가구 : 783,000원/월 2인 가족 : 1,286,600원/월 3인 가족 : 1,644,000원/월 4인 가족 : 1,994,600원/월",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "별도 신청사항 없이 직접 지원합니다. (대상자, 관계인의 지원요청 및 신고 포함)",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "- (소득기준) 기준 중위소득 75% 이하 * 1인기준 1,923천원, 4인기준 4,871천원",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/3.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "･ (대도시) 2억 4,100만원 이하 (주거용재산 공제한도액 적용시 3억 1천만원 이하) ･ (중소도시) 1억 5,200만원 이하 (주거용재산 공제한도액 적용시 1억 9,400만원 이하) ･ (농어촌) 1억 3,000만원 이하",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/3.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "* 1인 8,564천원이하, 4인 기준 12,494천원 이하",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/3.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180",
+   "quote": "보건복지상담센터 129",
+   "snapshot": "radar/evidence/emergency-livelihood-2026/1.txt"
+  }
+ ],
+ "source": "복지로 긴급복지 생계지원 (2026)",
+ "source_urls": [
+  "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180"
+ ],
+ "verified": {
+  "at": "2026-12-01",
+  "official_page_opened": true,
+  "notes": "복지로 복지서비스 상세(중앙) WLF00003180 '긴급복지 생계지원'(보건복지부 기초생활보장과, 기준연도 2026, 문의 129) 원문을 Chrome으로 열어 지원대상·서비스 내용·신청방법 탭 확인: 위기사유(주소득자 사망·가출·실직, 휴업·폐업, 중한 질병 등), 소득 기준 중위소득 75% 이하(1인 1,923천원/4인 4,871천원), 재산 대도시 2억 4,100만원·중소도시 1억 5,200만원·농어촌 1억 3,000만원 이하, 금융재산 1인 8,564천원 이하, 금액 1인 783,000원~4인 1,994,600원/월 정액, 별도 신청 없이 직접 지원(대상자·관계인 요청 및 신고 포함), 시군구 조사·심사. 지원 기간(횟수)은 이 페이지에 없어 말하지 않음. 고정 마감 없음."
+ },
+ "tags": [
+  "긴급복지",
+  "긴급생계지원",
+  "실직",
+  "폐업",
+  "지원금"
+ ],
+ "title": "실직·폐업 가구 1인 월 78.3만원, 긴급 생계비 있어요",
+ "title_pattern": "check",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "실직·폐업 가구 긴급 생계비 월 78.3만원, 몰라서 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "4인 가족 월 199만 4,600원, 실직·폐업 가구 긴급 생계비"
+  },
+  {
+   "pattern": "question",
+   "title": "갑자기 실직·폐업하셨어요? 긴급 생계비 1인 월 78.3만원"
+  },
+  {
+   "pattern": "countdown",
+   "title": "실직·폐업 위기 가구 긴급 생계비 월 78.3만원, 129로 요청하세요"
+  },
+  {
+   "pattern": "check",
+   "title": "실직·폐업 가구 1인 월 78.3만원, 긴급 생계비 있어요"
+  }
+ ],
+ "hook_line": "갑자기 실직·폐업하셨어요?",
+ "pill": "보건복지부 · 긴급복지",
+ "intro_s": 1.2,
+ "thumb_sub": "긴급 생계비 · 1인 가구 기준"
+}
