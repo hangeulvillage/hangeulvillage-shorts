@@ -1,0 +1,188 @@
+{
+ "id": "uninsured-birth-benefit-2026",
+ "program": "고용보험 미적용자 출산급여 (고용노동부)",
+ "short_name": "고용보험 미적용자 출산급여",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 27 % 3] = target",
+ "structure": "viral",
+ "style": "ember",
+ "headline": [
+  "출산한 프리랜서·1인 사장",
+  "1년 지나면 소멸돼요"
+ ],
+ "headline_type": "loss",
+ "audience": "프리랜서·1인 사업자",
+ "audience_sub": "고용보험 없는 출산 여성",
+ "audience_noun": "",
+ "amount": "150만원",
+ "amount_short": "150만원",
+ "pay_note": "월 50만원 × 3개월분 · 본인 계좌",
+ "deadline": null,
+ "deadline_text": "출산일부터 1년 안에 신청",
+ "publish_date": "2026-12-03",
+ "beats": {
+  "hook": [
+   {
+    "say": "출산한 프리랜서나 일인 사장님이세요?",
+    "cap": "출산한 프리랜서·1인 사장님?"
+   },
+   {
+    "say": "고용보험이 없어도 출산급여 백오십만 원이 나와요.",
+    "cap": "고용보험 없어도 출산급여 150만원"
+   }
+  ],
+  "check": [
+   {
+    "main": "고용보험 없이 일한 출산 여성",
+    "sub": "1인 사업자 · 프리랜서 · 특고 등",
+    "say": "고용보험 없이 일하다 출산한 여성이 대상이에요.",
+    "cap": "고용보험 미적용으로 출산휴가급여 못 받는 출산 여성"
+   },
+   {
+    "main": "세금 신고된 소득으로 확인",
+    "sub": "올해부터 바뀐 소득활동 기준",
+    "say": "올해부터는 세금 신고된 소득으로 일한 걸 확인해요.",
+    "cap": "소득활동은 세금 신고된 소득 기준으로 인정"
+   },
+   {
+    "main": "사업주가 배우자·가족이면 X",
+    "sub": "특고·프리랜서: 배우자·동거친족",
+    "bad": true,
+    "say": "일감 준 사업주가 배우자나 같이 사는 가족이면 안 돼요.",
+    "cap": "특고·프리랜서는 사업주가 배우자·동거친족이면 제외"
+   }
+  ],
+  "steps": [
+   {
+    "main": "고용24 · 고용센터 신청",
+    "sub": "온라인 · 방문 · 우편",
+    "say": "고용이십사에서 온라인으로 신청하거나 고용센터에 가면,",
+    "cap": "고용24 온라인 또는 관할 고용센터 방문·우편"
+   },
+   {
+    "main": "14일 안에 지급 결정",
+    "sub": "월 50만원 × 3개월분, 본인 계좌",
+    "say": "십사 일 안에 지급 여부를 정하고 본인 계좌로 줘요.",
+    "cap": "신청 후 14일 이내 지급 결정, 본인 계좌로"
+   },
+   {
+    "main": "출산일부터 1년 안에",
+    "sub": "기간 지나면 소멸",
+    "say": "출산하고 일 년 안에 신청 안 하면 사라져요.",
+    "cap": "출산일로부터 1년 이내 신청 (지나면 소멸)"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "소득활동을 하지만 고용보험 미적용으로 출산전후휴가급여를 받지 못하는 출산 여성 (1인 사업자, 사업자 등록하지 않은 특수형태 근로종사자·프리랜서, 고용보험 미적용 근로자 등)",
+  "소득 확인": "소득활동은 세금 신고된 소득 기준으로 인정 (올해 변경)",
+  "제외": "특고·프리랜서는 사업주와의 관계가 배우자·동거친족인 경우 지원 불가",
+  "금액": "총 150만 원 (월 50만 원 × 3개월분)",
+  "신청": "출산일로부터 1년 이내 (기간 내 미신청 시 소멸). 고용24 온라인 또는 거주지·사업장 관할 고용센터 방문·우편",
+  "지급": "신청 후 14일 이내 지급여부 결정, 본인 계좌로 지급",
+  "문의": "고용노동부 상담센터 1350"
+ },
+ "evidence": [
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 총 150만 원(월 50만 원×3개월분) 지급",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 신청기한 : 출산일로부터 1년 이내(기간 내 미신청 시 소멸)",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 온라인 신청 : 고용24",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 신청 후 14일 이내 지급여부 결정, 본인 계좌(신청서 기재)로 지급",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 소득활동을 하고 있지만 고용보험 미적용으로 출산전후휴가급여를 받지 못하는 출산여성 - 사업자등록증을 소지한 1인 사업자(부동산임대업 제외)",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186",
+   "quote": "· 고용노동부 상담센터(☎1350)",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20251201768",
+   "quote": "○ (개요) 소득활동을 하지만 고용보험이 적용되지 않는 출산 여성*에 생계지원과 모성보호를 목적으로 출산급여 지원(150만원)",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/2.txt"
+  },
+  {
+   "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20251201768",
+   "quote": "- 소득 활동 확인: 세금 신고된 소득 기준으로 인정",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/2.txt"
+  },
+  {
+   "url": "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20251201768",
+   "quote": "- 특고·프리랜서: 사업주와의 관계가 배우자·동거친족인 경우 지원 불가",
+   "snapshot": "radar/evidence/uninsured-birth-benefit-2026/2.txt"
+  }
+ ],
+ "source": "정책브리핑·고용노동부 공지",
+ "source_urls": [
+  "https://www.moel.go.kr/news/notice/noticeView.do?bbs_seq=20251201768",
+  "https://www.korea.kr/multi/visualNewsView.do?newsId=148930186"
+ ],
+ "verified": {
+  "at": "2026-12-02",
+  "official_page_opened": true,
+  "notes": "고용노동부 공지 '고용보험 미적용자 출산급여 주요 변경 사항 알림'(2025-12-31 등록, 고용문화개선정책과, 시행 26.1.1)을 Chrome으로 열어 확인: 출산급여 150만원, 대상(피보험단위기간 미충족자·고용보험 적용 제외 근로자·1인 사업자·사업자 미등록 특고·프리랜서 등), 소득활동은 세금 신고된 소득 기준, 특고·프리랜서는 사업주가 배우자·동거친족이면 불가. 정책브리핑 카드뉴스(2024.06.12)에서 지급 방식(월 50만원×3개월분), 신청기한(출산일로부터 1년, 미신청 시 소멸), 신청(고용24 온라인 / 관할 고용센터 방문·우편), 신청 후 14일 이내 지급 결정, 문의 1350 확인. 2026 공지는 이 항목들을 바꾸지 않음. 18개월 중 3개월 소득활동 요건은 2026 변경(세금 신고 소득 기준)과 겹칠 수 있어 영상에서 말하지 않음. 고정 마감 없음(출산일 기준 1년)."
+ },
+ "tags": [
+  "출산급여",
+  "고용보험미적용자",
+  "프리랜서",
+  "1인사업자",
+  "지원금"
+ ],
+ "title": "출산한 프리랜서, 출산급여 150만원 받으셨어요?",
+ "title_pattern": "question",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "프리랜서 출산급여 150만원, 출산 1년 지나면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "고용보험 없어도 출산급여 150만원, 프리랜서·1인 사장님"
+  },
+  {
+   "pattern": "question",
+   "title": "출산한 프리랜서, 출산급여 150만원 받으셨어요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "출산 후 1년 안에 신청, 프리랜서 출산급여 150만원"
+  },
+  {
+   "pattern": "check",
+   "title": "고용보험 없는 출산 여성 150만원, 아직 안 받으셨죠?"
+  }
+ ],
+ "hook_line": "출산한 프리랜서세요?",
+ "pill": "고용노동부 · 출산급여",
+ "intro_s": 1.2,
+ "thumb_sub": "고용보험 미적용자 출산급여"
+}
