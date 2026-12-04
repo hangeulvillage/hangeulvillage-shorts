@@ -1,0 +1,178 @@
+{
+ "id": "diaper-formula-voucher-2026",
+ "program": "저소득층 기저귀·조제분유 지원 (보건복지부)",
+ "short_name": "기저귀·조제분유 지원",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 29 % 3] = check",
+ "structure": "viral",
+ "style": "navy",
+ "headline": [
+  "2세 미만 아기 키우는 집",
+  "모르면 못 받아요"
+ ],
+ "headline_type": "loss",
+ "audience": "2세 미만 아기 가정",
+ "audience_sub": "수급·차상위·한부모·다자녀",
+ "audience_noun": "",
+ "amount": "월 9만원",
+ "amount_short": "월 9만원",
+ "pay_note": "기저귀 구매비 · 국민행복카드 포인트",
+ "deadline": null,
+ "deadline_text": "생후 24개월까지 지원",
+ "publish_date": "2026-12-05",
+ "beats": {
+  "hook": [
+   {
+    "say": "만 두 살 안 된 아기 키우세요?",
+    "cap": "만 2세 미만 아기 키우세요?"
+   },
+   {
+    "say": "기저귀값이 한 달 구만 원씩 바우처로 나와요.",
+    "cap": "기저귀 구매비 월 9만원 바우처",
+    "expect": [
+     "9"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "수급·차상위·한부모 가구",
+    "sub": "만 2세 미만 영아별로 지원",
+    "say": "기초수급, 차상위, 한부모 가구면 신청할 수 있어요.",
+    "cap": "기초생활보장·차상위·한부모가족 수급 가구의 만 2세 미만 영아"
+   },
+   {
+    "main": "다자녀·장애인 가구도",
+    "sub": "기준중위소득 100% 이하",
+    "say": "다자녀나 장애인 가구는 기준 중위소득 백 퍼센트 이하여야 해요.",
+    "cap": "2자녀 이상·장애인 가구는 기준중위소득 100% 이하"
+   },
+   {
+    "main": "분유 11만원은 일부만",
+    "sub": "모유수유 불가·부자·조손 가정 등",
+    "bad": true,
+    "say": "분유 지원은 모유수유가 어려운 경우 등 일부만 돼요.",
+    "cap": "조제분유 월 11만원은 모유수유 불가·부자·조손 가정 등만"
+   }
+  ],
+  "steps": [
+   {
+    "main": "보건소 · 주민센터 · 복지로",
+    "sub": "정부24 온라인 신청도 가능",
+    "say": "아기 주소지 보건소나 주민센터, 복지로에서 신청하면,",
+    "cap": "주소지 보건소·주민센터 방문 또는 복지로·정부24 온라인"
+   },
+   {
+    "main": "국민행복카드 포인트로",
+    "sub": "기저귀 구매비 월 9만원",
+    "say": "국민행복카드에 바우처 포인트로 들어와요.",
+    "cap": "국민행복카드에 바우처 포인트로 지원"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "만 2세 미만(0~24개월) 영아를 둔 기초생활보장(생계·의료·주거·교육급여) 수급 가구, 차상위계층, 한부모가족 지원 대상 가구. 영아별로 지원",
+  "확대 대상": "만 2세 미만 영아를 둔 기준중위소득 100% 이하의 장애인 가구, 기준중위소득 100% 이하의 다자녀(2인 이상) 가구",
+  "금액": "기저귀 구매비 월 9만원, 조제분유 구매비 월 11만원을 국민행복카드 바우처 포인트로 지원",
+  "조제분유": "아동복지시설·가정위탁·입양대상 아동, 한부모(부자·조손) 및 영아 입양 가정, 기저귀 지원대상 중 의사가 모유수유가 불가능하다고 판단한 경우",
+  "신청": "영아의 주민등록 주소지 관할 시군구 보건소 또는 읍면동 주민센터 방문, 복지로·정부24 온라인",
+  "문의": "보건복지상담센터 129"
+ },
+ "evidence": [
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "영아(0~24개월)를 양육하고 있는 저소득층 가정에 기저귀와 조제분유를 지원하여 경제적 부담을 경감합니다.",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "만2세 미만의 영아를 둔 기초생활보장, 차상위계층, 한부모가족 수급 가구를 대상으로 영아별로 지원",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "만 2세 미만의 영아를 둔 기준중위소득 100% 이하의 장애인 가구",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "만 2세 미만의 영아를 둔 기준중위소득 100%이하의 다자녀(2인 이상) 가구",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "아동복지시설·공동생활가정·가정위탁보호·입양대상 아동, 한부모(부자·조손) 및 영아 입양 가정의 아동",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "보건복지상담센터 129",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "기저귀(월 9만원)·조제분유(월 11만원) 구매비용을 국민행복카드에 바우처 포인트로 지원합니다.",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01",
+   "quote": "영아의 주민등록 주소지 관할 시군구 보건소, 읍면동 주민센터를 방문하여 신청하거나 복지로(www.bokjiro.go.kr), 정부24(www.gov.kr)에서 온라인으로 신청하실 수 있습니다.",
+   "snapshot": "radar/evidence/diaper-formula-voucher-2026/3.txt"
+  }
+ ],
+ "source": "복지로 저소득층 기저귀·조제분유 지원",
+ "source_urls": [
+  "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000092&wlfareInfoReldBztpCd=01"
+ ],
+ "verified": {
+  "at": "2026-12-04",
+  "official_page_opened": true,
+  "notes": "복지로 중앙부처 복지서비스 상세 '저소득층 기저귀·조제분유 지원'(보건복지부 출산정책과, 기준연도 2026, 지원주기 월, 전자바우처)을 Chrome으로 열어 지원대상·서비스 내용·신청방법·추가정보 탭을 모두 확인: 만 2세 미만(0~24개월) 영아를 둔 기초생활보장·차상위·한부모가족 수급 가구(영아별 지원), 기준중위소득 100% 이하 장애인 가구·다자녀(2인 이상) 가구, 기저귀 월 9만원·조제분유 월 11만원 국민행복카드 바우처 포인트, 조제분유 대상(시설·위탁·입양 아동, 부자·조손 한부모, 모유수유 불가 의사 판단), 신청(주소지 보건소·주민센터, 복지로·정부24), 문의 129. 신청 기간 제한은 페이지에 없음(마감 없음, '상시'라는 말은 쓰지 않음). 소급 지급 여부는 확인 안 돼 '안 하면 못 받는다'는 손실 표현은 쓰지 않음."
+ },
+ "tags": [
+  "기저귀바우처",
+  "조제분유",
+  "국민행복카드",
+  "육아지원금",
+  "지원금"
+ ],
+ "title": "만 2세 미만 아기, 기저귀 월 9만원 받으셨어요?",
+ "title_pattern": "question",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "2세 미만 아기 기저귀 월 9만원, 신청해야 나와요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "다자녀면 중위소득 100% 이하도, 기저귀 월 9만원"
+  },
+  {
+   "pattern": "question",
+   "title": "만 2세 미만 아기, 기저귀 월 9만원 받으셨어요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "생후 24개월까지, 기저귀 월 9만원 바우처 신청하세요"
+  },
+  {
+   "pattern": "check",
+   "title": "수급·차상위·한부모 2세 미만 아기, 기저귀 월 9만원 나와요"
+  }
+ ],
+ "hook_line": "2세 미만 아기 있으세요?",
+ "pill": "보건복지부 · 기저귀 지원",
+ "intro_s": 1.2,
+ "thumb_sub": "저소득층 기저귀·조제분유 지원"
+}
