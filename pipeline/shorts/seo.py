@@ -190,3 +190,22 @@ def localized(fmt, items, sounds, lang, seed=0):
             'tiktok': {'caption': tt, 'pinned_comment': pin},
             'instagram': {'caption': ig, 'alt_text': alt, 'pinned_comment': pin},
             'lang': lang}
+
+
+# ---- follow / like ask (owner 2026-12-06: "좋아요 구독하기 이거에 대한 이야기가 없는데") ----
+FOLLOW_EN = 'Follow for a new Korean word every day, and like it if it helped!'
+def _add_follow(pkg, line):
+    def ins(text):
+        if not text or line in text: return text
+        i = text.rfind('\n\n#')
+        return text[:i] + '\n' + line + text[i:] if i >= 0 else text + '\n\n' + line
+    pkg['youtube']['description'] = ins(pkg['youtube']['description'])
+    pkg['instagram']['caption'] = ins(pkg['instagram']['caption'])
+    return pkg
+
+_package_base, _localized_base = package, localized
+def package(fmt, items, sounds, seed=0):
+    return _add_follow(_package_base(fmt, items, sounds, seed), FOLLOW_EN)
+def localized(fmt, items, sounds, lang, seed=0):
+    import i18n as _i
+    return _add_follow(_localized_base(fmt, items, sounds, lang, seed), _i.meta(lang).get('follow', FOLLOW_EN))

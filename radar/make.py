@@ -385,6 +385,14 @@ def headline(card):
     h = card.get('headline') or [f"{card.get('short_name', card['program'])} 핵심 정리", card.get('hook_line') or '신청해야 받아요']
     return (h + ['', ''])[:2]
 
+FOLLOW_TXT = '구독하면 새 지원금을 먼저 알려드려요'
+def follow_banner(im, t, y=1460, start=0.9):
+    """Subscribe ask on the last screen only (2026-12-06 owner: '좋아요 구독하기 이거에 대한 이야기가 없는데'). Text only, no voice."""
+    q = ease_out((t - start) / 0.3)
+    if q <= 0: return
+    rrect(im, [110, y - 62, W - 110, y + 62], 62, RED, alpha=0.95 * q)
+    text(im, (W / 2, y), FOLLOW_TXT, 'B', fit(FOLLOW_TXT, 'B', 52, W - 300, 34, 'follow banner'), WHITE, alpha=q)
+
 def scene_recap(im, sc, t, T, card, hook):
     """Closing summary card: everything on one screen (people pause/screenshot it), then the video loops."""
     p = back(t / 0.35)
@@ -405,6 +413,7 @@ def scene_recap(im, sc, t, T, card, hook):
         text(im, (630, vy), v, 'B', fit(v, 'B', 56, 700, 34, f'recap {k}'), WHITE, alpha=q)
         if sub: text(im, (630, y + 112), sub, 'D', fit(sub, 'D', 36, 700, 24, f'recap {k} sub'), GRAY, alpha=q)
         y += h + 26
+    follow_banner(im, t, y=max(1490, y + 110))
 
 def item_dday(card, it):
     if not it.get('deadline'): return None
@@ -473,6 +482,7 @@ def scene_rk_recap(im, sc, t, T, card, hook):
         sub = f"{it['amount']} · {item_deadline(card, it)}"
         text(im, (590, y + 104), sub, 'D', fit(sub, 'D', 36, 700, 24, 'recap sub'), GRAY, alpha=q)
         y += 156
+    follow_banner(im, t, y=max(1490, y + 90), start=1.4)
 
 RENDER = {'rk_hook': scene_rk_hook, 'rk_item': scene_rk_item, 'rk_recap': scene_rk_recap, 'recap': scene_recap, 'hook': scene_hook, 'check': scene_check, 'steps': scene_steps, 'deadline': scene_deadline, 'cta': scene_cta}
 
@@ -639,12 +649,14 @@ def make_copy(card):
     src = '\n'.join(card.get('source_urls', []))
     desc = (f'{card["program"]} 핵심만 30초로 정리했어요.\n\n{facts}\n\n'
             f'📌 출처: {card["source"]}\n{src}\n\n'
-            '💬 댓글에 "나이 + 사는 지역"을 남기면 받을 수 있는 지원금을 찾아 답글로 알려드려요.\n\n'
+            '💬 댓글에 "나이 + 사는 지역"을 남기면 받을 수 있는 지원금을 찾아 답글로 알려드려요.\n'
+            '🔔 구독하면 새 지원금과 마감 소식을 먼저 알려드려요. 도움이 됐다면 좋아요도 눌러 주세요!\n\n'
             '※ 정보 제공용 영상입니다. 조건과 일정은 바뀔 수 있으니 신청 전 공고 원문을 꼭 확인하세요. 영상 속 목소리는 AI 음성입니다.\n\n'
             f'{hashtags} #shorts')
     pinned = f'📌 {card["program"]} 신청: {card["facts"].get("신청", "")}\n다른 지원금이 궁금하면 "나이 + 사는 지역" 댓글로 남겨 주세요 👇'
     ig = (f'{title}\n\n{facts}\n\n출처: {card["source"]}\n'
           '💬 "나이 + 사는 지역" 댓글 남기면 받을 수 있는 지원금 찾아드려요\n'
+          '🔔 팔로우하면 새 지원금을 먼저 알려드려요\n'
           '※ 신청 전 공고 원문 꼭 확인하세요\n\n' + hashtags)
     tt = f'{title} 💬 나이+지역 댓글 남기면 지원금 찾아드려요 {hashtags}'
     return {'title': title, 'yt_title': title, 'description': desc, 'tags': tags, 'pinned_comment': pinned,

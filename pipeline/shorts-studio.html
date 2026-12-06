@@ -861,6 +861,9 @@ if (typeof module !== 'undefined') module.exports = { toHangul, decompose, compo
     lineIn(ko, 780, fitFont(ko, W - 160, 104, 700, FONT_K, 56), 700, FONT_K, th.ink, lt, 0);
     lineIn(quiz ? S('endQuiz', '= Did you get it right?') : words ? S('endWords', '= Which word next?') : S('endName', '= Tell me your name!'), 890, 64, 800, FONT_D, th.accent, lt, 0.3);
     lineIn(quiz ? S('endQuizSub', 'Tell us in the comments') : S('endSub', 'Comment it below'), 980, 46, 500, FONT_B, th.muted, lt, 0.55);
+    // follow ask on the last screen only, text, no voice (owner 2026-12-06)
+    const fol = S('endFollow', 'Follow for daily Korean!');
+    lineIn(fol, 1345, fitFont(fol, W - 220, 54, 800, FONT_D, 34), 800, FONT_D, th.accent, lt, 0.9);
     const p = easeOut(fade(lt, 0.8, 0.4)); const bob = Math.sin(lt * 5) * 14;
     ctx.save(); ctx.globalAlpha = p; ctx.strokeStyle = th.accent; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.beginPath(); ctx.moveTo(W / 2, 1090 + bob); ctx.lineTo(W / 2, 1250 + bob); ctx.moveTo(W / 2 - 50, 1200 + bob); ctx.lineTo(W / 2, 1250 + bob); ctx.lineTo(W / 2 + 50, 1200 + bob); ctx.stroke(); ctx.restore();
