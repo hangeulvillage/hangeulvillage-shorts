@@ -1,0 +1,219 @@
+{
+ "id": "energy-voucher-deadline-1208",
+ "program": "2026 에너지바우처 (한국에너지공단)",
+ "short_name": "에너지바우처",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 32 % 3] = check",
+ "structure": "viral",
+ "style": "navy",
+ "headline": [
+  "노인·아이 있는 수급 가구",
+  "12월 31일 신청 마감"
+ ],
+ "headline_type": "closing",
+ "audience": "수급 가구",
+ "audience_sub": "노인·영유아·장애인·임산부 등 세대",
+ "audience_noun": "",
+ "amount": "최대 701,300원",
+ "amount_short": "70.13만원",
+ "pay_note": "1인 295,200원 ~ 4인 이상 701,300원 · 연간 총액",
+ "deadline": "2026-12-31",
+ "deadline_text": "12월 31일 마감",
+ "publish_date": "2026-12-08",
+ "beats": {
+  "hook": [
+   {
+    "say": "기초생활 수급 가구에 어르신이나 아이가 있나요?",
+    "cap": "수급 가구에 어르신·아이 있나요?"
+   },
+   {
+    "say": "에너지바우처, 십이월 삼십일 일까지 신청해야 해요.",
+    "cap": "에너지바우처 12월 31일까지 신청",
+    "expect": [
+     "31"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "생계·의료·주거·교육급여 수급자",
+    "sub": "소득기준 · 세대 안의 수급자가 대상",
+    "say": "생계, 의료, 주거, 교육급여 수급자이고,",
+    "cap": "생계·의료·주거·교육급여 수급자"
+   },
+   {
+    "main": "노인·영유아·장애인·임산부 등",
+    "sub": "중증질환자·한부모·다자녀 세대 포함",
+    "say": "어르신이나 영유아, 장애인, 임산부가 함께 살면 돼요.",
+    "cap": "세대원에 노인·영유아·장애인·임산부 등"
+   },
+   {
+    "main": "1인 295,200원 ~ 4인+ 701,300원",
+    "sub": "2026년 총액 · 월별 금액 아님",
+    "say": "금액은 일 년 총액이고, 세대원 수에 따라 달라요.",
+    "cap": "1인 295,200원 ~ 4인 이상 701,300원 (연간 총액)"
+   }
+  ],
+  "steps": [
+   {
+    "main": "읍·면·동 행정복지센터",
+    "sub": "가족 등 대리 신청 가능",
+    "say": "주소지 행정복지센터에 가거나,",
+    "cap": "주민등록상 읍·면·동 행정복지센터 방문"
+   },
+   {
+    "main": "복지로 온라인 신청",
+    "sub": "작년 받고 변동 없으면 자동 신청",
+    "say": "복지로에서 온라인으로 신청하세요.",
+    "cap": "복지로 온라인 신청"
+   }
+  ],
+  "deadline": [
+   {
+    "say": "십이월 말에는 이삼 일 신청이 멈추니, 미리 하세요.",
+    "cap": "12월 말 2~3일은 신청 일시 중단, 미리 신청하세요"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "「국민기초생활 보장법」에 따른 생계급여 / 의료급여 / 주거급여 / 교육급여 수급자 중 본인 또는 세대원에 노인(1961. 12. 31 이전 출생자)·영유아(2019. 01. 01 이후 출생한 7세 이하의 취학 전 아동)·장애인·임산부(임신 중이거나 분만 후 6개월 미만)·중증질환자·희귀질환자·중증난치질환자·한부모가족·소년소녀가정·다자녀세대(19세 미만 자녀 2명 이상)가 있는 세대",
+  "금액": "2026년도 총 지원금액(월별 지원금액이 아님): 1인 세대 295,200원, 2인 세대 407,500원, 3인 세대 532,700원, 4인 이상 세대 701,300원. 연탄쿠폰·연탄전환 에너지바우처·긴급복지 연료비를 받는 경우 괄호 안 금액(40,700원~102,000원)만 하절기에 지원",
+  "사용": "사용기간 2026년 7월 1일 ~ 2027년 5월 31일. 동절기는 요금차감(가상카드)과 국민행복카드(실물카드) 중 한 가지 선택",
+  "신청": "신청기간 2026년 6월 15일 ~ 2026년 12월 31일. 주민등록상 거주지 읍·면·동 행정복지센터 방문(본인 또는 대리인) 또는 복지로 온라인 신청. 전년도 지원 후 정보변동이 없고 올해도 자격을 충족하면 자동 신청. 12월말 중 2~3일은 신청·재신청 일시 중단",
+  "제외": "세대원 모두가 보장시설에서 급여를 받는 경우 제외. 동절기 긴급복지 연료비, 연탄쿠폰('26년도), '26년도 연탄전환 에너지바우처를 받은 세대는 동절기 중복 지원 불가",
+  "문의": "에너지바우처 통합 상담센터 1600-3190"
+ },
+ "evidence": [
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 「국민기초생활 보장법」에 따른 생계급여 / 의료급여 / 주거급여 / 교육급여 수급자",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 노인 : 주민등록기준 1961. 12. 31 이전 출생자\n· 영유아 : 주민등록기준 2019. 01. 01 이후 출생한 7세 이하의 취학 전 아동",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 임산부 : 임신 중이거나 분만 후 6개월 미만인 여성",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 다자녀세대 : 세대원 중 부 또는 모가 있고, 그 부 또는 모의 19세 미만 자녀를 2명 이상 포함된 세대 (동일 등본에 등재된 가정위탁보호아동은 자녀로 포함)",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "구분 1인 세대 2인 세대 3인 세대 4인 이상 세대\n총액 295,200원\n(40,700원) 407,500원\n(58,800원) 532,700원\n(75,800원) 701,300원\n(102,000원)",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "2) 위 금액은 2026년도 총 지원금액으로 월별 지원금액이 아님",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "- (신청기간) 2026년 6월 15일 ~ 2026년 12월 31일",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 신청·재신청 일시 중단기간(포인트 생성 처리기간) : ‘26. 6. 27. ~ ‘26. 6. 30., ‘26. 10. 1 ~ ‘26. 10. 2., ‘26. 12월말 중 2~3일",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "- (사용기간) 2026년 7월 1일 ~ 2027년 5월 31일",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "· 한국광해광업공단에서 실시하는 연탄쿠폰('26년도)을 발급받은 자[세대]\n· '26년도 연탄전환 에너지바우처를 발급받은 자[세대]",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/support_info.do",
+   "quote": "에너지바우처 통합 상담센터\n\n☎ 1600-3190",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/1.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/apl_info.do",
+   "quote": "· 전년도 에너지바우처 지원기간 동안 정보변동이 없고, 올해도 지원자격을 충족하시는 분은 자동 신청됩니다.",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/2.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/apl_info.do",
+   "quote": "· 주민등록상 거주지 읍·면·동 행정복지센터 방문(대상자 본인 또는 대리인) 신청",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/2.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/apl_info.do",
+   "quote": "· 대상자가 복지로(www.bokjiro.go.kr) 홈페이지를 통해 신청하면 담당 공무원이 행복이음 시스템에서 온라인 신청 접수 처리",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/2.txt"
+  },
+  {
+   "url": "https://www.energyv.or.kr/info/apl_info.do",
+   "quote": "· 동절기 에너지바우처는 ‘요금차감’과 ‘국민행복카드’중 한 가지를 선택하여 신청할 수 있습니다.",
+   "snapshot": "radar/evidence/energy-voucher-deadline-1208/2.txt"
+  }
+ ],
+ "source": "한국에너지공단 에너지바우처 누리집",
+ "source_urls": [
+  "https://www.energyv.or.kr/info/support_info.do",
+  "https://www.energyv.or.kr/info/apl_info.do"
+ ],
+ "verified": {
+  "at": "2026-12-07",
+  "official_page_opened": true,
+  "notes": "12/7 18:45 KST Chrome으로 energyv.or.kr 공식 페이지 2곳을 열어 get_page_text 원문 저장: support_info.do(대상: 생계·의료·주거·교육급여 수급자 + 노인·영유아·장애인·임산부 등 세대원 특성, 금액표 1인 295,200 ~ 4인 이상 701,300원 연간 총액·월별 아님, 신청기간 2026.6.15~12.31, 12월말 2~3일 신청 일시 중단, 사용기간 ~2027.5.31, 동절기 중복 제한, 상담 1600-3190), apl_info.do(자동신청·신규신청, 행정복지센터 방문·대리, 복지로 온라인, 신청기간 12.31까지). 11/9 카드(energy-voucher-2026) 이후 29일, topic_rules의 마감 임박 재알림 1회. 12/7 TOP 5에 4위로 짧게 나왔으나 단독 상세판."
+ },
+ "tags": [
+  "에너지바우처",
+  "난방비지원",
+  "기초생활수급자",
+  "복지로",
+  "지원금"
+ ],
+ "title": "수급 가구 최대 70.13만원, 노인·아이 있으면 신청하셨어요?",
+ "title_pattern": "question",
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "수급 가구 에너지바우처, 12/31 지나면 신청 못 해요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "수급 가구 에너지바우처, 월별 아닌 1년 최대 701,300원"
+  },
+  {
+   "pattern": "question",
+   "title": "수급 가구 최대 70.13만원, 노인·아이 있으면 신청하셨어요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "에너지바우처 마감 23일 남았어요, 수급 가구 확인하세요"
+  },
+  {
+   "pattern": "check",
+   "title": "수급 가구에 노인·아이 있으면 에너지바우처 나와요"
+  }
+ ],
+ "hook_line": "어르신·아이 있나요?",
+ "pill": "한국에너지공단 · 에너지바우처",
+ "intro_s": 1.2,
+ "thumb_sub": "생계·의료·주거·교육급여 수급 가구"
+}
