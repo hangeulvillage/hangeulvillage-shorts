@@ -32,7 +32,7 @@ def squash(t):
 
 def num_values(text):
     """Comparable values in a text: dates -> ('d', month, day); amounts -> ('n', value) with 만/천 expanded.
-    '349,700원' and '34.97만 원' give the same value; '2026.11.30', '11월 30일' and '11.30' the same date."""
+    '349,700원' and '34.97만 원' give the same value; '2026.11.30', '11월 30일', '11.30' and '11.30.' (official short style) the same date."""
     t = re.sub(r'(?<=\d),(?=\d{3})', '', text or '')
     out = []
     def date(m, mo, d):
@@ -43,7 +43,7 @@ def num_values(text):
     # short official style: '26. 11. 24.  ->  11/24 (apostrophe + 2-digit year)
     t = re.sub(r"[\'\u2019\u2018](\d{2})\.\s*(\d{1,2})\.\s*(\d{1,2})\.?", lambda m: date(m, m.group(2), m.group(3)), t)
     t = re.sub(r'(?<![\d.])(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*일?', lambda m: date(m, m.group(2), m.group(3)), t)
-    t = re.sub(r'(?<![\d.])(\d{1,2})\s*(?:월\s*|[./])(\d{1,2})\s*일?(?![\d.]|\s*만)', lambda m: date(m, m.group(1), m.group(2)), t)
+    t = re.sub(r'(?<![\d.])(\d{1,2})\s*(?:월\s*|[./])(\d{1,2})\s*일?(?!\d|\.\d|\s*만)', lambda m: date(m, m.group(1), m.group(2)), t)
     for m in re.finditer(r'(?<![\d.])(\d+(?:\.\d+)?)\s*(억|만|천)?(?:\s*(\d+)\s*천)?', t):
         v = float(m.group(1)); unit = {'억': 1e8, '만': 1e4, '천': 1e3}.get(m.group(2), 1)
         v = v * unit + (float(m.group(3)) * 1e3 if m.group(3) else 0)
