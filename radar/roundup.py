@@ -80,7 +80,9 @@ def main():
     title, body = build(cards, today, links)
     body = f'<div style="font-size:16px;max-width:720px">{body}</div>'
     for bad in ('누구나', '무조건', '100%', '전원 지급'):
-        if bad in title + re.sub(r'<[^>]+>', ' ', body): issues.append(f'banned word: {bad}')
+        # income thresholds ('중위소득 100% 이하', '소득기준 100% 이하') are official wording, not exaggerations
+        plain = re.sub(r'100\s*%\s*이하', '백 퍼센트 이하', title + re.sub(r'<[^>]+>', ' ', body))
+        if bad in plain: issues.append(f'banned word: {bad}')
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, 'post.html'), 'w').write(body)
     meta = {'title': title, 'labels': ['지원금', '정부지원금', '지원금총정리', '신청방법', '마감임박'],

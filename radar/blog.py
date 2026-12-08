@@ -103,8 +103,9 @@ def main():
     issues = []
     if len(title) > 70: issues.append(f'title {len(title)} chars')
     for bad in ('누구나', '무조건', '100%', '전원 지급'):
-        # '기준중위소득 100% 이하' is an official income threshold, not an exaggeration
+        # '기준중위소득 100% 이하' / '소득기준 100% 이하' are official income thresholds, not exaggerations
         plain = re.sub(r'중위소득\s*100\s*%', '중위소득 백 퍼센트', title + re.sub(r'<[^>]+>', ' ', body))
+        plain = re.sub(r'100\s*%\s*이하', '백 퍼센트 이하', plain)
         if bad in plain: issues.append(f'banned word: {bad}')
     open(os.path.join(a.out, 'post.html'), 'w').write(body)
     json.dump({'title': title, 'labels': labels, 'description': desc, 'qa': {'pass': not issues, 'issues': issues}},
