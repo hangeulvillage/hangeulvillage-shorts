@@ -1,0 +1,39 @@
+{
+ "title": "12월 지원금 신청 총정리 22가지, 대상·금액·마감 한눈에 (12/10 기준)",
+ "labels": [
+  "지원금",
+  "정부지원금",
+  "지원금총정리",
+  "신청방법",
+  "마감임박"
+ ],
+ "description": "12월 10일 기준 신청 가능한 지원금 22가지: 대상·금액·마감 정리",
+ "programs": [
+  "seoul-long-term-safe-housing-2026-2",
+  "sbiz-voucher-deadline-1211",
+  "senior-jobs-deadline-1210",
+  "seoul-birth-housing-2026h2",
+  "energy-voucher-deadline-1208",
+  "national-scholarship-2027-1",
+  "kua-job-allowance-2026",
+  "basic-pension-2026",
+  "first-meeting-voucher-2026",
+  "uninsured-birth-benefit-2026",
+  "livelihood-benefit-2027",
+  "naeil-card-2026",
+  "emergency-livelihood-2026",
+  "k-pass-youth-2026",
+  "parent-pay-2026",
+  "seoul-postpartum-care-2026",
+  "child-allowance-2026",
+  "pregnancy-care-voucher-2026",
+  "diaper-formula-voucher-2026",
+  "jeonse-fraud-min-guarantee-2026",
+  "housing-benefit-2027",
+  "single-parent-childcare-2026"
+ ],
+ "qa": {
+  "pass": true,
+  "issues": []
+ }
+}
