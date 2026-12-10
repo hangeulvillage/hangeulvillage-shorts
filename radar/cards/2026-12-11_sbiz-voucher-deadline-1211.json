@@ -1,0 +1,203 @@
+{
+ "id": "sbiz-voucher-deadline-1211",
+ "program": "2026 소상공인 경영안정 바우처 (중소벤처기업부)",
+ "short_name": "경영안정 바우처",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 35 % 3] = check",
+ "structure": "viral",
+ "style": "navy",
+ "headline": [
+  "1억 4백만원 미만 사장님",
+  "안 하면 0원이에요"
+ ],
+ "headline_type": "loss",
+ "audience": "소상공인 사장님",
+ "audience_sub": "연매출 1억 4백만원 미만",
+ "audience_noun": "",
+ "amount": "25만원",
+ "amount_short": "25만원",
+ "pay_note": "공과금·4대 보험료에 사용",
+ "deadline": "2026-12-18",
+ "deadline_text": "12월 18일(금) 18시 마감",
+ "publish_date": "2026-12-11",
+ "beats": {
+  "hook": [
+   {
+    "say": "소상공인 사장님, 경영안정 바우처 받으셨어요?",
+    "cap": "소상공인 사장님, 경영안정 바우처 받으셨어요?"
+   },
+   {
+    "say": "이십오만 원, 십이월 십팔 일 마감이에요.",
+    "cap": "1인당 25만원 · 12월 18일(금) 18시 마감",
+    "expect": [
+     "25",
+     "18"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "작년 연매출 1억 4백만원 미만",
+    "sub": "0원 초과, 지금 영업 중",
+    "say": "작년 매출이 일억 사백만 원 미만이고 영업 중이면 돼요.",
+    "cap": "’25년 연매출 0원 초과 1억 4백만원 미만 · 영업 중인 소상공인"
+   },
+   {
+    "main": "전기·가스·4대 보험료",
+    "sub": "차량 연료비에도 사용",
+    "say": "전기 가스 요금, 사대 보험료, 차량 연료비에 써요.",
+    "cap": "전기·가스·수도요금, 4대 보험료, 차량연료비, 전통시장 화재공제료"
+   },
+   {
+    "main": "12월 31일까지 사용",
+    "sub": "남은 돈은 국고 회수(원칙)",
+    "bad": true,
+    "say": "단, 십이월 삼십일 일까지 못 쓰면 남은 돈은 회수돼요.",
+    "cap": "12월 31일(목)까지 사용 · 잔액은 국고 회수"
+   }
+  ],
+  "steps": [
+   {
+    "main": "소상공인24 온라인 신청",
+    "sub": "소상공인경영안정바우처.kr",
+    "say": "소상공인 이십사나 바우처 누리집에서 신청하고,",
+    "cap": "소상공인경영안정바우처.kr 또는 소상공인24에서 신청"
+   },
+   {
+    "main": "등록 카드로 자동 차감",
+    "sub": "문의 1533-0600",
+    "say": "등록한 카드로 결제하면 자동으로 빠져요.",
+    "cap": "카드 결제 시 자동 차감 · 증빙 필요 없음"
+   }
+  ],
+  "deadline": [
+   {
+    "say": "신청은 십이월 십팔 일 금요일 오후 여섯 시까지예요.",
+    "cap": "12월 18일(금) 18시 마감 · 조기 마감 가능"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "’25년 연 매출액 0원 초과 1억 4백만원 미만이며, 영업중인 소상공인 (개업일 2025년 12월 31일 이전, 신청일 기준 휴·폐업이 아닌 경우)",
+  "금액": "소상공인 1인당 바우처 25만원을 등록한 카드로 지급 (여러 사업체가 있어도 1곳만)",
+  "사용처": "전기·가스·수도요금, 4대 보험료(국민연금, 건강보험, 고용보험, 산재보험), 차량연료비, 전통시장 화재공제료. 카드 결제 시 자동 차감, 별도 증빙 없이 사용",
+  "신청 기간": "2026.12.18.(금) 18시까지. 예산 소진 시 신청·접수 조기 마감될 수 있음",
+  "사용 기한": "2026년 12월 31일(목)까지 사용, 사용기한 이후 잔액은 원칙적으로 국고로 회수",
+  "신청": "소상공인경영안정바우처.kr 또는 소상공인24 온라인 신청",
+  "제외 업종": "유흥업, 담배 중개업, 도박기계 및 사행성업, 가상자산 매매 및 중개업 등",
+  "문의": "☎1533-0600, 1533-0100"
+ },
+ "evidence": [
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148959666",
+   "quote": "· 신청: 2026.12.18.(금) 18시까지 *예산 소진 시 신청·접수 조기 마감될 수 있음 (소상공인경영안정바우처.kr/소상공인24)",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148959666",
+   "quote": "- 카드 결제 시 자동 차감→별도 증빙 없이 사용",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148959666",
+   "quote": "· 문의: ☎1533-0600, 1533-0100",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/1.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/elig-check",
+   "quote": "’25년 연 매출액 0원 초과 1억 4백만원 미만이며, 영업중인 소상공인",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/2.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/elig-check",
+   "quote": "개업일이 2025년 12월 31일 이전",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/2.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/elig-check",
+   "quote": "신청일 기준 휴·폐업이 아닌 소상공인(국세청 신고 기준)",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/2.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/elig-check",
+   "quote": "*유흥업, 담배 중개업, 도박기계 및 사행성업, 가상자산 매매 및 중개업 등",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/2.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/elig-check",
+   "quote": "1인이 다수 사업체를 보유한 경우, 지원 요건에 적합한 1개 사업체에 한하여 경영안정 바우처 최대 25만원 지급",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/2.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/bzmn-intro",
+   "quote": "소상공인 1인당 바우처 25만원을 등록한 카드로 지급",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/3.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/bzmn-intro",
+   "quote": "4대 보험료 (국민연금, 건강보험, 고용보험, 산재보험)",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/3.txt"
+  },
+  {
+   "url": "https://voucher.sbiz24.kr/board-faq",
+   "quote": "또한, 2026년 12월 31일(목)까지 바우처 사용이 가능하며, 사용기한 이후 잔액이 있다면 원칙적으로 국고로 회수됩니다.",
+   "snapshot": "radar/evidence/sbiz-voucher-deadline-1211/4.txt"
+  }
+ ],
+ "source": "중소벤처기업부·소상공인시장진흥공단",
+ "source_urls": [
+  "https://voucher.sbiz24.kr/elig-check",
+  "https://www.korea.kr/multi/visualNewsView.do?newsId=148959666"
+ ],
+ "verified": {
+  "at": "2026-12-10",
+  "official_page_opened": true,
+  "notes": "12/10 18:50 KST Chrome으로 공식 누리집 voucher.sbiz24.kr(첫 화면 '현재 신청 가능합니다', 지원대상 확인·사업소개·FAQ)과 정책브리핑 중소벤처기업부 카드(신청 2026.12.18.(금) 18시까지, 예산 소진 시 조기 마감 가능)를 열어 get_page_text 원문 저장. 누리집 FAQ는 '예산 소진 시까지'라고만 하고 12/18은 정부 카드에 있음(모순 아님: 12/18이 최종, 그 전 소진 시 조기 마감). 11/21에는 12/18을 공식 페이지에서 못 찾아 건너뛰었던 주제(sbiz-voucher-2026)."
+ },
+ "tags": [
+  "소상공인",
+  "경영안정바우처",
+  "소상공인바우처",
+  "25만원",
+  "중소벤처기업부"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "소상공인 25만원 바우처, 12/18 지나면 신청 못 해요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "소상공인 25만원, 증빙 없이 공과금 자동 차감 12/18 마감"
+  },
+  {
+   "pattern": "question",
+   "title": "사장님 25만원 바우처 받으셨어요? 12/18 마감"
+  },
+  {
+   "pattern": "countdown",
+   "title": "소상공인 25만원 바우처 마감 7일 남았어요"
+  },
+  {
+   "pattern": "check",
+   "title": "작년 매출 1억 4백만원 미만이면 25만원 나와요"
+  }
+ ],
+ "title": "소상공인 25만원, 증빙 없이 공과금 자동 차감 12/18 마감",
+ "title_pattern": "surprise",
+ "hook_line": "사장님 25만원 받으셨어요?",
+ "pill": "중소벤처기업부 · 경영안정 바우처",
+ "intro_s": 1.2,
+ "thumb_sub": "12월 18일(금) 18시까지 신청"
+}
