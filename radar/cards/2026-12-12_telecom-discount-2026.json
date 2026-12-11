@@ -1,0 +1,174 @@
+{
+ "id": "telecom-discount-2026",
+ "program": "이동통신요금감면 (과학기술정보통신부)",
+ "short_name": "통신요금 감면",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 36 % 3] = target",
+ "structure": "viral",
+ "style": "ember",
+ "headline": [
+  "기초연금 받는 어르신",
+  "신청해야 깎아줘요"
+ ],
+ "headline_type": "loss",
+ "audience": "기초연금 받는 어르신",
+ "audience_sub": "휴대폰 요금 50% 감면",
+ "audience_noun": "",
+ "amount": "월 최대 11,000원",
+ "amount_short": "최대 1.1만원",
+ "pay_note": "기초연금 수급자 최대 감면액",
+ "deadline": null,
+ "deadline_text": "1523·주민센터에서 신청",
+ "publish_date": "2026-12-12",
+ "beats": {
+  "hook": [
+   {
+    "say": "기초연금 받는 어르신, 휴대폰 요금 감면 받으세요?",
+    "cap": "기초연금 받는 어르신, 휴대폰 요금 감면 받으세요?"
+   },
+   {
+    "say": "한 달에 최대 만 천 원까지 깎아줘요.",
+    "cap": "기본료·통화료 50% 감면 · 월 최대 11,000원"
+   }
+  ],
+  "check": [
+   {
+    "main": "기초연금 수급자",
+    "sub": "기본료·통화료 50% 감면",
+    "say": "기초연금을 받으시면 요금의 절반을 깎아줘요.",
+    "cap": "기초연금 수급자: 기본료 및 통화료 50% 감면 (월 최대 11,000원)"
+   },
+   {
+    "main": "생계·의료급여 수급자",
+    "sub": "월 최대 33,500원 감면",
+    "say": "생계, 의료급여 수급자는 더 많이 깎아줘요.",
+    "cap": "생계·의료급여: 기본감면 26,000원 + 통화료 50% (월 최대 33,500원)"
+   },
+   {
+    "main": "장애인·차상위도 대상",
+    "sub": "차상위 월 최대 21,500원",
+    "say": "장애인과 차상위 계층도 감면받을 수 있어요.",
+    "cap": "장애인 35% 감면 · 차상위 월 최대 21,500원"
+   }
+  ],
+  "steps": [
+   {
+    "main": "휴대폰으로 1523",
+    "sub": "통신감면 안내센터",
+    "say": "휴대폰으로 국번 없이 일오이삼에 전화하거나,",
+    "cap": "휴대폰으로 ☎1523 (이동통신사 통신감면 안내센터)"
+   },
+   {
+    "main": "주민센터 · 대리점 · 복지로",
+    "sub": "복지로 '요금감면서비스'",
+    "say": "주민센터, 통신사 대리점, 복지로에서 신청하세요.",
+    "cap": "주민센터·통신사 대리점·복지로(요금감면서비스)에서 신청"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "기초생활수급자, 차상위계층, 기초연금수급자, 장애인, 국가유공자, 단체 및 시설",
+  "기초연금 수급자": "기본료 및 통화료 50% 감면 (월 최대 11,000원 감면)",
+  "기초생활수급자": "생계·의료급여 수급자: 기본감면 26,000원 및 통화료 50% 감면(월 최대 33,500원) / 주거·교육급여 수급자: 기본감면 11,000원 및 통화료 35% 감면(월 최대 21,500원)",
+  "차상위계층": "기본감면 11,000원 및 통화료 35% 감면(월 최대 21,500원). 가구당 4인(만6세 이하는 제외)까지 감면 가능",
+  "장애인·국가유공자": "기본료, 국내 음성/데이터 통화료 35% 감면",
+  "신청": "이동통신사 통신감면 안내센터(휴대폰 ☎1523), 통신사 대리점, 주민센터, 복지로(요금감면서비스)"
+ },
+ "evidence": [
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "기초생활수급자, 차상위계층, 기초연금수급자, 장애인, 국가유공자, 단체 및 시설을 지원합니다.",
+   "snapshot": "radar/evidence/telecom-discount-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "※ 가구당 4인(소득인정액 조사에 포함된 가구원으로 만6세 이하는 제외)까지 감면 가능",
+   "snapshot": "radar/evidence/telecom-discount-2026/1.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "- 생계. 의료 급여 수급자 : 기본감면 26,000원 및 통화료 50% 감면(월최대 33,500원 감면)",
+   "snapshot": "radar/evidence/telecom-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "- 주거. 교육 급여 수급자 : 기본감면 11,000원 및 통화료 35% 감면(월최대 21,500원 감면)",
+   "snapshot": "radar/evidence/telecom-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "(장애인/국가유공자/단체) 기본료, 국내 음성/데이터 통화료 35% 감면",
+   "snapshot": "radar/evidence/telecom-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "(차상위계층) 기본감면 11,000원 및 통화료 35% 감면(월최대 21,500원 감면)",
+   "snapshot": "radar/evidence/telecom-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "(기초연금수급자) 기본료 및 통화료 50%감면(월최대 11,000원 감면)",
+   "snapshot": "radar/evidence/telecom-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257",
+   "quote": "이동통신사 통신감면 안내센터(휴대폰 ☎1523), 통신사 대리점, 주민센터, 복지로(www.bokjiro.go.kr) 홈페이지 등을 이용하여 신청할 수 있습니다.",
+   "snapshot": "radar/evidence/telecom-discount-2026/3.txt"
+  }
+ ],
+ "source": "복지로 이동통신요금감면 (과기정통부)",
+ "source_urls": [
+  "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003257"
+ ],
+ "verified": {
+  "at": "2026-12-11",
+  "official_page_opened": true,
+  "notes": "12/11 18:55 KST Chrome으로 복지로 중앙부처 복지서비스 상세 '이동통신요금감면'(WLF00003257, 담당 과학기술정보통신부 통신경쟁정책과, 기준연도 2026, 문의 (이동전화) 국번없이 1523, 지원주기 월, 제공유형 감면)을 열어 지원대상·서비스 내용·신청방법·추가정보 탭 확인. 기초연금수급자 기본료 및 통화료 50% 감면(월 최대 11,000원), 생계·의료 26,000원+50%(월 최대 33,500원), 주거·교육/차상위 11,000원+35%(월 최대 21,500원), 장애인·국가유공자 35%, 차상위 가구당 4인(만6세 이하 제외)까지, 신청 1523·대리점·주민센터·복지로. 신청 기간 제한은 페이지에 없음('상시'라고 쓰지 않음). 알뜰폰 제외·중복 감면 불가는 2018년 공지에만 있어 영상에서 뺌. 소급 여부 미확인이라 '못 받는다' 대신 '신청해야 깎아줘요'로만 표현."
+ },
+ "tags": [
+  "통신요금감면",
+  "기초연금",
+  "휴대폰요금",
+  "요금감면",
+  "과학기술정보통신부"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "기초연금 어르신 폰요금 월 최대 11,000원, 신청해야 깎아줘요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "기초연금 어르신 휴대폰 요금 절반 감면, 월 최대 11,000원"
+  },
+  {
+   "pattern": "question",
+   "title": "기초연금 받으세요? 휴대폰 요금 감면 신청하셨어요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "전화 한 통(1523)이면 폰요금 월 최대 11,000원 감면"
+  },
+  {
+   "pattern": "check",
+   "title": "기초연금 받으면 폰요금 월 최대 11,000원 감면 나와요"
+  }
+ ],
+ "title": "기초연금 어르신 폰요금 월 최대 11,000원, 신청해야 깎아줘요",
+ "title_pattern": "loss",
+ "hook_line": "어르신 폰요금 감면 받으세요?",
+ "pill": "과학기술정보통신부 · 통신요금 감면",
+ "intro_s": 1.2,
+ "thumb_sub": "매달 휴대폰 요금 50% 감면"
+}
