@@ -234,7 +234,7 @@ def scene_hook(im, sc, t, T, card, hook):
     glowp = clamp((t - pulse_t + 0.1) / 0.15) * math.exp(-max(0, t - pulse_t) * 1.2)
     if hook == 'deadline' and dday(card) is not None and dday(card) >= 0:
         top_txt, top_col, top_size = f'D-{dday(card)}', RED, 190
-        sub = '마감 전에 신청하세요'
+        sub = card.get('deadline_sub', '마감 전에 신청하세요')
         chip = f'{card["audience"]} {card.get("audience_noun", "")}'.strip()
     else:
         top_txt, top_col, top_size = card['audience'], YEL, 150

@@ -1,0 +1,202 @@
+{
+ "id": "onnuri-special-discount-1213",
+ "program": "디지털 온누리상품권 12월 특별 할인 (중소벤처기업부)",
+ "short_name": "온누리 10% 할인",
+ "region": "전국",
+ "hook": "deadline",
+ "hook_note": "hooks_rotation[hook_next 37 % 3] = deadline",
+ "hook_beats": {
+  "deadline": [
+   {
+    "say": "마감 십팔 일 전, 온누리상품권 쓰세요?",
+    "cap": "마감 D-18, 온누리상품권 쓰세요?"
+   },
+   {
+    "say": "이번 달엔 십 퍼센트 할인, 최대 십칠만 원 아껴요.",
+    "cap": "12월 특별 할인 10% · 최대 17만 원 절약",
+    "expect": [
+     "17"
+    ]
+   }
+  ]
+ },
+ "structure": "viral",
+ "style": "forest",
+ "headline": [
+  "온누리상품권 쓰는 분",
+  "할인율 10%로 올라요"
+ ],
+ "headline_type": "news",
+ "audience": "온누리상품권 쓰는 분",
+ "audience_sub": "디지털 온누리 10% 할인",
+ "audience_noun": "",
+ "amount": "최대 17만 원 절약",
+ "amount_short": "최대 17만원",
+ "pay_note": "200만 원어치를 183만 원에",
+ "deadline": "2026-12-31",
+ "deadline_text": "12월 31일(목) 마감",
+ "publish_date": "2026-12-13",
+ "beats": {
+  "hook": [
+   {
+    "say": "디지털 온누리상품권 쓰세요?",
+    "cap": "디지털 온누리상품권 쓰세요?"
+   },
+   {
+    "say": "이번 달엔 십 퍼센트 할인, 최대 십칠만 원 아껴요.",
+    "cap": "12월 특별 할인 10% · 최대 17만 원 절약",
+    "expect": [
+     "17"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "할인율 7% → 10%",
+    "sub": "12월 10일~31일 특별 할인",
+    "say": "할인율이 칠 퍼센트에서 십 퍼센트로 올랐어요.",
+    "cap": "평시 7% → 특별 할인 10%"
+   },
+   {
+    "main": "100만 원 추가 구매",
+    "sub": "일반 할인 한도와 별도",
+    "say": "일반 할인과 따로, 백만 원 더 살 수 있어요.",
+    "cap": "일반 할인 100만 원과 별도로 100만 원 더"
+   },
+   {
+    "main": "예산 소진 시 조기 종료",
+    "sub": "그 뒤엔 7% 할인",
+    "say": "다만 예산이 떨어지면 일찍 끝날 수 있어요.",
+    "cap": "예산 소진 시 조기 종료 · 이후 7% 할인",
+    "bad": true
+   }
+  ],
+  "steps": [
+   {
+    "main": "디지털온누리 앱",
+    "sub": "별도 신청 없이",
+    "say": "따로 신청할 필요 없이 디지털온누리 앱에서,",
+    "cap": "별도 신청 없이 디지털온누리 앱에서"
+   },
+   {
+    "main": "사면 자동 할인",
+    "sub": "자동충전 설정 확인",
+    "say": "상품권을 사면 할인이 자동으로 붙어요.",
+    "cap": "구매하면 10% 할인 자동 적용"
+   }
+  ],
+  "deadline": [
+   {
+    "say": "특별 할인은 이달 마지막 날 밤 열한 시 반까지예요.",
+    "cap": "12월 31일(목) 오후 11시 30분까지"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "할인": "12월 10일부터 31일까지 디지털 온누리상품권 10% 특별 할인 (평시 7%에서 10%로 상향)",
+  "한도": "특별 할인으로 최대 100만 원 추가 구매. 12월 일반 할인 구매 한도 100만 원과 별도",
+  "최대 절약": "일반 할인과 특별 할인을 모두 이용하면 최대 200만 원 어치를 183만 원에 구매해 17만 원 절약",
+  "기간": "12월 10일 오전 0시 30분부터 12월 31일 오후 11시 30분까지. 특별 할인 예산이 소진되면 조기 종료될 수 있음",
+  "종료 후": "특별 할인 종료 이후에는 12월 일반 할인 잔여 구매 한도 내에서 7% 할인율 적용",
+  "보유 한도": "디지털 온누리상품권 최대 보유 한도 200만 원",
+  "신청": "별도 신청 없이 행사 기간에 디지털온누리 앱에서 상품권을 구매하면 자동 적용. 구매 전 앱에서 자동충전 설정 확인"
+ },
+ "evidence": [
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "이달 10일부터 31일까지 디지털 온누리상품권을 10% 특별 할인된 가격에 최대 100만 원을 추가 구매할 수 있다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "이번 특별 할인 한도는 기존 12월 일반 할인 구매 한도 100만 원과 별도로 적용된다. 이에 따라 일반 할인과 특별 할인을 모두 이용하면 최대 200만 원 어치를 183만 원에 구매해 17만 원을 절약할 수 있다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "특별 할인 기간에는 디지털 온누리상품권 할인율이 평시 7%에서 10%로 상향된다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "특별 할인은 별도 신청 없이 행사 기간에 디지털온누리 앱에서 상품권을 구매하면 자동으로 적용된다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "특별 할인 판매는 12월 10일 오전 0시 30분부터 12월 31일 오후 11시 30분까지 진행된다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "다만 특별 할인 예산이 소진되면 예정된 기간보다 조기에 종료될 수 있다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "특별 할인 종료 이후에는 12월 일반 할인 잔여 구매 한도 내에서 7% 할인율이 적용된다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977582",
+   "quote": "디지털 온누리상품권의 최대 보유 한도는 200만 원이다.",
+   "snapshot": "radar/evidence/onnuri-special-discount-1213/1.txt"
+  }
+ ],
+ "source": "정책브리핑 중기부 보도 (2026.12.09)",
+ "source_urls": [
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148977582"
+ ],
+ "verified": {
+  "at": "2026-12-12",
+  "official_page_opened": true,
+  "notes": "12/12 18:50 KST Chrome으로 대한민국 정책브리핑 정책뉴스 '디지털 온누리상품권 10% 특별 할인…이달 10~31일까지'(2026.12.09 중소벤처기업부, 문의 중기부 전통시장과 044-204-7908)를 열어 확인. 특별 할인 10%(평시 7%), 특별 할인 한도 100만 원(12월 일반 할인 한도 100만 원과 별도), 둘 다 쓰면 200만 원어치를 183만 원에(17만 원 절약), 판매 12/10 00:30~12/31 23:30, 예산 소진 시 조기 종료, 이후 7%, 별도 신청 없이 디지털온누리 앱 구매 시 자동 적용, 보유 한도 200만 원. 구매 자격 조건은 기사에 따로 없어 영상에서 대상 조건을 만들지 않음('누구나' 표현 안 씀). 17만 원은 일반+특별 할인을 모두 쓸 때의 최대치라 pay_note에 명시."
+ },
+ "tags": [
+  "온누리상품권",
+  "디지털온누리",
+  "특별할인",
+  "전통시장",
+  "중소벤처기업부"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "온누리상품권 10% 할인 12/31까지, 지나면 7%로 돌아가요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "신청 없이 앱에서 사면 끝, 온누리상품권 10% 할인"
+  },
+  {
+   "pattern": "question",
+   "title": "온누리상품권 쓰세요? 12월엔 10% 할인, 최대 17만원 절약"
+  },
+  {
+   "pattern": "countdown",
+   "title": "온누리상품권 10% 할인, 마감 18일 남았어요"
+  },
+  {
+   "pattern": "check",
+   "title": "온누리상품권 10% 할인 최대 17만원, 아직 안 사셨죠?"
+  }
+ ],
+ "title": "온누리상품권 10% 할인 최대 17만원, 아직 안 사셨죠?",
+ "title_pattern": "check",
+ "hook_line": "마감 18일, 10% 할인",
+ "pill": "중소벤처기업부 · 온누리상품권",
+ "intro_s": 1.2,
+ "thumb_sub": "12월 31일까지 10% 할인",
+ "deadline_sub": "할인 끝나기 전에 사세요",
+ "check_title": "이것만 확인하세요"
+}
