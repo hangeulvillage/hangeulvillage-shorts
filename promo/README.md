@@ -46,7 +46,8 @@
   추천 119,000원 (3편 + 게시글 문구 + 정사각형) / 월 정기 199,000원 (주 2편, 8편).
   The first quote (설영진, 노인 욕실의자, 2026-11-24) went out at 29,000원 and is honoured if accepted.
 - Quote rules (updated 2026-11-24 16:31, owner: "판단기준을 만들고 니가 알아서 견적서 넣어줘, 하루 최대 5건"):
-  - Daily cap (owner 2026-11-26 20:22, "3건으로 유지"): 스마트견적 3/day (24,000캐시 budget, resets 09:00) runs on its own.
+  - Daily cap (owner 2026-12-13 10:46, "1건으로 줄여"; was 3/day): 스마트견적 1/day (9,000캐시 budget, resets 09:00) runs on its own.
+    Manual quotes from chat ("숨고"): none unless the owner says "보내줘" for a specific request. No cash recharge.
     The owner no longer needs to say "숨고". If he does, Claude may add up to 2 hand-picked quotes; over that only with his "보내줘".
     Review conversion on 2026-12-09. Unread-48h quotes are refunded by 숨고 as bonus cash.
   - Manual picks: fresh (< 30 min), ≤ 3 quotes so far, photo-based store/service promo; prefer 119,000 package.
@@ -55,7 +56,7 @@
   - SEND when ALL: (a) result can be made from photos/screenshots as a 15-60 s vertical video (가게·제품·서비스 홍보,
     SNS/릴스/쇼츠, 광고 영상); (b) < 5 quotes so far (지정요청 to us: any count); (c) no stated budget under 50,000원;
     (d) no on-site filming, interviews, long-form (> 60 s) editing, motion-graphics/3D/animation work, or event coverage;
-    (e) today's manual count < 2 and today's total < 3. Price: 49,000 if 1편 wanted, 119,000 if several/unclear, 199,000/월 if ongoing ≥ 1 month.
+    (e) the owner said "보내줘" for it (since 2026-12-13 the cap is 1/day, used by 스마트견적). Price: 49,000 if 1편 wanted, 119,000 if several/unclear, 199,000/월 if ongoing ≥ 1 month.
     Tailor the first 2 lines to the request; always offer the free first-scene preview.
   - SKIP: 촬영 필요 (현장/출장/360), 행사(돌잔치·사내 행사) 영상, 모션그래픽·애니메이션, 롱폼 편집, 5+ quotes, blog/체험단/keyword ads/follower or cafe-comment work, ad-setup lessons, app UI demo series that need screen recording,
     vague SNS-account management with no video.
