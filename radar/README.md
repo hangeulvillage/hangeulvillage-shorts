@@ -60,6 +60,10 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
 ## Title hooks (since 2026-11-06)
 - Write 5 `title_candidates` per card, one per pattern: `loss` (신청 안 하면 못 받아요 / 지나면 못 받아요), `surprise` (소득·취업 상관없이…),
   `question` (…세요? …받으셨어요?), `countdown` (마감 N일 남았어요), `check` (…면 나와요, 아직 안 받으셨죠?).
+  Since 2026-12-14 also `warning` (…하지 마세요 / 그냥 두면 … / 이것 모르면 …), e.g. "기초연금, 그냥 두면 0원입니다", and add one
+  concrete, verified detail in brackets at the end when it fits: "(온라인 5분)", "(소득 상관없음)", "(12/24 마감)".
+  Source: read-only study of the 'AI 시스메이커' channel (owner's pick, 2026-12-14): its best shorts use a "don't do X / this
+  happens if you leave it" opening, a specific number, and a bracketed proof or benefit at the end of the title.
 - Pick the strongest as `title` + `title_pattern`: audience in the first ~8 chars, amount in the first ~20, one loss/surprise/urgency element,
   ≤ 40 chars where possible (Shorts cuts the rest). Every word must be true for the verified facts; no 누구나/무조건/100%.
 - Rotate patterns so each gets tried; the daily run records `title_pattern` per video and compares 48 h views and "계속 시청함" by pattern.
@@ -102,7 +106,9 @@ Every card now uses it (structure only; our content, facts and design stay ours)
   one of: loss ("신청 안 하면 0원이에요"), news ("11월부터 이렇게 바뀝니다"), opened ("오늘부터 신청 시작"),
   closing ("마감 D-5, 아직 안 하셨나요"). Must be literally true for this program (the fact gate applies to it too);
   rotate the line2 type and record it as `headline_type` (loss|news|opened|closing).
-- `"style"`: rotate navy → ember → forest by publish_date (day-of-year % 3) so videos do not all look the same.
+- `"style"`: rotate navy → ember → forest → paper by publish_date (day-of-year % 4) so videos do not all look the same.
+  `paper` (2026-12-14) is a light pastel background with dark text and dark cards, the look of the shorts of the channel studied
+  that day; compare its views_48h with the dark styles once it has ≥ 3 videos.
 - Topic choice: when two programs are equally solid, prefer the one with news value (just changed, opened in the
   last 3 days, or closes within 10 days).
 - Weekly snapshot: compare views_48h by headline_type and style once each has ≥ 3 videos; keep the best, still

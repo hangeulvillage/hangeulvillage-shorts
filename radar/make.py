@@ -36,11 +36,18 @@ STYLES = {
                'YEL': (255, 190, 80), 'CARD': (66, 24, 32), 'NAVY': (28, 8, 12), 'LINE': (130, 62, 72)},
     'forest': {'bg_top': (5, 26, 22), 'bg_bot': (12, 50, 42), 'pat': (22, 70, 60), 'glow': (30, 100, 84), 'pattern': 'grid',
                'YEL': (120, 240, 200), 'CARD': (16, 58, 50), 'NAVY': (4, 22, 18), 'LINE': (50, 110, 96)},
+    # 2026-12-14 (owner: study a better-performing automated Korean channel): light 'paper' look, dark text on a pastel
+    # background with dark cards, as that channel's shorts use. Only colours change; layout and facts stay the same.
+    'paper':  {'bg_top': (250, 238, 230), 'bg_bot': (240, 222, 214), 'pat': (226, 206, 198), 'glow': (6, 4, 2), 'pattern': 'dots',
+               'YEL': (214, 92, 30), 'CARD': (52, 40, 44), 'NAVY': (36, 26, 30), 'LINE': (120, 96, 100),
+               'FG': (36, 26, 30), 'SUB': (110, 92, 96), 'HI': (92, 44, 18), 'BAD': (120, 36, 44)},
 }
+FG = WHITE; SUB = GRAY  # text drawn straight on the background (dark styles: white/gray; paper: dark)
 STYLE = dict(STYLES['navy'])
 def set_style(name):
     st = STYLES.get(name or 'navy', STYLES['navy']); STYLE.clear(); STYLE.update(st)
     globals().update({k: st[k] for k in ('YEL', 'CARD', 'NAVY', 'LINE')})
+    globals().update({'FG': st.get('FG', WHITE), 'SUB': st.get('SUB', GRAY)})
 ISSUES = []
 REVIEW = []  # soft notes for the proofreader (do not fail QA)
 
@@ -211,13 +218,13 @@ def make_bg(card, chrome=True, variant=0):
         draw_accent(d, (W / 2, 262), l2, fit(l2.replace('{', '').replace('}', ''), 'B', 100, 1000, 60, 'headline 2'))
         d.text((W / 2, 1420), pill, font=F('D', fit(pill, 'D', 34, 900, 24, 'pill')), fill=YEL, anchor='mm')
         src = '출처: ' + card['source']
-        d.text((W / 2, 1462), src, font=F('R', fit(src, 'R', 30, 900, 22, 'source')), fill=GRAY, anchor='mm')
+        d.text((W / 2, 1462), src, font=F('R', fit(src, 'R', 30, 900, 22, 'source')), fill=SUB, anchor='mm')
         return im
     s = fit(pill, 'D', 40, 860, 28, 'pill'); tw = d.textlength(pill, font=F('D', s))
     d.rounded_rectangle([W / 2 - tw / 2 - 34, 230, W / 2 + tw / 2 + 34, 302], 36, fill=YEL)
     d.text((W / 2, 266), pill, font=F('D', s), fill=NAVY, anchor='mm')
     src = '출처: ' + card['source']
-    d.text((W / 2, 1462), src, font=F('R', fit(src, 'R', 30, 900, 22, 'source')), fill=GRAY, anchor='mm')
+    d.text((W / 2, 1462), src, font=F('R', fit(src, 'R', 30, 900, 22, 'source')), fill=SUB, anchor='mm')
     return im
 
 # ---------------- scenes ----------------
@@ -243,11 +250,11 @@ def scene_hook(im, sc, t, T, card, hook):
         text(im, (W / 2, 250), '3초 체크', 'B', 56, WHITE, alpha=1.0)
     s = fit(top_txt, 'B', top_size, 920, 90, 'hook top')
     text(im, (W / 2, 360), top_txt, 'B', s, top_col, scale=0.85 + 0.15 * back(t / 0.25), stroke=6)
-    text(im, (W / 2, 520), sub, 'B', fit(sub, 'B', 96, 940, 60, 'hook sub'), WHITE)
+    text(im, (W / 2, 520), sub, 'B', fit(sub, 'B', 96, 940, 60, 'hook sub'), FG)
     if glowp > 0.01:
         g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([140, 620, 940, 900], fill=(255, 212, 59, int(110 * glowp)))
         im.alpha_composite(g.filter(ImageFilter.GaussianBlur(60)))
-    text(im, (W / 2, 760), amount, 'B', fit(amount, 'B', 178, 980, 100, 'amount'), WHITE, scale=pulse, stroke=4)
+    text(im, (W / 2, 760), amount, 'B', fit(amount, 'B', 178, 980, 100, 'amount'), FG, scale=pulse, stroke=0 if FG != WHITE else 4)
     if chip:
         tag, col = chip, CARD
     else:
@@ -257,7 +264,7 @@ def scene_hook(im, sc, t, T, card, hook):
     rrect(im, [W / 2 - (tw / 2 + 40) * p, 980 - 52 * p, W / 2 + (tw / 2 + 40) * p, 980 + 52 * p], 30 * p, col)
     text(im, (W / 2, 978), tag, 'B', ts, WHITE, scale=p)
     note = card.get('pay_note', '')
-    if note: text(im, (W / 2, 1100), note, 'D', fit(note, 'D', 40, 940, 30, 'pay_note'), GRAY)
+    if note: text(im, (W / 2, 1100), note, 'D', fit(note, 'D', 40, 940, 30, 'pay_note'), SUB)
 
 def check_icon(d, cx, cy, r, color, p, cross=False):
     if p <= 0: return
@@ -277,7 +284,7 @@ def check_icon(d, cx, cy, r, color, p, cross=False):
 
 def scene_check(im, sc, t, T, card, hook):
     title = card.get('check_title', '나도 받을 수 있을까?')
-    text(im, (W / 2, 330), title, 'B', fit(title, 'B', 84, 960, 56, 'check title'), WHITE, scale=0.9 + 0.1 * ease_out(t / 0.2))
+    text(im, (W / 2, 330), title, 'B', fit(title, 'B', 84, 960, 56, 'check title'), FG, scale=0.9 + 0.1 * ease_out(t / 0.2))
     items = sc['beats']; n = len(items)
     gap = min(175, 690 / max(n, 1))
     for i, it in enumerate(items):
@@ -285,7 +292,7 @@ def scene_check(im, sc, t, T, card, hook):
         if lt < 0: continue
         p = ease_out(lt / 0.28); bad = it.get('bad', False); sub = it.get('sub')
         h = min(150 if sub else 120, gap - 18); y = 450 + i * gap; x = 90 + (1 - p) * 700
-        rrect(im, [x, y, x + 900, y + h], 28, (70, 30, 40) if bad else CARD, RED if bad else LINE, 3, alpha=p)
+        rrect(im, [x, y, x + 900, y + h], 28, STYLE.get('BAD', (70, 30, 40)) if bad else CARD, RED if bad else LINE, 3, alpha=p)
         d = ImageDraw.Draw(im)
         check_icon(d, x + 75, y + h / 2, 38, RED if bad else GREEN, clamp((lt - 0.12) / 0.3), cross=bad)
         ms = fit(it['main'], 'B', 50, 730, 34, 'check main')
@@ -297,13 +304,13 @@ def scene_check(im, sc, t, T, card, hook):
             d.text((x + 140, y + h / 2), it['main'], font=F('B', ms), fill=WHITE, anchor='lm')
 
 def scene_steps(im, sc, t, T, card, hook):
-    text(im, (W / 2, 330), card.get('steps_title', '신청 방법'), 'B', 84, WHITE, scale=0.9 + 0.1 * ease_out(t / 0.2))
+    text(im, (W / 2, 330), card.get('steps_title', '신청 방법'), 'B', 84, FG, scale=0.9 + 0.1 * ease_out(t / 0.2))
     steps = sc['beats']; n = len(steps); gap = min(240, 720 / max(n, 1)); h = min(170, gap - 50)
     for i, st in enumerate(steps):
         lt = T - st['t']
         if lt < 0: continue
         p = ease_out(lt / 0.3); y = 450 + i * gap + (1 - p) * 60; hi = i == n - 1
-        rrect(im, [90, y, 990, y + h], 30, (60, 52, 18) if hi else CARD, YEL if hi else LINE, 3, alpha=p)
+        rrect(im, [90, y, 990, y + h], 30, STYLE.get('HI', (60, 52, 18)) if hi else CARD, YEL if hi else LINE, 3, alpha=p)
         d = ImageDraw.Draw(im)
         r = 46 * back(clamp((lt - 0.05) / 0.3))
         if r > 1:
@@ -348,7 +355,7 @@ def scene_deadline(im, sc, t, T, card, hook):
         im.alpha_composite(stamp, (int(W / 2 + 270 - stamp.width / 2), int(860 - stamp.height / 2)))
 
 def scene_cta(im, sc, t, T, card, hook):
-    text(im, (W / 2, 330), '댓글로 남겨 주세요', 'B', 84, WHITE, scale=0.9 + 0.1 * ease_out(t / 0.2))
+    text(im, (W / 2, 330), '댓글로 남겨 주세요', 'B', 84, FG, scale=0.9 + 0.1 * ease_out(t / 0.2))
     p = back((t - 0.1) / 0.35)
     if p > 0:
         bw, bh = 820 * p, 300 * p; cx, cy = W / 2, 640
@@ -364,7 +371,7 @@ def scene_cta(im, sc, t, T, card, hook):
         q = ease_out((T - sc['beats'][1]['t']) / 0.3)
         if q > 0:
             text(im, (W / 2, 950), '받을 수 있는 지원금', 'B', 76, YEL, alpha=q, scale=0.9 + 0.1 * q)
-            text(im, (W / 2, 1050), '찾아서 답글로 알려드려요', 'B', 62, WHITE, alpha=q)
+            text(im, (W / 2, 1050), '찾아서 답글로 알려드려요', 'B', 62, FG, alpha=q)
     if t > 1.0:
         bb = math.sin((t - 1.0) * 6) * 12; x, y = 960, 1130 + bb
         ImageDraw.Draw(im).polygon([(x - 34, y - 40), (x + 34, y - 40), (x, y + 10)], fill=YEL)
@@ -397,7 +404,7 @@ def scene_recap(im, sc, t, T, card, hook):
     """Closing summary card: everything on one screen (people pause/screenshot it), then the video loops."""
     p = back(t / 0.35)
     text(im, (W / 2, 300), '한눈에 정리', 'B', 92, YEL, scale=0.85 + 0.15 * p, stroke=4)
-    text(im, (W / 2, 400), '캡처해 두세요', 'D', 50, WHITE, alpha=clamp(t / 0.3))
+    text(im, (W / 2, 400), '캡처해 두세요', 'D', 50, FG, alpha=clamp(t / 0.3))
     steps = card['beats'].get('steps') or [{}]
     rows = [('대상', card['audience'], card['audience_sub']), ('금액', card['amount'], ''),
             ('신청', steps[0].get('main', ''), steps[0].get('sub', '')), ('기한', deadline_label(card), '')]
@@ -435,10 +442,10 @@ def rank_strip(im, card, shown, T, y=1095):
 
 def scene_rk_hook(im, sc, t, T, card, hook):
     p = back(t / 0.35)
-    text(im, (W / 2, 330), card.get('rank_by', ''), 'D', 56, WHITE, alpha=clamp(t / 0.3))
+    text(im, (W / 2, 330), card.get('rank_by', ''), 'D', 56, FG, alpha=clamp(t / 0.3))
     text(im, (W / 2, 560), f'TOP {len(card["items"])}', 'B', 300, YEL, scale=0.7 + 0.3 * p, stroke=8)
     q = ease_out((t - 0.5) / 0.4)
-    if q > 0: text(im, (W / 2, 860), '1위는 마지막에 공개', 'B', 72, WHITE, alpha=q, scale=0.9 + 0.1 * q)
+    if q > 0: text(im, (W / 2, 860), '1위는 마지막에 공개', 'B', 72, FG, alpha=q, scale=0.9 + 0.1 * q)
     rank_strip(im, card, set(), T, y=1000)
 
 def scene_rk_item(im, sc, t, T, card, hook):
@@ -452,7 +459,7 @@ def scene_rk_item(im, sc, t, T, card, hook):
     if p > 0.5: text(im, (cx, cy + 4), f'{r}위', 'B', 120, WHITE if top1 else NAVY, scale=p)
     q = ease_out((t - 0.15) / 0.3)
     name = it['name']
-    text(im, (W / 2, 610), name, 'B', fit(name, 'B', 96, 980, 56, 'rank name'), WHITE, alpha=q, stroke=4)
+    text(im, (W / 2, 610), name, 'B', fit(name, 'B', 96, 980, 56, 'rank name'), FG, alpha=q, stroke=0 if FG != WHITE else 4)
     rows = [('대상', it['who']), ('금액', it['amount']), ('마감', item_deadline(card, it)), ('신청', it.get('apply', ''))]
     y = 690
     for i, (k, v) in enumerate(rows):
@@ -470,7 +477,7 @@ def scene_rk_item(im, sc, t, T, card, hook):
 def scene_rk_recap(im, sc, t, T, card, hook):
     p = back(t / 0.35)
     text(im, (W / 2, 300), f'TOP {len(card["items"])} 한눈에', 'B', 88, YEL, scale=0.85 + 0.15 * p, stroke=4)
-    text(im, (W / 2, 395), '캡처해 두세요', 'D', 48, WHITE, alpha=clamp(t / 0.3))
+    text(im, (W / 2, 395), '캡처해 두세요', 'D', 48, FG, alpha=clamp(t / 0.3))
     y = 470
     for i, it in enumerate(sorted(card['items'], key=lambda x: x['rank'])):
         q = ease_out((t - 0.1 - i * 0.1) / 0.3)
@@ -641,7 +648,7 @@ def make_copy(card):
     if len(title) > 40: REVIEW.append(f'title {len(title)} chars: Shorts shows ~40, put the hook first')
     amt = card.get('amount_short', '')
     if amt and amt not in title[:22]: REVIEW.append('amount not in the first ~20 chars of the title')
-    if not card.get('title_pattern'): REVIEW.append('title_pattern missing (loss|surprise|question|countdown|check)')
+    if not card.get('title_pattern'): REVIEW.append('title_pattern missing (loss|surprise|question|countdown|check|warning)')
     tags = card.get('tags', [])
     hashtags = ' '.join('#' + t.replace(' ', '') for t in (tags[:4] + ['지원금', '정부지원금']))
     hashtags = ' '.join(dict.fromkeys(hashtags.split()))
