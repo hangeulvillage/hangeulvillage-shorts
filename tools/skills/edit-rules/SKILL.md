@@ -17,6 +17,8 @@ fix it, then append the rule here (and in the run's lessons), so the next video 
 - 2026-12-15 Qwen3-TTS: sohee (female) approved ("목소리 괜찮아"). Male voice must sound 신뢰감 있는 (calm, deep, steady);
   "소리가 중간 중간 끊기는 느낌" -> keep natural pauses (only pauses > 0.5 s shortened, 0.25 s kept), speed-up ≤ 1.12x shorts,
   ≤ 1.05x long-form, fades on every line, no hard cuts between words.
+- 2026-12-15 owner picked male voice **B** ("끊김줄인버전 b도 … 이걸로 해주고": 50대 시사 프로그램 진행자 톤, smooth
+  version) -> tools/voices/male_ref.wav = B (A kept as male_ref_A.wav).
 - Never clone a real person's voice (owner declined his own on 2026-12-15).
 - Words the voice misreads go in tools/voices/pronounce.json (용어 사전), not in the subtitles.
 
