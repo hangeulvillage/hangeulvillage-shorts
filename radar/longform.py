@@ -127,27 +127,38 @@ def make_voice(card, voice, work):
     if not qv:
         from supertonic import TTS
         tts = TTS(model='supertonic-3'); st = tts.get_voice_style('M4')
+    import num_check as nc  # Whisper second ear for numbers (owner approved 2026-12-15)
+    def take(line):
+        if qv:
+            return qv.synth(line, voice, tempo=1.05)
+        w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
+        return np.asarray(w, dtype=np.float32).squeeze()
     report = []; n = 0
     for ci, si, ch, sl in all_slides(card):
         sl['wavs'] = []
         for li, line in enumerate(sl['say']):
             target = hangulize(line); best = None
             for _ in range(2):
-                if qv:
-                    y = qv.synth(line, voice, tempo=1.05)
-                else:
-                    w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
-                    y = np.asarray(w, dtype=np.float32).squeeze()
+                y = take(line)
                 if not len(y) or np.abs(y).max() < 0.01: continue
                 heard = hear(y); sim = lcs_ratio(target, hangulize(heard))
                 if best is None or sim > best[0]: best = (sim, y, heard)
                 if sim >= 0.85: break
             if best is None: sys.exit(f'TTS produced only silence: {line}')
             sim, y, heard = best
+            num = {}
+            if nc.spoken_values(line):
+                ok, wt, miss = nc.check('', y, SR, say=line)
+                if not ok and sim < 0.85:  # both ears unsure about a number line: one more take
+                    y2 = take(line); h2 = hear(y2); s2 = lcs_ratio(target, hangulize(h2)); ok2, wt2, miss2 = nc.check('', y2, SR, say=line)
+                    if ok2 or s2 > sim: y, heard, sim, ok, wt, miss = y2, h2, s2, ok2, wt2, miss2
+                num = {'whisper': wt, 'numbers_ok': ok}
+                if not ok:  # Korean ASR fine but Whisper not: Whisper often mishears (339,700 for 349,700), so a note only
+                    (ISSUES if sim < 0.85 else NOTES).append(f'number check: said "{line}" whisper heard "{wt}" (missing {sorted(miss)})')
             p = f'{work}/v{n:03d}.wav'; n += 1
             sf.write(p, y / max(1e-6, np.abs(y).max()) * 0.85, SR)
             sl['wavs'].append((p, len(y) / SR))
-            report.append({'line': line, 'heard': heard, 'sim': round(sim, 2)})
+            report.append({'line': line, 'heard': heard, 'sim': round(sim, 2), **num})
             if sim < 0.75: ISSUES.append(f'voice check weak: said "{line}" heard "{heard}"')
     return report
 

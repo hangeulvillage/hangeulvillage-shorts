@@ -17,4 +17,5 @@ fi
 python3 -c "from supertonic import TTS; TTS(model='supertonic-3')" >/dev/null 2>&1
 # Qwen3-TTS voice (owner-approved 2026-12-15, tools/qwen_voice.py). If this fails the makers fall back to supertonic.
 pip install --break-system-packages -q qwen-tts >/dev/null 2>&1 || echo "qwen-tts not installed: old voice will be used"
+pip install --break-system-packages -q faster-whisper >/dev/null 2>&1 || echo "faster-whisper not installed: number double-check skipped"
 echo "radar pipeline ready"

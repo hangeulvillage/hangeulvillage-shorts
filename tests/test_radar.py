@@ -128,3 +128,17 @@ def test_recut_skips_covered_chapters():
     import recut
     assert recut.covered_by({'title': '기초연금'})  # basic-pension cards exist
     assert recut.covered_by({'title': '없는지원금테스트'}) == []
+
+
+def test_number_parsers():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import num_check as nc
+    assert nc.values('34만 9,700원') == {349700}
+    assert nc.values('87만 5천 5백 33원') == {875533}
+    assert nc.values('1억 3천만 원') == {130000000}
+    assert nc.values('12월 24일까지') == {12, 24}
+    assert nc.spoken_values('최대 팔십칠만 오천오백삼십삼 원') == {875533}
+    assert nc.spoken_values('십사만 팔천 개') == {148000}
+    assert nc.spoken_values('만 육십오 세 이상') == {65}
+    assert nc.spoken_values('십이월 이십사일까지') == {12, 24}
+    assert nc.spoken_values('혼자 사시면 이번 사업') == set()

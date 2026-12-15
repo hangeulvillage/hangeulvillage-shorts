@@ -135,6 +135,7 @@ def make_voice(card, voice, work):
             REVIEW.append(f'Qwen voice unavailable ({e}); used supertonic M4 instead'); qv = None; voice = 'M4'
     tts = None if qv else TTS(model='supertonic-3'); st = None if qv else tts.get_voice_style(voice)
     warm = 'lowshelf=f=160:g=1.0,highshelf=f=6000:g=-1.5'
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools')); import num_check as nc
     report = []
     for scene in ('hook', 'items', 'check', 'steps', 'deadline', 'cta'):
         for k, b in enumerate(card['beats'].get(scene, [])):
@@ -159,10 +160,18 @@ def make_voice(card, voice, work):
                 if sim >= 0.85 and exp_ok: break
             if best is None: sys.exit(f'TTS produced only silence for {scene}{k}: "{b["say"]}"')
             _, y, heard, sim, exp_ok = best
+            num = {}
+            if nc.values(b.get('cap', '')) or nc.spoken_values(b['say']):  # Whisper second ear for numbers (owner 2026-12-15)
+                ok, wt, miss = nc.check(b.get('cap', ''), y, SR, say=b['say'])
+                num = {'whisper': wt, 'numbers_ok': ok}
+                if ok and not exp_ok:
+                    exp_ok = True; REVIEW.append(f'{scene}{k}: Korean ASR missed a number but Whisper heard it ("{wt}")')
+                elif not ok and exp_ok:
+                    REVIEW.append(f'{scene}{k}: Whisper heard "{wt}" (missing {sorted(miss)}); Korean ASR was fine')
             y = y / max(1e-6, np.abs(y).max()) * 0.85
             path = f'{work}/{scene}{k}.wav'; sf.write(path, y, SR)
             b['wav'] = path; b['dur'] = round(len(y) / SR, 3)
-            report.append({'beat': f'{scene}{k}', 'say': b['say'], 'heard': heard, 'sim': round(sim, 2), 'expect_ok': exp_ok})
+            report.append({'beat': f'{scene}{k}', 'say': b['say'], 'heard': heard, 'sim': round(sim, 2), 'expect_ok': exp_ok, **num})
             if sim < 0.75 or not exp_ok:
                 ISSUES.append(f'voice check weak {scene}{k}: said "{b["say"]}" heard "{heard}"')
     return report

@@ -57,6 +57,12 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
 - Title ≤ 60 chars: audience + amount + action + (M/D 마감). No exaggeration ("누구나", "무조건" are banned)
   and no promise that the viewer will be selected.
 
+## Number double-check (owner approved 2026-12-15)
+Every line with money, dates or counts is heard twice: the Korean ASR (sherpa, `expect`/similarity) and Whisper (`tools/num_check.py`,
+faster-whisper small; numbers from `cap` digits, else from the Korean number words in `say`). Both fail → QA issue (fix the line).
+Only Whisper fails → a review note: Whisper itself mishears some amounts (339,700 for 349,700 while sherpa heard 삼십사만 구천칠백),
+so read the line in voice_report before posting. Long-form makes one more take when both ears are unsure.
+
 ## Thumbnail / click design
 - Yellow band: who it is for (the viewer recognises themself), huge amount, red deadline + D-N badge.
 - The first video frame repeats the same three facts, so a viewer who taps the thumbnail sees them instantly.
