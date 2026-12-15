@@ -31,7 +31,7 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
 ## Card rules (the facts are the product: never guess)
 - **No repeats (owner 2026-12-15):** a program we already posted (any earlier card in `radar/cards`) is never made again, not as a
   deadline reminder, not in another colour or year. `run.py make`, `make.py` and `validate_card.py` stop with "duplicate topic".
-  Only the weekly TOP 5 ranking and the blog roundup may list covered programs. Before searching, list `radar/cards/*.json` programs
+  Only the blog roundup may list covered programs (the weekly TOP 5 ranking stopped 2026-12-15). Before searching, list `radar/cards/*.json` programs
   and pick something new; if no new program passes the fact gate today, make nothing and say so.
 - **Evidence (required for cards published from 2026-11-17):** `"evidence": [{"url": "<official page>", "quote": "<the exact
   sentences copied from it>"}]`. `validate_card.py` checks that EVERY number and date in `facts`, `amount`, `deadline`
@@ -78,6 +78,16 @@ The video opens on the thumbnail itself (slow zoom-out) while the first hook lin
 Length = `intro_s` (default 1.2 s, `--intro` overrides, 0 = off), never longer than the first voice line or 2 s.
 Because frame 0 = the thumbnail, "동영상에서 선택 → first frame" in YouTube Studio gives the designed thumbnail even without custom-thumbnail rights.
 
+## Audience and Facebook reach (2026-12-15, Windsor data 11/15–12/14)
+- Reach follows the topic: broad audiences (저소득·수급 가구, 60세 이상, 무주택·월세, 아이 키우는 가정, 한부모, 청년) reached 110–255 people
+  on Facebook and 300–1,557 YouTube views; narrow ones (소상공인 7/3, 프리랜서 출산 5/74, 상품권 할인 1/111) and repeats (노인일자리 재알림 15,
+  문화누리 재알림 1) got almost nothing. Pick a broad, not-yet-covered program first (radar_config.topic_rules); narrow only when no broad one
+  passes the fact gate.
+- Every daily run: read yesterday's and the day before's Facebook posts with Windsor (`facebook_organic`, account 1325899557282495,
+  fields post_id, post_created_time, post_message_oneline, post_impressions_unique; date_preset last_3d) and store
+  `radar_videos.<id>.fb_reach_48h` for posts 40–56 h old (match by title). YouTube views per video also come from Windsor (`youtube`,
+  account 203909, fields video_title, published_at, views); Studio stays the fallback. Never read Windsor account 203787 (melodynmemory).
+
 ## Upload timing (since 2026-11-09, asked by the account owner: find the best upload time/interval from data and switch to it)
 State lives in `radar_config.timing_test` (phase, history). The daily run collects data and applies the rules below by itself.
 - Data (every run): for each of our public YouTube videos up to 4 days old, append `{at, age_h, views}` to `radar_videos.<id>.yt_views_log`
@@ -118,8 +128,10 @@ Every card now uses it (structure only; our content, facts and design stay ours)
 - Weekly snapshot: compare views_48h by headline_type and style once each has ≥ 3 videos; keep the best, still
   try the others once a week.
 
-## Weekly TOP 5 ranking (since 2026-11-15, asked by the account owner: "TOP 5 순위 주 1회 일반 영상 대신")
-When the card's publish_date is a **Monday**, make a ranking card instead of a single-program card
+## Weekly TOP 5 ranking — STOPPED 2026-12-15 (owner approved the recommendation; Mondays now get a normal single-program card)
+Why: Windsor data 11/15–12/14: ranking YouTube views 57/59/146/158 vs single-topic median ~220, Facebook reach 15/181/110/64/0, and every
+ranking re-lists programs we already covered. The renderer below stays for reference only; do not make ranking cards.
+(Old rule:) When the card's publish_date is a **Monday**, make a ranking card instead of a single-program card
 (example: see the format below; renderer: `"format": "ranking"`, always uses the viral structure + a closing TOP-N recap).
 - 4–5 programs ranked by ONE objective criterion written in `rank_by` ("마감 임박순 · M월 D일 기준" or "금액 큰 순"),
   never by opinion. Rank 1 = most urgent / biggest.
@@ -143,6 +155,12 @@ Extra step **5f** of the daily radar run, every **Thursday** (KST), after 5d/5e:
    the Naver paste kit (doc id `<date>_roundup`). Record radar_config.blog.roundups[] {date, url, programs}.
 It adds no new facts (only cards verified ≤ 30 days ago with deadlines still ahead), so it does not go through the fact gate
 again. Purpose: one fresh hub post per week for search traffic and AdSense volume, linking every single post.
+Google indexing (2026-12-15): Search Console showed 20 real posts "발견됨 - 현재 색인이 생성되지 않음" (found, not crawled yet).
+After every new Tistory post (short, long-form, roundup): Search Console (Chrome, l0615p) → top box "URL 검사" → the post URL
+(https://jiwongeumradar.tistory.com/N, never /m/N) → "색인 생성 요청" (≈1206,312) → wait ~40 s for "색인 생성 요청됨" → 닫기.
+Also request up to 3 older posts a day from 페이지 → "발견됨 - 현재 색인이 생성되지 않음" until that list is empty (Google allows ~10 a day).
+Requested on 2026-12-15: /21 /23 /24 /26 /28. Normal, ignore: "/m/N 대체 페이지(표준 태그)" (mobile copies), "/search" robots block,
+"/category/…" pages.
 Backfill (5d) may now take **up to 3** older videos per run until every qa_pass video has a blog post.
 
 ## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
