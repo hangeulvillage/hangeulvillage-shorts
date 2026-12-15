@@ -1,0 +1,202 @@
+{
+ "id": "medical-aid-2026",
+ "program": "의료급여 (보건복지부)",
+ "short_name": "의료급여",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "rotation said deadline (hook_next 40) but the program has no deadline, so check was used",
+ "structure": "viral",
+ "style": "forest",
+ "headline": [
+  "병원비 부담되는 저소득 가구",
+  "신청해야 줄어들어요"
+ ],
+ "headline_type": "loss",
+ "audience": "소득 적은 가구",
+ "audience_sub": "의료급여 · 연중 신청",
+ "audience_noun": "",
+ "amount": "의원 1,000원",
+ "amount_short": "의원 1,000원",
+ "pay_note": "동네 의원 외래 본인부담금 (급여 항목)",
+ "deadline": null,
+ "deadline_text": "연중 신청 · 주민센터",
+ "publish_date": "2026-12-16",
+ "beats": {
+  "hook": [
+   {
+    "say": "소득은 적은데, 병원비가 걱정되세요?",
+    "cap": "소득은 적은데 병원비 걱정되세요?"
+   },
+   {
+    "say": "의료급여를 받으면, 동네 의원 진료비가 천 원이에요.",
+    "cap": "의료급여: 동네 의원 외래 1,000원 (급여 항목)"
+   }
+  ],
+  "check": [
+   {
+    "main": "1인 월 1,025,695원 이하",
+    "sub": "소득인정액 · 4인 2,597,895원 (2026년)",
+    "say": "소득과 재산을 합친 금액이 기준 이하여야 해요.",
+    "cap": "소득인정액 1인 1,025,695원 이하 (2026년)"
+   },
+   {
+    "say": "약국에서는 오백 원만 내면 돼요.",
+    "cap": "약국 500원 · 입원은 1종 없음, 2종 10%",
+    "main": "약국 본인부담금 500원",
+    "sub": "입원: 1종 본인부담 없음 · 2종 10%"
+   },
+   {
+    "main": "부양의무자 기준 있음",
+    "sub": "따져 보는 가족: 부모·자녀와 그 배우자",
+    "bad": true,
+    "say": "단, 부모나 자녀가 부양할 수 있으면 안 될 수 있어요.",
+    "cap": "부양의무자가 부양 중이면 제외될 수 있어요"
+   }
+  ],
+  "steps": [
+   {
+    "main": "주민센터에 연중 신청",
+    "sub": "가족이 대신 신청해도 돼요",
+    "say": "사는 곳 주민센터에서 언제든지 신청할 수 있어요.",
+    "cap": "주소지 읍·면·동에 연중 신청"
+   },
+   {
+    "main": "동네 의원부터 이용",
+    "sub": "절차를 안 지키면 진료비 전액 본인 부담",
+    "say": "병원은 동네 의원부터 가세요. 순서를 안 지키면, 진료비를 전부 내야 해요.",
+    "cap": "의원 먼저 → 의뢰서 받고 큰 병원"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "가구의 소득인정액이 의료급여 선정기준(기준 중위소득 40%) 이하이면서 부양의무자 기준을 충족하는 가구. 2026년 선정기준 1인 1,025,695원, 2인 1,679,717원, 3인 2,143,614원, 4인 2,597,895원 (월)",
+  "외래 본인부담금": "1종은 의원 1,000원, 병원·종합병원 1,500원, 상급종합병원 2,000원, 약국 500원. 2종은 의원 1,000원, 병원급 이상 15%, 약국 500원",
+  "입원 본인부담금": "1종 없음, 2종 10%",
+  "본인부담 상한": "1종은 매 30일간 5만원, 2종은 연간 80만원을 초과하면 초과금액 전액 지원 (2종이 요양병원에 240일 넘게 입원하면 연간 120만원)",
+  "부양의무자": "부양의무자가 없거나, 있어도 부양능력이 없거나 부양을 받을 수 없는 경우여야 함. 부양의무자는 1촌 직계혈족(부모, 아들·딸 등)과 그 배우자",
+  "이용 순서": "의원 → 병원·종합병원 → 상급종합병원 순서(예외 있음). 절차를 지키지 않으면 진료비 전액 본인 부담. 건강보험 급여대상 항목 지원이 원칙",
+  "신청": "주소지 관할 시·군·구 / 읍·면·동에 연중 신청. 가구원, 친족, 그 밖의 관계인도 신청 가능. 실제 거주지에서도 신청 가능. 문의 보건복지상담센터 129"
+ },
+ "evidence": [
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "수급권자 가구의 가구원 및 그 친족, 그 밖의 관계인이 수급권자의 주민등록상 주소지 관할 시 · 군 · 구/읍 · 면 · 동(국가유공자는 보훈지청, 국가무형문화재 보유자는 문화재청)에 연중 신청",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "실제 거주지가 주민등록상 주소지와 다른 경우, 실제 거주지에서도 신청 가능합니다",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "의료급여는 저소득계층의 의료비부담을 국가가 지원하는 제도로써, [국민건강보험 요양급여 기준]에 의한 급여대상 항목에 대한 의료비 지원을 원칙으로 함",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "구분\t1차(의원)\t2차(병원,종합병원)\t3차(상급종합병원)\t약국*\n1종\t입원\t없음\t없음\t없음\t-\n외래\t1,000원\t1,500원\t2,000원\t500원\n2종\t입원\t10%\t10%\t10%\t-\n외래\t1,000원\t15%\t15%\t500원",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "1종 수급자\n: 매 30일간 5만원을 초과한 경우, 초과금액 전액\n2종 수급자\n: 연간 80만원을 초과한 경우, 초과금액 전액. 다만, 요양병원에 240일을 초과하여 입원하는 경우 연간 120만원으로 함.",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "의료급여 수급자는 1차의료급여기관에 우선 의료급여를 신청하여야 하며, 2차의료급여기관, 3차의료급여기관 순서로 이용할 수 있음(예외 있음)",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "의료급여 절차를 지키지 않는 경우 발생한 진료비 전액을 본인이 부담",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+   "quote": "안내전화 : 보건복지상담센터 국번없이 129(무료)",
+   "snapshot": "radar/evidence/medical-aid-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010300",
+   "quote": "2026년 급여종류별 수급자 선정기준",
+   "snapshot": "radar/evidence/livelihood-benefit-2027/2.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010300",
+   "quote": "구분\t1인가구\t2인가구\t3인가구\t4인가구\t5인가구\t6인가구\n생계급여(중위 32%)",
+   "snapshot": "radar/evidence/livelihood-benefit-2027/2.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010300",
+   "quote": "의료급여(중위 40%)\t1,025,695\t1,679,717\t2,143,614\t2,597,895",
+   "snapshot": "radar/evidence/livelihood-benefit-2027/2.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010300",
+   "quote": "부양의무자가 없거나 부양의무자가 있어도 부양능력이 없거나 또는 부양을 받을 수 없는 경우",
+   "snapshot": "radar/evidence/livelihood-benefit-2027/2.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10708010300",
+   "quote": "수급권자의 1촌 직계혈족(부모, 아들 · 딸 등) 및 그 배우자(며느리, 사위 등)",
+   "snapshot": "radar/evidence/livelihood-benefit-2027/2.txt"
+  }
+ ],
+ "source": "보건복지부 의료급여 안내 (2026)",
+ "source_urls": [
+  "https://www.mohw.go.kr/menu.es?mid=a10708030100",
+  "https://www.mohw.go.kr/menu.es?mid=a10708010300"
+ ],
+ "verified": {
+  "at": "2026-12-15",
+  "official_page_opened": true,
+  "notes": "12/15 18:28 KST Chrome으로 보건복지부 의료급여 안내(최종수정 2026-03-31)와 수급자선정기준(2026년 표, 11/24 스냅샷과 숫자 동일 확인)을 열어 대상·본인부담금·상한·이용 절차·연중 신청 확인. 국민건강보험공단 '급여비용의 부담' 페이지의 본인부담금 표(의원 외래 1종·2종 모두 1,000원, 원내 직접조제 1,500원, 특수장비·비급여 별도)와도 일치. 2027년 의료급여 선정기준 금액표는 공식 페이지에서 확인 못 해 넣지 않음."
+ },
+ "tags": [
+  "의료급여",
+  "기초생활수급자",
+  "병원비지원",
+  "의료급여1종",
+  "보건복지부"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "question",
+   "title": "소득 적은 가구 의원비 1,000원, 의료급여 신청하셨나요?"
+  },
+  {
+   "pattern": "loss",
+   "title": "의료급여, 신청 안 하면 동네의원 1,000원 혜택 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "동네의원 진료비 1,000원, 1종은 입원 본인부담도 없어요"
+  },
+  {
+   "pattern": "check",
+   "title": "1인 소득인정액 월 102만원대 이하면 진료비 1,000원이에요"
+  },
+  {
+   "pattern": "warning",
+   "title": "의료급여 있다고 큰 병원부터 가지 마세요, 전액 내야 해요"
+  }
+ ],
+ "title": "소득 적은 가구 의원비 1,000원, 의료급여 신청하셨나요?",
+ "title_pattern": "question",
+ "hook_line": "병원비 걱정되세요?",
+ "pill": "보건복지부 · 의료급여",
+ "intro_s": 1.2,
+ "thumb_sub": "의료급여 · 동네 의원 외래"
+}

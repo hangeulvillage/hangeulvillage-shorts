@@ -42,7 +42,9 @@ def _model(kind):
         from qwen_tts import Qwen3TTSModel
         torch.set_num_threads(max(1, os.cpu_count() or 2))
         repo = {'custom': 'Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice', 'base': 'Qwen/Qwen3-TTS-12Hz-0.6B-Base'}[kind]
-        _models[kind] = Qwen3TTSModel.from_pretrained(repo, device_map='cpu', dtype=torch.float32)
+        # 2026-12-15: float32 sohee (~6 GB) + Whisper was OOM-killed mid-render; bfloat16 needs ~3.5 GB. 'base' (male) untested in it.
+        dtype = torch.bfloat16 if kind == 'custom' else torch.float32
+        _models[kind] = Qwen3TTSModel.from_pretrained(repo, device_map='cpu', dtype=dtype)
     except Exception as e:  # missing package, no network, out of memory ...
         raise QwenUnavailable(f'{type(e).__name__}: {e}')
     return _models[kind]
