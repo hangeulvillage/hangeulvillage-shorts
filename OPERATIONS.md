@@ -113,3 +113,19 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
 - Never clone a real person's voice (including the owner's: he declined on 2026-12-15).
 - YouTube: keep the "AI 음성(합성)" line in descriptions.
 - Editing taste: read `tools/skills/edit-rules/SKILL.md` before making any video; append every owner correction there (one line, dated).
+
+## 9. Claude Code plugins and working skills (since 2026-12-15, owner: "나와있는 필수코드들도 설치해주고 적용해주고")
+- `.claude/settings.json` enables the most-installed official plugins for any Claude Code session opened in this repo:
+  frontend-design, superpowers, code-review, context7, skill-creator, code-simplifier, playwright, github, claude-md-management
+  (marketplace anthropics/claude-plugins-official). vercel is left out (we do not deploy websites).
+  If a scheduled cloud run cannot load a plugin, it continues without it; the vendored copies below cover the important rules.
+- How they apply here:
+  - Pages, blog HTML, store-video layouts: frontend-design (distinct look, no generic AI style) — also `tools/skills/marketing`.
+  - Before calling any change done: `tools/skills/dev/verification-before-completion` (run the check, read the output, then claim).
+  - A failure that repeats: `tools/skills/dev/systematic-debugging` (find the root cause before patching), then a lesson (§5).
+  - New feature or format: `tools/skills/dev/brainstorming` → `writing-plans` before code; tests first where it is code.
+  - Before pushing code: review the diff with `tools/skills/dev/code-review/code-review.md` (keep only findings you are ≥ 80% sure of)
+    and tidy what you just wrote with `tools/skills/dev/code-simplifier` (behaviour unchanged).
+  - End of a run that learned something: `tools/skills/dev/claude-md-management` "revise" = our lessons loop (§5): write the
+    new rule into the manual (OPERATIONS.md / README) so the next run does not repeat the mistake.
+  - Browser checks: our Chrome tools already do what playwright does; GitHub: git/gh as before.
