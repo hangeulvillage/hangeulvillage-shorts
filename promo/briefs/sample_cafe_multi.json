@@ -1,0 +1,41 @@
+{
+ "name": "모락 커피",
+ "category": "베이커리 카페",
+ "sample": true,
+ "tagline": "골목 끝, 매일 굽고 내리는 카페",
+ "hook": "평일 오후, 라떼가 1+1인 카페?",
+ "points": [
+  "바리스타가 직접 내리는 에스프레소",
+  "아침 8시 갓 구운 크루아상",
+  "넓은 1층 좌석 24석"
+ ],
+ "offer": "평일 오후 2~5시 라떼 1+1",
+ "info": {
+  "주소": "OO시 OO로 12",
+  "영업": "매일 08:00 ~ 21:00"
+ },
+ "cta": "지도에서 '모락 커피' 검색",
+ "say": {
+  "tagline": "골목 끝, 매일 굽고 내리는 카페예요",
+  "points": [
+   "바리스타가 에스프레소를 직접 내려요",
+   "아침 여덟 시면, 크루아상이 오븐에서 나와요",
+   "넓은 좌석이 스물네 석이나 있어요"
+  ],
+  "offer": "평일 오후 두 시부터 다섯 시까지, 라떼 원 플러스 원",
+  "cta": "모락 커피. 지도에서 검색해 주세요."
+ },
+ "photos": [
+  "samples/cafe_latte.jpg",
+  "samples/cafe_tamp.jpg",
+  "samples/cafe_croissant.jpg",
+  "samples/cafe_room.jpg",
+  "samples/cafe_pour.jpg",
+  "samples/cafe_shot.jpg",
+  "samples/cafe_cake.jpg"
+ ],
+ "voice": "F1",
+ "accent": "#C8642C",
+ "music": "bright",
+ "photo_credit": "Pexels photos (Pexels License, via the ujin-song/pexels-image-60k dataset): sample only, replaced by the client's own photos"
+}

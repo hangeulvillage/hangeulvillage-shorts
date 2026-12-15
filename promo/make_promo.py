@@ -165,7 +165,7 @@ def static_layer(brief, s, accent):
 # with the number in the accent colour, the shop name fixed at the bottom; a new shot every ~1.8 s.
 WIN = (60, 420, W - 60, 1300)        # photo window (everything important above y=1640: Shorts UI covers the bottom)
 SHOT = 1.8                           # seconds per shot (references: 1.0-2.0 s)
-NUM_RE = re.compile(r'(\d[\d,.]*\s*(?:%|원|분|시간|개|명|년|일|평|km|kg)?|\d+\+\d+)')
+NUM_RE = re.compile(r'(\d+\+\d+|\d[\d,.]*\s*(?:%|원|분|시간|개|명|년|일|평|km|kg)?)')
 
 def frame_colors(accent):
     paper = tuple(int(255 * 0.94 + c * 0.06) for c in accent)    # warm paper tinted by the brand colour
@@ -225,14 +225,16 @@ def frame_sub(brief, s, accent):
         rich_line(d, W // 2, 70 + i * int(size * 1.25), x, size, ink, hi)
     return L
 
-def plan_shots(s, photos, j):
-    """Cut a scene into ~SHOT-second shots. Several photos: rotate through them. One photo: punch in on a different part
-    of it (zoom alternating 1.0 / 1.25, like the reference editors' 1.2x/1.4x cut zooms)."""
+def plan_shots(s, photos, j, spare):
+    """Cut a scene into ~SHOT-second shots. The scene's own photo stays on screen while its subtitle talks about it:
+    later shots punch in on another part of it (zoom 1.0 / 1.25, like the reference editors' cut zooms).
+    Only the hook and the CTA montage through the spare photos (ones no other scene uses), so text and picture always match."""
     n = s['frames']; k = max(1, round(n / (SHOT * FPS)))
     order = ['push', 'pan_r', 'tilt', 'pan_l', 'diag']; shots = []
+    pool = spare if s['kind'] in ('hook', 'cta') else []
     for i in range(k):
-        ph = s['photo'] if i == 0 or len(photos) == 1 else photos[(photos.index(s['photo']) + i) % len(photos)]
-        zoom = (1.0 if (j + i) % 2 == 0 else 1.12) if len(photos) > 1 else (1.0 if i % 2 == 0 else 1.25)
+        ph = s['photo'] if i == 0 or not pool else pool[(i - 1 + (j % len(pool))) % len(pool)]
+        zoom = 1.0 if (i % 2 == 0 or ph is not s['photo']) else 1.25
         shots.append({'start': int(i * n / k), 'photo': ph, 'move': s['move'] if i == 0 else order[(j + i) % len(order)], 'zoom': zoom})
     return shots
 
@@ -419,7 +421,8 @@ def main():
     if not 12 <= total <= 40: ISSUES.append(f'duration {total:.1f}s outside 12-40 s')
     frame_mode = brief.get('layout', 'frame') == 'frame'   # 'card' = the older blurred-background card layout
     if frame_mode:
-        for j, sc in enumerate(scenes): sc['shots'] = plan_shots(sc, photos, j)
+        used = [sc['photo'] for sc in scenes]; spare = [ph for ph in photos if not any(ph is u for u in used)]
+        for j, sc in enumerate(scenes): sc['shots'] = plan_shots(sc, photos, j, spare)
         G.update(scenes=scenes, accent=accent, total=total, base=frame_base(brief, accent),
                  subs=[frame_sub(brief, sc, accent) for sc in scenes])
         h = hook_text(brief)

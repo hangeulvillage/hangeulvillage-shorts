@@ -23,8 +23,9 @@ Update this file and the code together when a new reference is added.
 2. **Frame layout** (refs 3, 6): warm paper background tinted by the brand colour; category chip + hook title fixed on top
    (Black 74 px, max 2 lines); rounded photo window 960×920; subtitle under it (Black 64 px, max 2 lines);
    shop name (+ 구/시 from the address) in a dark bar at the bottom for the whole video.
-3. **Cut every ~1.8 s** (refs 1-6: 1-2 s per shot). A scene longer than one shot rotates through the client's photos,
-   zoom alternating 1.0 / 1.12 so a cut never looks like a freeze.
+3. **Cut every ~1.8 s** (refs 1-6: 1-2 s per shot). Inside a point the photo stays the one the subtitle talks about and the
+   cut punches in on another part of it (zoom 1.0 / 1.25); the hook and the ending montage through spare photos.
+   Order the brief's photos: hook photo first, then one per point, the offer photo, then extras (used in hook/ending).
 4. **Numbers in the accent colour** (refs 1, 4): 30분, 20%, 4,500원, 1+1 are drawn in the brand colour.
 5. **Pop**: each subtitle enters at 1.15× and settles to 1.0× in 0.22 s with a soft pop sound; a light tick on every shot cut.
 6. **Offer** = full accent box (ref 1 price card). **End** = address/hours + one CTA pill under the last photo, name bar still on.
