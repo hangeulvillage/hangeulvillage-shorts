@@ -101,7 +101,8 @@ def validate(card):
                     continue  # small counters: step 1, 3 things ...
                 if v not in have and v not in allow:
                     E.append(f'number not in any evidence quote: {t}')
-    if nslides < 8: Wn.append(f'only {nslides} slides: long-form should run 5+ minutes')
+    nlines = sum(len(sl.get('say', [])) for _, _, _, sl in all_slides(card))
+    if nslides < 8 or nlines < 50: Wn.append(f'{nslides} slides / {nlines} lines: long-form needs ~50+ lines for 5 minutes')
     seen = []
     for e in E:
         if e not in seen: seen.append(e)

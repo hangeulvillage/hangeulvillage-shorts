@@ -163,13 +163,13 @@ The no-repeat rule applies per series: never the same audience (changes), the sa
 Card: `id, kind, publish_date, title (≤ 70 chars; audience + number + bracketed proof, e.g. "(12월 확정 예산)"), summary,
 thumb {top, big, sub}, source, source_urls, verified {at}, evidence [{url, quote, snapshot}], number_ok, tags, hashtags,
 chapters [{title, slides [{layout: title|big|rows|calc|steps|screen, heading, …, say: [lines]}]}]` — see
-`radar/longform_cards/2026-12-19_lf-2027-seniors.json`. ≥ 4 chapters, 25–60 narration lines (≈ 5–8 min). Narration uses Hangul
+`radar/longform_cards/2026-12-19_lf-2027-seniors.json`. ≥ 4 chapters, 50–80 narration lines (40 lines came out at 3.6 min on 2026-12-15, so aim for 50+ for 5 min). Narration uses Hangul
 numbers (same as shorts); screen text may use digits, and every number on screen must be in an evidence quote.
 Writing aids (MIT, vendored in `tools/skills/youtube`): `yt-script` (21 hook formulas; score the first line with
 `python3 tools/skills/youtube/yt-script/hookscore.py`), `yt-package` (title + thumbnail as one pair; `title.py` lint),
 `yt-chapters` (chapter rules), `yt-seo` (description and tags), `yt-shorts` (cut 1–2 Shorts ideas from the long video).
-Run: `python3 radar/longform.py validate CARD` → `python3 radar/longform.py make CARD OUT` (voice qwen-sohee, ~5× real time on CPU,
-so an 8-minute video takes ~40–60 min; start it first, research the blog meanwhile). Require qa_pass; read qa.jpg and copy.txt.
+Run: `python3 radar/longform.py validate CARD` → `python3 radar/longform.py make CARD OUT` (voice qwen-sohee; measured 2026-12-15: 40 lines / 3.6 min took ~55 min,
+so allow ~15 min per minute of video; start it first in the background, research the blog meanwhile). Require qa_pass; read qa.jpg and copy.txt.
 Upload: Studio upload dialog like the Shorts (title, description = "[YouTube 설명]" from copy.txt with the chapter list, tags,
 not made for kids, "변경되거나 합성된 콘텐츠" = 예 (AI voice) is not required for a synthetic narrator of no real person, keep the
 description line), custom thumbnail thumb.jpg (if it does not stick, pick the first frame), schedule 19:40 KST on publish_date.
