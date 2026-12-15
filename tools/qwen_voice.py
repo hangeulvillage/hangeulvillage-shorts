@@ -18,8 +18,10 @@ SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))
 MALE_REF = os.path.join(HERE, 'voices', 'male_ref.wav')
 MALE_REF_TEXT = '안녕하세요, 지원금 레이더입니다. 오늘도 놓치기 쉬운 지원금을 쉽고 정확하게 알려 드릴게요.'
-# the sample the owner approved: pauses over 0.35 s shortened, then 1.25x
-SHORTS_TEMPO = 1.25
+# 2026-12-15 owner: "소리가 중간 중간 끊기는 느낌" -> keep a natural 0.25 s of every long pause (only pauses over 0.5 s
+# are shortened) and a gentler speed-up (1.12x shorts, 1.05x long-form), with short fades so lines never click.
+SHORTS_TEMPO = 1.12
+PRONOUNCE = os.path.join(HERE, 'voices', 'pronounce.json')  # words the voice misreads -> how to write them for TTS
 
 
 class QwenUnavailable(RuntimeError):
@@ -52,20 +54,36 @@ def _post(w, sr, tempo):
         a, b = os.path.join(d, 'a.wav'), os.path.join(d, 'b.wav')
         import soundfile as sf
         sf.write(a, np.asarray(w, dtype=np.float32), sr)
-        af = 'silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-40dB'
+        af = 'silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-45dB:stop_silence=0.25'
         if tempo and abs(tempo - 1) > 0.01:
             af += f',atempo={tempo}'
+        af += ',afade=t=in:d=0.015'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-af', af, '-ar', str(SR), '-ac', '1', b], check=True)
         y, _ = sf.read(b)
     y = np.asarray(y, dtype=np.float32)
     idx = np.where(np.abs(y) > 0.01)[0]
     if len(idx):
-        y = y[max(0, idx[0] - 600): idx[-1] + 2500]
+        y = y[max(0, idx[0] - 600): idx[-1] + 4000]
+    f = min(len(y) // 4, int(0.02 * SR))
+    if f > 0:
+        y[-f:] *= np.linspace(1, 0, f)
     return y
+
+
+def _pron(text):
+    try:
+        import json
+        for k, v in json.load(open(PRONOUNCE, encoding="utf-8")).items():
+            if k.startswith("_"): continue
+            text = text.replace(k, v)
+    except Exception:
+        pass
+    return text
 
 
 def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean'):
     voice = voice.replace('qwen-', '').replace('qwen:', '')
+    text = _pron(text)
     if voice == 'male':
         m = _model('base')
         if 'male' not in _prompt:

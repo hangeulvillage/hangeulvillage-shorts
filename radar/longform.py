@@ -131,16 +131,16 @@ def make_voice(card, voice, work):
         sl['wavs'] = []
         for li, line in enumerate(sl['say']):
             target = hangulize(line); best = None
-            for _ in range(3):
+            for _ in range(2):
                 if qv:
-                    y = qv.synth(line, voice, tempo=1.12)
+                    y = qv.synth(line, voice, tempo=1.05)
                 else:
                     w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
                     y = np.asarray(w, dtype=np.float32).squeeze()
                 if not len(y) or np.abs(y).max() < 0.01: continue
                 heard = hear(y); sim = lcs_ratio(target, hangulize(heard))
                 if best is None or sim > best[0]: best = (sim, y, heard)
-                if sim >= 0.88: break
+                if sim >= 0.85: break
             if best is None: sys.exit(f'TTS produced only silence: {line}')
             sim, y, heard = best
             p = f'{work}/v{n:03d}.wav'; n += 1
@@ -251,6 +251,27 @@ def caption(im, text):
     return im.convert('RGB')
 
 
+def chunks(text, maxlen=26):
+    """Subtitles cut by meaning (owner-shared editing tips 2026-12-15): split at commas/endings, never mid-word,
+    each chunk <= maxlen chars where possible."""
+    text = text.strip()
+    if len(text) <= maxlen: return [text]
+    parts = [p.strip() for p in re.split(r'(?<=[,.?!])\s+', text) if p.strip()]
+    out = []
+    for p in parts:
+        while len(p) > maxlen:
+            cut = p.rfind(' ', 0, maxlen + 1)
+            if cut < maxlen * 0.4: cut = p.find(' ', maxlen // 2)
+            if cut <= 0: break
+            out.append(p[:cut].strip()); p = p[cut:].strip()
+        if p: out.append(p)
+    merged = []
+    for c in out:  # glue tiny tails back
+        if merged and len(c) <= 6 and len(merged[-1]) + len(c) + 1 <= maxlen + 6: merged[-1] += ' ' + c
+        else: merged.append(c)
+    return merged
+
+
 def make_thumb(card, path):
     th = card['thumb']; im = Image.new('RGB', (1280, 720), S['bg']); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 1280, 150], fill=S['acc'])
@@ -278,10 +299,35 @@ def make_copy(card, chapters, blog_url=''):
     return '\n'.join(['[YouTube 제목]', card['title'], '', '[YouTube 설명]'] + desc + ['', '[태그]', ', '.join(card.get('tags', [])), '', '[고정 댓글]', pin, ''])
 
 
+def mix_audio(voice, whooshes, work, seed):
+    """Calm pad under the voice (ducked), one soft whoosh per chapter change: about 1-2 effects a minute, as the shared
+    editing tips advise (more only in intro/outro). Synthesized here, no third-party audio."""
+    import hashlib
+    N = len(voice); rng = np.random.default_rng(int(hashlib.md5(seed.encode()).hexdigest()[:6], 16))
+    t = np.arange(N) / SR
+    chords = [[220.0, 277.18, 329.63], [196.0, 246.94, 293.66], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
+    music = np.zeros(N, np.float32); bar = 4.0
+    for i in range(int(N / SR / bar) + 1):
+        a, b = int(i * bar * SR), min(N, int((i + 1) * bar * SR))
+        if a >= N: break
+        tt = np.arange(b - a) / SR; env = np.minimum(1, tt / 0.8) * np.minimum(1, (bar - tt) / 0.8)
+        for f in chords[i % 4]:
+            music[a:b] += (0.035 * env * np.sin(2 * np.pi * f * tt)).astype(np.float32)
+    sfx = np.zeros(N, np.float32)
+    for w in whooshes:
+        L = int(0.4 * SR); n = np.convolve(rng.standard_normal(L), np.ones(60) / 60, 'same')
+        y = (0.35 * np.sin(np.linspace(0, np.pi, L)) ** 2 * n).astype(np.float32)
+        i = max(0, int((w - 0.25) * SR)); j = min(N, i + L); sfx[i:j] += y[: j - i]
+    duck = np.convolve(np.abs(voice) > 0.02, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
+    mix = voice + music * (1 - 0.6 * np.clip(duck, 0, 1)) + sfx
+    mix = mix / max(1e-6, np.abs(mix).max()) * 0.92
+    sf.write(f'{work}/mix.wav', mix.astype(np.float32), SR)
+
+
 def build(card, out, voice):
     os.makedirs(out, exist_ok=True); work = os.path.join(out, 'work'); os.makedirs(work, exist_ok=True)
     report = make_voice(card, voice, work)
-    segs, audio, chapters, t = [], [], [], 0.0
+    segs, audio, chapters, t, whooshes = [], [], [], 0.0, []
     gap = np.zeros(int(SR * 0.35), dtype=np.float32)
     k = 0
     for ci, ch in enumerate(card['chapters']):
@@ -291,17 +337,23 @@ def build(card, out, voice):
             n_lines = len(sl['say'])
             for li, (line, (wav, dur)) in enumerate(zip(sl['say'], sl['wavs'])):
                 reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
-                im = caption(draw_slide(card, ci, sl, reveal), sl.get('caps', sl['say'])[li] if sl.get('caps') else line)
-                p = f'{work}/f{k:03d}.jpg'; im.save(p, quality=90); k += 1
+                base = draw_slide(card, ci, sl, reveal)
                 y, _ = sf.read(wav); y = y.astype(np.float32)
                 audio += [y, gap]; d = len(y) / SR + len(gap) / SR
-                segs.append((p, d)); t += d
+                if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
+                cs = chunks(sl['caps'][li] if sl.get('caps') else line)
+                tot = sum(len(c) for c in cs)
+                for c in cs:
+                    p = f'{work}/f{k:03d}.jpg'; caption(base, c).save(p, quality=90); k += 1
+                    segs.append((p, d * len(c) / tot))
+                t += d
             audio.append(np.zeros(int(SR * 0.4), dtype=np.float32)); segs[-1] = (segs[-1][0], segs[-1][1] + 0.4); t += 0.4
     voice_all = np.concatenate(audio); sf.write(f'{work}/voice.wav', voice_all, SR)
+    mix_audio(voice_all, whooshes, work, card['id'])
     with open(f'{work}/list.txt', 'w') as f:
         for p, d in segs: f.write(f"file '{p}'\nduration {d:.3f}\n")
         f.write(f"file '{segs[-1][0]}'\n")
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{work}/list.txt', '-i', f'{work}/voice.wav',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{work}/list.txt', '-i', f'{work}/mix.wav',
                     '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-tune', 'stillimage',
                     '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], check=True)
     make_thumb(card, f'{out}/thumb.jpg')

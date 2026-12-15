@@ -112,3 +112,4 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   VoiceDesign model together with anything else). Speed ≈ 5× real time on CPU: a 30 s short ≈ 5 min, an 8 min video ≈ 40–60 min.
 - Never clone a real person's voice (including the owner's: he declined on 2026-12-15).
 - YouTube: keep the "AI 음성(합성)" line in descriptions.
+- Editing taste: read `tools/skills/edit-rules/SKILL.md` before making any video; append every owner correction there (one line, dated).
