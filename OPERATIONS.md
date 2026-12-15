@@ -137,7 +137,10 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   for the daily report: accounts 1325899557282495 = 지원금 레이더, 1403817082814903 = Hangeul Village
   (fields: date, page_follows, page_impressions_unique, page_video_views; post_* for per-post numbers). Faster than Chrome.
   Its `youtube` account 203787 is the owner's personal channel **melodynmemory**: never read for reports, never write.
-  HV/radar YouTube are not connected in Windsor yet (owner must add the Brand Accounts). Until then YouTube numbers come from Studio.
+  YouTube (connected 2026-12-15): account 203912 = Hangeul Village (UCC3mF93z06uKECUlqCVolEQ), 203909 = 지원금 레이더
+  (UCf_4uh8PjZKkUBU5ncjQJEg). Always pass `accounts` so 203787 is never read. Daily fields: channel_title, date, views,
+  estimated_minutes_watched, subscribers_gained (analytics lag ~2-3 days; say the last date shown). Totals:
+  subscriber_count, video_count, view_count. Studio is still needed for uploads and same-day numbers.
   No posting, replying or deleting through Windsor unless the owner asks for that action.
 - **Gmail** (l0615p@gmail.com): read only. Useful mail: Google Search Console (sc-noreply@google.com) indexing alerts for
   jiwongeumradar.tistory.com, AdSense results. 숨고/크몽 mail does not arrive here. Never send, forward, delete or label.
