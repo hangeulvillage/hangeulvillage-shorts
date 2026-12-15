@@ -29,6 +29,10 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
 4. Before any commit: `python3 tests/test_radar.py` and `bash tools/check_secrets.sh`.
 
 ## Card rules (the facts are the product: never guess)
+- **No repeats (owner 2026-12-15):** a program we already posted (any earlier card in `radar/cards`) is never made again, not as a
+  deadline reminder, not in another colour or year. `run.py make`, `make.py` and `validate_card.py` stop with "duplicate topic".
+  Only the weekly TOP 5 ranking and the blog roundup may list covered programs. Before searching, list `radar/cards/*.json` programs
+  and pick something new; if no new program passes the fact gate today, make nothing and say so.
 - **Evidence (required for cards published from 2026-11-17):** `"evidence": [{"url": "<official page>", "quote": "<the exact
   sentences copied from it>"}]`. `validate_card.py` checks that EVERY number and date in `facts`, `amount`, `deadline`
   (and ranking items) appears in some quote — 349,700원 = 34.97만 원 and 2026.11.30 = 11월 30일 count as the same. A number

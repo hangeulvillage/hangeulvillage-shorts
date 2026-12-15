@@ -99,6 +99,15 @@ def test_roundup_builds_from_open_cards():
     assert 'eitc-late-2026' not in meta['programs'] and 'munhwa-nuri-card-2026' not in meta['programs']
 
 
+def test_duplicate_program_blocked():
+    """Owner 2026-12-15: the same program is never posted twice (colour or deadline reminder is not new content)."""
+    from validate_card import check_duplicate
+    c = json.load(open(os.path.join(ROOT, 'radar/cards/2026-11-14_basic-pension-2026.json')))
+    again = dict(c, id='basic-pension-0101', publish_date='2027-01-01', program='2027 기초연금 마감 임박 (보건복지부)')
+    assert any('duplicate topic' in e for e in check_duplicate(again))
+    assert check_duplicate(c) == []                      # the first post itself is fine
+    assert check_duplicate(dict(again, format='ranking')) == []  # weekly TOP 5 may list it again
+
 if __name__ == '__main__':
     for k, f in list(globals().items()):
         if k.startswith('test_'):

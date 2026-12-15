@@ -209,12 +209,56 @@ def validate(card, today=None):
     return E, W
 
 
+CARDS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cards')
+
+
+def program_key(card):
+    """Same program = same key, whatever the year, deadline reminder or wording around it.
+    '2026 기초연금 (보건복지부)' and '2026 문화누리카드 마감 임박 (통합문화이용권)' -> '기초연금', '문화누리카드'."""
+    t = (card.get('program') or '').split(' · ')[0]
+    t = re.sub(r'\([^)]*\)', '', t)
+    t = re.sub(r'(19|20)\d{2}\s*년?(\s*귀속)?', '', t)
+    t = re.sub(r'마감\s*임박|재알림|다시\s*알림|참여자\s*모집|신청|안내|총정리', '', t)
+    return re.sub(r'[\s·・,.\-]+', '', t)
+
+
+def slug_key(card):
+    """'energy-voucher-2026' and 'energy-voucher-deadline-1208' -> 'energy-voucher'."""
+    return re.sub(r'-(deadline|20\d{2}|\d{4}$).*$', '', card.get('id') or '')
+
+
+def check_duplicate(card, cards_dir=CARDS_DIR):
+    """Owner 2026-12-15: never post a program we already covered (a colour change is not new content).
+    Ranking / weekly summary cards (format 'ranking') may list programs again; single cards may not.
+    Returns error strings for every earlier card with the same program."""
+    if card.get('format') == 'ranking' or card.get('allow_repeat_reason'):
+        return []
+    pk, sk = program_key(card), slug_key(card)
+    pub = card.get('publish_date', '9999-12-31')
+    out = []
+    for f in sorted(os.listdir(cards_dir)) if os.path.isdir(cards_dir) else []:
+        if not f.endswith('.json'): continue
+        try:
+            old = json.load(open(os.path.join(cards_dir, f)))
+        except Exception:
+            continue
+        if old.get('format') == 'ranking' or old.get('id') == card.get('id'):
+            continue
+        if old.get('publish_date', '') >= pub:
+            continue
+        if (pk and program_key(old) == pk) or (sk and slug_key(old) == sk):
+            out.append(f'duplicate topic: "{old.get("program")}" was already posted on {old.get("publish_date")} ({f}). '
+                       'Pick a program we have not covered (radar/cards); never re-post the same program.')
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('card'); ap.add_argument('--today', default=None)
     a = ap.parse_args()
     card = json.load(open(a.card))
     today = dt.date.fromisoformat(a.today) if a.today else None
     E, W = validate(card, today)
+    E = E + check_duplicate(card)
     print(json.dumps({'ok': not E, 'errors': E, 'warnings': W}, ensure_ascii=False, indent=1))
     sys.exit(0 if not E else 1)
 

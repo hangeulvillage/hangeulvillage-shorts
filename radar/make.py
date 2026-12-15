@@ -672,11 +672,16 @@ def make_copy(card):
 # ---------------- main ----------------
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('card'); ap.add_argument('out')
-    ap.add_argument('--hook', default=None); ap.add_argument('--voice', default='M5'); ap.add_argument('--style', default=None, choices=list(STYLES))
+    ap.add_argument('--hook', default=None); ap.add_argument('--voice', default='M5'); ap.add_argument('--style', default=None, choices=list(STYLES)); ap.add_argument('--allow-repeat', action='store_true', help='test renders of an old card only; never for posting')
     ap.add_argument('--structure', default=None, choices=['classic', 'viral'], help='viral = fixed headline + scene background shifts + closing recap card')
     ap.add_argument('--intro', type=float, default=None, help='seconds the thumbnail is held at the start (0 = off; default card intro_s or 1.2)')
     a = ap.parse_args()
     card = json.load(open(a.card)); hook = a.hook or card.get('hook', 'target')
+    sys.path.insert(0, HERE)
+    from validate_card import check_duplicate
+    dup = check_duplicate(card)
+    if dup and not a.allow_repeat:
+        print(json.dumps({'qa_pass': False, 'issues': dup}, ensure_ascii=False)); sys.exit(1)
     style = a.style or card.get('style', 'navy'); set_style(style)
     if card.get('hook_beats', {}).get(hook): card['beats']['hook'] = card['hook_beats'][hook]
     out = a.out; work = os.path.join(out, 'work'); os.makedirs(work, exist_ok=True)
