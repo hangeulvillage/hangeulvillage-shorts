@@ -48,6 +48,13 @@ def _model(kind):
     return _models[kind]
 
 
+def unload():
+    """Free the models (~5 GB) before a renderer forks worker processes: forked copies of a loaded model got OOM-killed
+    (2026-12-15, promo render hung)."""
+    _models.clear(); _prompt.clear()
+    import gc; gc.collect()
+
+
 def _post(w, sr, tempo):
     """Resample to SR, shorten long pauses, speed up, trim the ends."""
     with tempfile.TemporaryDirectory() as d:

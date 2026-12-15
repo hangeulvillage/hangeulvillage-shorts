@@ -719,6 +719,7 @@ def main():
             if item_dday(card, it) is not None and item_dday(card, it) < 3: ISSUES.append(f'ranking item {it["name"]} closes in < 3 days')
         card.setdefault('audience', card['headline'][0]); card.setdefault('audience_sub', ''); card.setdefault('amount', '')
     vreport = make_voice(card, a.voice, work)
+    if 'qwen_voice' in sys.modules: sys.modules['qwen_voice'].unload()   # free ~5 GB before the render pool forks (OOM 2026-12-15)
     structure = 'viral' if ranking else (a.structure or card.get('structure', 'classic')); G['viral'] = structure == 'viral'
     tl = build_timeline_ranking(card) if ranking else build_timeline(card)
     if ranking: tl.append({'name': 'rk_recap', 'start': tl[-1]['end'], 'end': tl[-1]['end'] + 3.2, 'beats': []})
