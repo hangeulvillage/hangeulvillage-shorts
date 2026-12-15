@@ -131,3 +131,15 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   - Browser checks: our Chrome tools already do what playwright does; GitHub: git/gh as before.
 - vidIQ connector: not used (owner 2026-12-15: "vidIQ 이거는 사용 안하는게 나을거 같은데"). No research calls, no channel linking.
   The vidIQ Chrome extension can still interfere with the YouTube upload dialog (radar_config.yt_upload_note).
+
+## 10. Connectors (owner connected 2026-12-15)
+- **Windsor.ai for Social Media** (mcp__Windsor_ai_for_Social_Media__*): READ ONLY by default. Use get_data on `facebook_organic`
+  for the daily report: accounts 1325899557282495 = 지원금 레이더, 1403817082814903 = Hangeul Village
+  (fields: date, page_follows, page_impressions_unique, page_video_views; post_* for per-post numbers). Faster than Chrome.
+  Its `youtube` account 203787 is the owner's personal channel **melodynmemory**: never read for reports, never write.
+  HV/radar YouTube are not connected in Windsor yet (owner must add the Brand Accounts). Until then YouTube numbers come from Studio.
+  No posting, replying or deleting through Windsor unless the owner asks for that action.
+- **Gmail** (l0615p@gmail.com): read only. Useful mail: Google Search Console (sc-noreply@google.com) indexing alerts for
+  jiwongeumradar.tistory.com, AdSense results. 숨고/크몽 mail does not arrive here. Never send, forward, delete or label.
+- **Google Calendar** (l0615p@gmail.com): add all-day events only for owner-visible milestones (first uploads, review dates).
+  No invites to other people. Calendar time zone is UTC, so use all-day events or state Asia/Seoul.
