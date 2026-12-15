@@ -1,0 +1,385 @@
+"""지원금 레이더 long-form videos (16:9, 5-12 min). Owner 2026-12-15: "니가 제시해 준 롱폼에 관련된거 자동으로 올릴수 있는 구성".
+
+Three series (see radar/README.md "Long-form"):
+  changes : "2027년부터 달라지는 ○○ 지원금" (one audience per video)
+  persona : "이 사람은 얼마 받을까" (one made-up household, every program it can get, added up)
+  howto   : "○○ 신청 따라 하기" (drawn screens of the official site, step by step; never real screenshots of a logged-in page)
+
+Usage:
+  python3 radar/longform.py validate CARD.json
+  python3 radar/longform.py make CARD.json OUT [--voice qwen-sohee] [--style paper]
+OUT gets video.mp4 (1920x1080), thumb.jpg (1280x720), copy.txt (title, description with chapters, tags, pinned comment),
+manifest.json ({qa_pass, issues, duration, chapters, voice_report}).
+Every number on screen or in narration must come from the card's evidence quotes (same rule as the shorts).
+"""
+import argparse, datetime as dt, json, math, os, re, subprocess, sys, tempfile
+import numpy as np, soundfile as sf
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from validate_card import num_values, squash  # noqa: E402
+
+W, H, SR = 1920, 1080, 44100
+KINDS = {'changes': '2027 달라지는 지원금', 'persona': '이 사람은 얼마 받을까', 'howto': '신청 따라 하기'}
+STYLES = {
+    'paper': dict(bg=(250, 240, 232), bg2=(242, 226, 218), fg=(36, 26, 30), sub=(110, 92, 96), card=(52, 40, 44),
+                  cardfg=(255, 255, 255), cardsub=(205, 190, 194), acc=(214, 92, 30), bar=(36, 26, 30)),
+    'navy': dict(bg=(12, 20, 36), bg2=(22, 36, 64), fg=(255, 255, 255), sub=(160, 172, 196), card=(30, 46, 76),
+                 cardfg=(255, 255, 255), cardsub=(170, 182, 206), acc=(255, 196, 60), bar=(6, 10, 20)),
+}
+S = dict(STYLES['paper'])
+ISSUES, NOTES = [], []
+
+
+def _fonts():
+    sysdir = '/usr/share/fonts/opentype/noto/'
+    if os.path.exists(sysdir + 'NotoSansCJK-Black.ttc'):
+        return {'B': (sysdir + 'NotoSansCJK-Black.ttc', 1), 'D': (sysdir + 'NotoSansCJK-Bold.ttc', 1), 'R': (sysdir + 'NotoSansCJK-Regular.ttc', 1)}
+    d = os.path.join(HERE, 'fonts/')
+    return {'B': (d + 'NotoSansCJKkr-Black.otf', 0), 'D': (d + 'NotoSansCJKkr-Bold.otf', 0), 'R': (d + 'NotoSansCJKkr-Regular.otf', 0)}
+FP = _fonts(); _fc = {}
+def F(w, s):
+    k = (w, int(s))
+    if k not in _fc: _fc[k] = ImageFont.truetype(FP[w][0], int(s), index=FP[w][1])
+    return _fc[k]
+_m = ImageDraw.Draw(Image.new('RGB', (8, 8)))
+def fit(t, w, size, maxw, minsize=None, where=''):
+    minsize = minsize or int(size * 0.55); s = size
+    while s > minsize and _m.textlength(t, font=F(w, s)) > maxw: s -= 2
+    if _m.textlength(t, font=F(w, s)) > maxw: ISSUES.append(f'text too long ({where}): {t}')
+    return s
+
+
+# ---------------- validation ----------------
+def all_slides(card):
+    for ci, ch in enumerate(card.get('chapters', [])):
+        for si, sl in enumerate(ch.get('slides', [])):
+            yield ci, si, ch, sl
+
+
+def screen_texts(sl):
+    out = [sl.get('heading', ''), sl.get('big', ''), sl.get('sub', ''), sl.get('note', '')]
+    for k in ('rows', 'steps', 'lines'):
+        for r in sl.get(k, []) or []: out += [str(x) for x in r]
+    if sl.get('total'): out += [str(x) for x in sl['total']]
+    sc = sl.get('screen') or {}
+    out += [sc.get('title', ''), sc.get('button', '')] + [str(x) for f in sc.get('fields', []) for x in f]
+    return [t for t in out if t]
+
+
+def validate(card):
+    E, Wn = [], []
+    for k in ('id', 'kind', 'title', 'publish_date', 'chapters', 'source_urls', 'verified', 'evidence', 'thumb'):
+        if not card.get(k): E.append(f'missing field: {k}')
+    if E: return E, Wn
+    if card['kind'] not in KINDS: E.append(f'kind must be one of {list(KINDS)}')
+    if len(card['chapters']) < 3: E.append('at least 3 chapters (YouTube shows chapters only with 3+)')
+    if not card['verified'].get('at'): E.append('verified.at missing')
+    if len(card['title']) > 70: Wn.append('title longer than 70 chars: search results cut it')
+    for b in ('누구나', '무조건', '100%', '전원 지급'):
+        if b in card['title'] + json.dumps(card['chapters'], ensure_ascii=False): E.append(f'exaggeration word: {b}')
+    # anti-fabrication: every quote must be in its saved page text, every on-screen number must be quoted
+    have = set()
+    for i, e in enumerate(card['evidence']):
+        if not e.get('url') or not e.get('quote'): E.append(f'evidence[{i}] needs url and quote'); continue
+        snap = e.get('snapshot'); path = snap if snap and os.path.isabs(snap) else os.path.join(ROOT, snap or '')
+        if not snap or not os.path.exists(path): E.append(f'evidence[{i}] snapshot file missing (save the page text under radar/evidence/<id>/)')
+        elif squash(e['quote']) not in squash(open(path, encoding='utf-8').read()):
+            E.append(f'evidence[{i}] quote is not word for word in its snapshot')
+        have.update(num_values(e['quote']))
+    allow = set(num_values(' '.join(card.get('number_ok', []))))  # e.g. years, step numbers, persona's own made-up income
+    nslides = 0
+    for ci, si, ch, sl in all_slides(card):
+        nslides += 1
+        if not sl.get('say'): E.append(f'chapter {ci + 1} slide {si + 1}: no narration (say)')
+        for line in sl.get('say', []):
+            if re.search(r'\d', line): E.append(f'digits in narration (write numbers in Hangul): {line}')
+        for t in screen_texts(sl):
+            for v in num_values(t):
+                if v[0] == 'n' and v[1] < 13 and not re.search(r'만|원|%|세|살|명|개월|천', t):
+                    continue  # small counters: step 1, 3 things ...
+                if v not in have and v not in allow:
+                    E.append(f'number not in any evidence quote: {t}')
+    if nslides < 8: Wn.append(f'only {nslides} slides: long-form should run 5+ minutes')
+    seen = []
+    for e in E:
+        if e not in seen: seen.append(e)
+    return seen, Wn
+
+
+# ---------------- voice ----------------
+def make_voice(card, voice, work):
+    from make import hangulize, lcs_ratio
+    import sherpa_onnx
+    a = os.path.join(HERE, 'asr', 'sherpa-onnx-zipformer-korean-2024-06-24/')
+    rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=a + 'encoder-epoch-99-avg-1.int8.onnx', decoder=a + 'decoder-epoch-99-avg-1.onnx',
+                                                        joiner=a + 'joiner-epoch-99-avg-1.int8.onnx', tokens=a + 'tokens.txt', num_threads=2)
+    def hear(y):
+        s = rec.create_stream(); s.accept_waveform(SR, y.astype(np.float32)); rec.decode_stream(s); return s.result.text.strip()
+    qv = None
+    if voice.startswith('qwen'):
+        try:
+            import qwen_voice as qv; qv._model('base' if 'male' in voice else 'custom')
+        except Exception as e:
+            NOTES.append(f'Qwen voice unavailable ({e}); supertonic M4 used'); qv = None
+    if not qv:
+        from supertonic import TTS
+        tts = TTS(model='supertonic-3'); st = tts.get_voice_style('M4')
+    report = []; n = 0
+    for ci, si, ch, sl in all_slides(card):
+        sl['wavs'] = []
+        for li, line in enumerate(sl['say']):
+            target = hangulize(line); best = None
+            for _ in range(3):
+                if qv:
+                    y = qv.synth(line, voice, tempo=1.12)
+                else:
+                    w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
+                    y = np.asarray(w, dtype=np.float32).squeeze()
+                if not len(y) or np.abs(y).max() < 0.01: continue
+                heard = hear(y); sim = lcs_ratio(target, hangulize(heard))
+                if best is None or sim > best[0]: best = (sim, y, heard)
+                if sim >= 0.88: break
+            if best is None: sys.exit(f'TTS produced only silence: {line}')
+            sim, y, heard = best
+            p = f'{work}/v{n:03d}.wav'; n += 1
+            sf.write(p, y / max(1e-6, np.abs(y).max()) * 0.85, SR)
+            sl['wavs'].append((p, len(y) / SR))
+            report.append({'line': line, 'heard': heard, 'sim': round(sim, 2)})
+            if sim < 0.75: ISSUES.append(f'voice check weak: said "{line}" heard "{heard}"')
+    return report
+
+
+# ---------------- drawing ----------------
+def bg():
+    y = np.linspace(0, 1, H)[:, None, None]
+    a = np.array(S['bg']); b = np.array(S['bg2'])
+    arr = (a + (b - a) * y).repeat(W, axis=1).astype(np.uint8)
+    im = Image.fromarray(arr, 'RGB'); d = ImageDraw.Draw(im)
+    for gy in range(40, H, 56):
+        for gx in range(40, W, 56): d.ellipse([gx - 2, gy - 2, gx + 2, gy + 2], fill=tuple(max(0, c - 14) for c in S['bg']))
+    return im
+
+
+def chrome(im, card, ci):
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 96], fill=S['bar'])
+    d.text((48, 48), '지원금 레이더', font=F('B', 38), fill=S['acc'], anchor='lm')
+    chs = card['chapters']; x = 360; gap = 10; wseg = (W - x - 48 - gap * (len(chs) - 1)) / len(chs)
+    for k, ch in enumerate(chs):
+        col = S['acc'] if k == ci else ((90, 80, 84) if S is not STYLES['navy'] else (60, 76, 110))
+        d.rounded_rectangle([x, 40, x + wseg, 56], 8, fill=col)
+        if k == ci:
+            t = f'{k + 1}. {ch["title"]}'
+            d.text((x + wseg / 2, 78), t, font=F('D', fit(t, 'D', 22, wseg + 120, 16)), fill=(255, 255, 255), anchor='mm')
+        x += wseg + gap
+    src = '출처: ' + card.get('source', '')
+    d.text((W - 48, H - 26), src, font=F('R', fit(src, 'R', 22, 1200, 14, 'source')), fill=S['sub'], anchor='rm')
+
+
+def heading(d, t, y=170):
+    d.text((W / 2, y), t, font=F('B', fit(t, 'B', 72, W - 200, 44, 'heading')), fill=S['fg'], anchor='mm')
+
+
+def row_box(im, box, k, v, sub=None, hi=False):
+    d = ImageDraw.Draw(im); x0, y0, x1, y1 = box
+    d.rounded_rectangle(box, 26, fill=S['card'])
+    d.rounded_rectangle([x0, y0, x0 + 300, y1], 26, fill=S['acc'] if hi or True else S['card'])
+    d.text((x0 + 150, (y0 + y1) / 2), k, font=F('B', fit(k, 'B', 46, 260, 28, 'row key')), fill=(255, 255, 255), anchor='mm')
+    vy = (y0 + y1) / 2 - (18 if sub else 0)
+    d.text((x0 + 340, vy), v, font=F('B', fit(v, 'B', 50, x1 - x0 - 380, 28, 'row value')), fill=S['cardfg'], anchor='lm')
+    if sub: d.text((x0 + 340, vy + 46), sub, font=F('D', fit(sub, 'D', 30, x1 - x0 - 380, 20, 'row sub')), fill=S['cardsub'], anchor='lm')
+
+
+def draw_slide(card, ci, sl, reveal):
+    im = bg(); chrome(im, card, ci); d = ImageDraw.Draw(im)
+    L = sl.get('layout', 'rows')
+    if L == 'title':
+        d.text((W / 2, 400), sl['heading'], font=F('B', fit(sl['heading'], 'B', 110, W - 200, 60, 'title')), fill=S['fg'], anchor='mm')
+        if sl.get('sub'): d.text((W / 2, 540), sl['sub'], font=F('D', fit(sl['sub'], 'D', 56, W - 260, 34, 'title sub')), fill=S['acc'], anchor='mm')
+    elif L == 'big':
+        heading(d, sl['heading'])
+        d.text((W / 2, 470), sl['big'], font=F('B', fit(sl['big'], 'B', 170, W - 220, 80, 'big')), fill=S['acc'], anchor='mm')
+        if sl.get('sub'): d.text((W / 2, 640), sl['sub'], font=F('D', fit(sl['sub'], 'D', 54, W - 260, 32, 'big sub')), fill=S['fg'], anchor='mm')
+    elif L in ('rows', 'calc'):
+        heading(d, sl['heading'])
+        items = sl.get('rows') or sl.get('lines') or []
+        n = len(items); gap = min(130, 640 / max(n, 1)); h = min(108, gap - 18); y = 270
+        for i, it in enumerate(items[:reveal]):
+            row_box(im, [180, y + i * gap, W - 180, y + i * gap + h], it[0], it[1], it[2] if len(it) > 2 else None)
+        if L == 'calc' and sl.get('total') and reveal >= n:
+            ty = y + n * gap + 10; d = ImageDraw.Draw(im)
+            d.rounded_rectangle([180, ty, W - 180, ty + 120], 26, outline=S['acc'], width=6, fill=S['bg'])
+            d.text((240, ty + 60), sl['total'][0], font=F('B', 54), fill=S['fg'], anchor='lm')
+            d.text((W - 240, ty + 60), sl['total'][1], font=F('B', fit(sl['total'][1], 'B', 66, 1000, 40, 'total')), fill=S['acc'], anchor='rm')
+    elif L == 'steps':
+        heading(d, sl['heading'])
+        st = sl['steps']; n = len(st); gap = min(150, 640 / max(n, 1)); h = min(120, gap - 26); y = 270
+        for i, s in enumerate(st[:reveal]):
+            yy = y + i * gap
+            d.rounded_rectangle([180, yy, W - 180, yy + h], 26, fill=S['card'])
+            d.ellipse([210, yy + h / 2 - 40, 290, yy + h / 2 + 40], fill=S['acc'])
+            d.text((250, yy + h / 2), str(i + 1), font=F('B', 50), fill=(255, 255, 255), anchor='mm')
+            d.text((330, yy + h / 2 - (20 if len(s) > 1 else 0)), s[0], font=F('B', fit(s[0], 'B', 48, W - 560, 28, 'step')), fill=S['cardfg'], anchor='lm')
+            if len(s) > 1: d.text((330, yy + h / 2 + 28), s[1], font=F('D', fit(s[1], 'D', 30, W - 560, 20, 'step sub')), fill=S['cardsub'], anchor='lm')
+    elif L == 'screen':
+        heading(d, sl['heading'], y=150)
+        sc = sl['screen']; x0, y0, x1, y1 = 360, 230, W - 360, 900
+        d.rounded_rectangle([x0, y0, x1, y1], 28, fill=(255, 255, 255), outline=(200, 200, 205), width=3)
+        d.rounded_rectangle([x0, y0, x1, y0 + 80], 28, fill=(40, 96, 200)); d.rectangle([x0, y0 + 50, x1, y0 + 80], fill=(40, 96, 200))
+        d.text((x0 + 40, y0 + 40), sc['title'], font=F('B', 36), fill=(255, 255, 255), anchor='lm')
+        d.text((x1 - 30, y0 + 40), '그림 예시', font=F('D', 24), fill=(220, 230, 255), anchor='rm')
+        fy = y0 + 120
+        for i, f in enumerate(sc.get('fields', [])[:reveal]):
+            d.text((x0 + 50, fy + 30), f[0], font=F('D', 32), fill=(70, 70, 80), anchor='lm')
+            d.rounded_rectangle([x0 + 420, fy, x1 - 50, fy + 60], 12, outline=(180, 180, 190), width=2)
+            d.text((x0 + 440, fy + 30), f[1], font=F('D', fit(f[1], 'D', 30, x1 - x0 - 520, 20, 'field')), fill=(30, 30, 40), anchor='lm')
+            fy += 90
+        if sc.get('button') and reveal >= len(sc.get('fields', [])):
+            d.rounded_rectangle([W / 2 - 180, y1 - 110, W / 2 + 180, y1 - 40], 20, fill=S['acc'])
+            d.text((W / 2, y1 - 75), sc['button'], font=F('B', 36), fill=(255, 255, 255), anchor='mm')
+        if sl.get('note'): d.text((W / 2, 950), sl['note'], font=F('D', fit(sl['note'], 'D', 34, W - 300, 22, 'note')), fill=S['sub'], anchor='mm')
+    return im
+
+
+def caption(im, text):
+    d = ImageDraw.Draw(im); s = fit(text, 'B', 46, W - 260, 30, 'caption'); tw = d.textlength(text, font=F('B', s))
+    lay = Image.new('RGBA', im.size, (0, 0, 0, 0)); ld = ImageDraw.Draw(lay)
+    ld.rounded_rectangle([W / 2 - tw / 2 - 34, 960 - 44, W / 2 + tw / 2 + 34, 960 + 40], 18, fill=(0, 0, 0, 190))
+    im = Image.alpha_composite(im.convert('RGBA'), lay); ImageDraw.Draw(im).text((W / 2, 958), text, font=F('B', s), fill=(255, 255, 255), anchor='mm')
+    return im.convert('RGB')
+
+
+def make_thumb(card, path):
+    th = card['thumb']; im = Image.new('RGB', (1280, 720), S['bg']); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 1280, 150], fill=S['acc'])
+    d.text((640, 75), th['top'], font=F('B', fit(th['top'], 'B', 70, 1200, 40, 'thumb top')), fill=(255, 255, 255), anchor='mm')
+    d.text((640, 360), th['big'], font=F('B', fit(th['big'], 'B', 150, 1200, 70, 'thumb big')), fill=S['fg'], anchor='mm')
+    if th.get('sub'): d.text((640, 560), th['sub'], font=F('B', fit(th['sub'], 'B', 70, 1180, 40, 'thumb sub')), fill=S['acc'], anchor='mm')
+    d.text((1240, 690), '지원금 레이더', font=F('B', 32), fill=S['sub'], anchor='rm')
+    im.save(path, quality=92)
+
+
+def ts(sec):
+    sec = int(round(sec)); return f'{sec // 60}:{sec % 60:02d}'
+
+
+def make_copy(card, chapters, blog_url=''):
+    desc = [card.get('summary', card['title']), '']
+    desc += ['⏱ 챕터'] + [f'{ts(t)} {name}' for t, name in chapters] + ['']
+    if blog_url: desc += [f'📝 글로 다시 보기: {blog_url}', '']
+    desc += ['📚 출처'] + [f'· {u}' for u in card['source_urls']] + ['']
+    desc += [f'※ {card["verified"]["at"]} 기준 공식 공고로 확인한 내용이에요. 조건과 일정은 바뀔 수 있으니 신청 전 공고 원문을 꼭 확인하세요.',
+             '※ AI 음성(합성)으로 읽었어요. 실제 인물이 아닙니다.',
+             '🔔 구독하면 새 지원금과 마감 소식을 먼저 알려드려요. 도움이 됐다면 좋아요도 눌러 주세요!', '',
+             ' '.join(card.get('hashtags', ['#지원금', '#정부지원금', '#지원금레이더']))]
+    pin = card.get('pinned') or '💬 댓글에 "나이 + 사는 지역"을 남기시면 받을 수 있는 지원금을 찾아 답글로 알려드려요.'
+    return '\n'.join(['[YouTube 제목]', card['title'], '', '[YouTube 설명]'] + desc + ['', '[태그]', ', '.join(card.get('tags', [])), '', '[고정 댓글]', pin, ''])
+
+
+def build(card, out, voice):
+    os.makedirs(out, exist_ok=True); work = os.path.join(out, 'work'); os.makedirs(work, exist_ok=True)
+    report = make_voice(card, voice, work)
+    segs, audio, chapters, t = [], [], [], 0.0
+    gap = np.zeros(int(SR * 0.35), dtype=np.float32)
+    k = 0
+    for ci, ch in enumerate(card['chapters']):
+        chapters.append((t, ch['title']))
+        for sl in ch['slides']:
+            n_items = len(sl.get('rows') or sl.get('lines') or sl.get('steps') or (sl.get('screen') or {}).get('fields', []) or [0])
+            n_lines = len(sl['say'])
+            for li, (line, (wav, dur)) in enumerate(zip(sl['say'], sl['wavs'])):
+                reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
+                im = caption(draw_slide(card, ci, sl, reveal), sl.get('caps', sl['say'])[li] if sl.get('caps') else line)
+                p = f'{work}/f{k:03d}.jpg'; im.save(p, quality=90); k += 1
+                y, _ = sf.read(wav); y = y.astype(np.float32)
+                audio += [y, gap]; d = len(y) / SR + len(gap) / SR
+                segs.append((p, d)); t += d
+            audio.append(np.zeros(int(SR * 0.4), dtype=np.float32)); segs[-1] = (segs[-1][0], segs[-1][1] + 0.4); t += 0.4
+    voice_all = np.concatenate(audio); sf.write(f'{work}/voice.wav', voice_all, SR)
+    with open(f'{work}/list.txt', 'w') as f:
+        for p, d in segs: f.write(f"file '{p}'\nduration {d:.3f}\n")
+        f.write(f"file '{segs[-1][0]}'\n")
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', f'{work}/list.txt', '-i', f'{work}/voice.wav',
+                    '-vf', 'fps=30,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-tune', 'stillimage',
+                    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], check=True)
+    make_thumb(card, f'{out}/thumb.jpg')
+    # chapters (yt-chapters rule): first at 0:00, >= 3, each >= 10 s
+    for (a, _), (b, _) in zip(chapters, chapters[1:] + [(t, '')]):
+        if b - a < 10: ISSUES.append(f'chapter shorter than 10 s at {ts(a)}')
+    open(f'{out}/copy.txt', 'w').write(make_copy(card, chapters, card.get('blog_url', '')))
+    dur = len(voice_all) / SR
+    if dur < 240: NOTES.append(f'only {dur / 60:.1f} min: aim for 5+ minutes')
+    man = {'qa_pass': not ISSUES, 'issues': ISSUES, 'notes': NOTES, 'duration': round(dur, 1), 'title': card['title'],
+           'chapters': [[ts(a), n] for a, n in chapters], 'voice': voice, 'voice_report': report}
+    json.dump(man, open(f'{out}/manifest.json', 'w'), ensure_ascii=False, indent=1)
+    # QA sheet: one frame per chapter
+    frames = [segs[0][0]]; acc = 0
+    for (p, d) in segs:
+        if any(abs(acc - a) < 0.01 for a, _ in chapters[1:]): frames.append(p)
+        acc += d
+    ims = [Image.open(p).resize((640, 360)) for p in frames[:9]]
+    sheet = Image.new('RGB', (640 * 3, 360 * math.ceil(len(ims) / 3)), (0, 0, 0))
+    for i, x in enumerate(ims): sheet.paste(x, ((i % 3) * 640, (i // 3) * 360))
+    sheet.save(f'{out}/qa.jpg', quality=85)
+    return man
+
+
+def blog(card, out, yt_id=''):
+    """Tistory article from a long card: summary, video, one section per chapter (rows as a table), sources."""
+    import html as H_
+    e = H_.escape; os.makedirs(out, exist_ok=True)
+    P = 'style="line-height:1.8;color:#1f2937;margin:8px 0"'
+    H2 = 'style="font-size:1.3em;color:#1f2937;border-left:5px solid #c2410c;padding-left:10px;margin:32px 0 12px"'
+    TH = 'style="text-align:left;white-space:nowrap;padding:10px 14px;background:#fff7ed;color:#c2410c;border-bottom:1px solid #fed7aa;width:26%"'
+    TD = 'style="padding:10px 14px;border-bottom:1px solid #fed7aa;color:#1f2937"'
+    parts = [f'<div style="font-size:16px;max-width:720px"><p {P}>{e(card["summary"])}</p>']
+    if yt_id:
+        parts.append(f'<p style="text-align:center;margin:16px 0"><iframe width="640" height="360" src="https://www.youtube.com/embed/{e(yt_id)}" '
+                     'title="영상으로 보기" style="max-width:100%;border:0;border-radius:12px" allowfullscreen="true"></iframe></p>')
+    for ch in card['chapters']:
+        parts.append(f'<h2 {H2}>{e(ch["title"])}</h2>')
+        for sl in ch['slides']:
+            rows = sl.get('rows') or sl.get('lines') or sl.get('steps')
+            if sl.get('layout') == 'title' and ch is card['chapters'][0]: continue
+            if rows:
+                parts.append(f'<p {P}><b>{e(sl["heading"])}</b></p><table style="width:100%;border-collapse:collapse;border:1px solid #fed7aa;margin:8px 0 20px">')
+                for r in rows:
+                    v = ' · '.join(str(x) for x in r[1:] if x) if len(r) > 1 else ''
+                    parts.append(f'<tr><th {TH}>{e(str(r[0]))}</th><td {TD}>{e(v)}</td></tr>')
+                parts.append('</table>')
+            elif sl.get('big'):
+                parts.append(f'<p {P}><b>{e(sl["heading"])}: {e(sl["big"])}</b>' + (f'<br>{e(sl["sub"])}' if sl.get('sub') else '') + '</p>')
+            elif sl.get('sub'):
+                parts.append(f'<p {P}>{e(sl.get("heading", ""))} — {e(sl["sub"])}</p>')
+    parts.append(f'<h2 {H2}>출처</h2><ul style="line-height:1.8">' + ''.join(
+        f'<li><a href="{e(u)}" rel="nofollow noopener" target="_blank">{e(u)}</a></li>' for u in card['source_urls']) + '</ul>')
+    parts.append('<div style="margin-top:28px;padding:14px 16px;background:#f9fafb;border-radius:10px;color:#6b7280;font-size:.92em;line-height:1.7">'
+                 f'※ {e(card["verified"]["at"])} 기준 공식 자료로 확인한 정보입니다. 조건과 일정은 바뀔 수 있으니 신청 전 공고 원문을 꼭 확인하세요.<br>'
+                 '💬 댓글에 "나이 + 사는 지역"을 남기시면 받을 수 있는 지원금을 찾아 답글로 알려드려요.</div></div>')
+    html = ''.join(parts)
+    title = card.get('blog_title') or card['title'].split(' | ')[0]
+    meta = {'title': title, 'labels': [t.lstrip('#') for t in card.get('hashtags', [])][:6], 'category': card.get('blog_category', '생활·복지')}
+    open(f'{out}/post.html', 'w').write(html); json.dump(meta, open(f'{out}/post.json', 'w'), ensure_ascii=False, indent=1)
+    return meta
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['validate', 'make', 'blog']); ap.add_argument('card'); ap.add_argument('out', nargs='?')
+    ap.add_argument('--voice', default='qwen-sohee'); ap.add_argument('--style', default='paper', choices=list(STYLES))
+    ap.add_argument('--yt', default='')
+    a = ap.parse_args(); card = json.load(open(a.card))
+    if a.cmd == 'blog':
+        print(json.dumps(blog(card, a.out, a.yt), ensure_ascii=False)); return
+    E, Wn = validate(card)
+    if a.cmd == 'validate' or E:
+        print(json.dumps({'ok': not E, 'errors': E, 'warnings': Wn}, ensure_ascii=False, indent=1)); sys.exit(0 if not E else 1)
+    S.clear(); S.update(STYLES[card.get('style', a.style)])
+    man = build(card, a.out, card.get('voice', a.voice))
+    print(json.dumps({k: man[k] for k in ('qa_pass', 'issues', 'notes', 'duration', 'chapters')}, ensure_ascii=False))
+    sys.exit(0 if man['qa_pass'] else 1)
+
+
+if __name__ == '__main__':
+    main()

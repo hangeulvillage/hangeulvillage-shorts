@@ -144,3 +144,35 @@ Extra step **5f** of the daily radar run, every **Thursday** (KST), after 5d/5e:
 It adds no new facts (only cards verified ≤ 30 days ago with deadlines still ahead), so it does not go through the fact gate
 again. Purpose: one fresh hub post per week for search traffic and AdSense volume, linking every single post.
 Backfill (5d) may now take **up to 3** older videos per run until every qa_pass video has a blog post.
+
+## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
+16:9 videos of 5–12 minutes, made by `radar/longform.py` from a long card in `radar/longform_cards/<publish_date>_<id>.json`,
+uploaded as normal (not Shorts) videos on the 지원금 레이더 YouTube channel, plus one Tistory post per video.
+Three series, in this rotation (`radar_config.longform.next`):
+1. `changes` — "2027년부터 달라지는 ○○ 지원금": one audience per video (어르신, 청년, 신혼·출산 가정, 저소득 가구, 자영업자,
+   장애인 가구). Only confirmed changes (enacted budget, announced standards); anything still a 정부안 or waiting for a law change is
+   said to be "아직 확정 전" with no amount. Priority until 2027-01-15 (search peak for "2027 달라지는").
+2. `persona` — "이 사람은 얼마 받을까": one made-up household (e.g. "월 250만 원 버는 4인 가족", "혼자 사는 70세", "첫 직장 26살"),
+   every program it can get, each with its rule and amount, added up on a `calc` slide. The persona's own made-up numbers go in
+   `number_ok`; every program number must still be in an evidence quote. Comments asking "저는 ○○인데요" become the next persona.
+3. `howto` — "○○ 신청 따라 하기": the official application step by step on drawn `screen` slides (labelled "그림 예시");
+   never a real screenshot of a logged-in page, never personal data.
+Not used: weekly round-up / summary videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
+The no-repeat rule applies per series: never the same audience (changes), the same persona, or the same program (howto) twice.
+
+Card: `id, kind, publish_date, title (≤ 70 chars; audience + number + bracketed proof, e.g. "(12월 확정 예산)"), summary,
+thumb {top, big, sub}, source, source_urls, verified {at}, evidence [{url, quote, snapshot}], number_ok, tags, hashtags,
+chapters [{title, slides [{layout: title|big|rows|calc|steps|screen, heading, …, say: [lines]}]}]` — see
+`radar/longform_cards/2026-12-19_lf-2027-seniors.json`. ≥ 4 chapters, 25–60 narration lines (≈ 5–8 min). Narration uses Hangul
+numbers (same as shorts); screen text may use digits, and every number on screen must be in an evidence quote.
+Writing aids (MIT, vendored in `tools/skills/youtube`): `yt-script` (21 hook formulas; score the first line with
+`python3 tools/skills/youtube/yt-script/hookscore.py`), `yt-package` (title + thumbnail as one pair; `title.py` lint),
+`yt-chapters` (chapter rules), `yt-seo` (description and tags), `yt-shorts` (cut 1–2 Shorts ideas from the long video).
+Run: `python3 radar/longform.py validate CARD` → `python3 radar/longform.py make CARD OUT` (voice qwen-sohee, ~5× real time on CPU,
+so an 8-minute video takes ~40–60 min; start it first, research the blog meanwhile). Require qa_pass; read qa.jpg and copy.txt.
+Upload: Studio upload dialog like the Shorts (title, description = "[YouTube 설명]" from copy.txt with the chapter list, tags,
+not made for kids, "변경되거나 합성된 콘텐츠" = 예 (AI voice) is not required for a synthetic narrator of no real person, keep the
+description line), custom thumbnail thumb.jpg (if it does not stick, pick the first frame), schedule 19:40 KST on publish_date.
+Then pin the "[고정 댓글]" (OPERATIONS.md §2e), write the Tistory post (`python3 radar/run.py blog` is for shorts; for long cards use
+`python3 radar/longform.py blog CARD OUT --yt VIDEO_ID` → post.html/post.json, posted like 5d; category by audience), and add the long video's link to the description of the
+next 3 Shorts on related topics ("자세한 설명은 긴 영상에서").

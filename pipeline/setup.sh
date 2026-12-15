@@ -9,4 +9,6 @@ if [ ! -d asr/sherpa-onnx-zipformer-korean-2024-06-24 ]; then
   (cd asr && tar xjf m.tar.bz2 && rm m.tar.bz2)
 fi
 python3 -c "from supertonic import TTS; TTS(model='supertonic-3')" >/dev/null 2>&1
+# Qwen3-TTS voices (owner 2026-12-15, tools/qwen_voice.py); without it shorts/voice.py keeps the old voice.
+pip install --break-system-packages -q qwen-tts >/dev/null 2>&1 || echo "qwen-tts not installed: old voice will be used"
 echo "pipeline ready"

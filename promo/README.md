@@ -37,6 +37,12 @@
 8. 무료 첫 장면 미리보기(결제 전): 렌더 후 `ffmpeg -y -i OUT/video.mp4 -t 5 -c:v libx264 -preset veryfast -crf 23 -c:a aac OUT/preview.mp4`,
    preview.mp4 + thumb.jpg를 사장님께 먼저 보여 드리고, 사장님이 고객에게 보낸다.
 
+## Marketing aids (since 2026-12-15, owner asked to apply the "클로드 마케팅 스킬 53개" guide)
+Before writing a quote, a 크몽/숨고 listing, a flyer or a reply template: read `.agents/brands/store-shorts/product-marketing.md`
+(the shared context every marketing skill reads) and the matching skill in `tools/skills/marketing/` (MIT):
+`copywriting` and `copy-editing` (quotes, listings), `offers` / `pricing` (packages), `marketing-psychology`, `customer-research`
+(what requesters actually ask for), `competitor-profiling` (other 숨고/크몽 sellers, read-only). Log new learnings in that file.
+
 ## 숨고 (2026-11-24, owner approved)
 - Profile: 가게쇼츠공방, 영상 광고 (+ SNS/콘텐츠 마케팅, 썸네일), 활동 지역 인천 남동구, 범위 전국.
 - Concept (2026-11-24): "3시간 가게쇼츠". One-liner on every platform: "사진만 주시면 3시간 안에, 광고 같은 가게 홍보 쇼츠를 만들어 드려요. 결제 전 첫 장면 무료 미리보기." Show quality with proof (free preview, samples), never with superlatives.

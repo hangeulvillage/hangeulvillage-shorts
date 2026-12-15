@@ -125,15 +125,26 @@ def make_voice(card, voice, work):
         joiner=asr_dir + 'joiner-epoch-99-avg-1.int8.onnx', tokens=asr_dir + 'tokens.txt', num_threads=4)
     def hear(y):
         s = rec.create_stream(); s.accept_waveform(SR, y.astype(np.float32)); rec.decode_stream(s); return s.result.text.strip()
-    tts = TTS(model='supertonic-3'); st = tts.get_voice_style(voice)
+    # 2026-12-15 owner approved the Qwen3-TTS voice ('qwen-sohee', 'qwen-male'); tools/qwen_voice.py. Falls back to M4.
+    qv = None
+    if voice.startswith('qwen'):
+        sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools'))
+        try:
+            import qwen_voice as qv; qv._model('base' if 'male' in voice else 'custom')
+        except Exception as e:
+            REVIEW.append(f'Qwen voice unavailable ({e}); used supertonic M4 instead'); qv = None; voice = 'M4'
+    tts = None if qv else TTS(model='supertonic-3'); st = None if qv else tts.get_voice_style(voice)
     warm = 'lowshelf=f=160:g=1.0,highshelf=f=6000:g=-1.5'
     report = []
     for scene in ('hook', 'items', 'check', 'steps', 'deadline', 'cta'):
         for k, b in enumerate(card['beats'].get(scene, [])):
             target = hangulize(b['say']); best = None
-            for attempt in range(12 if b.get('expect') else 6):
-                w, _ = tts.synthesize(b['say'], voice_style=st, lang='ko', speed=b.get('speed', VOICE_SPEED), total_steps=VOICE_STEPS)
-                y = np.asarray(w, dtype=np.float32).squeeze()
+            for attempt in range((4 if b.get('expect') else 3) if qv else (12 if b.get('expect') else 6)):
+                if qv:
+                    y = qv.synth(b['say'], voice)
+                else:
+                    w, _ = tts.synthesize(b['say'], voice_style=st, lang='ko', speed=b.get('speed', VOICE_SPEED), total_steps=VOICE_STEPS)
+                    y = np.asarray(w, dtype=np.float32).squeeze()
                 idx = np.where(np.abs(y) > 0.01)[0]
                 if not len(idx): continue  # silent take (rare TTS glitch): try again
                 y = y[max(0, idx[0] - 600): idx[-1] + 2500]
@@ -672,7 +683,7 @@ def make_copy(card):
 # ---------------- main ----------------
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('card'); ap.add_argument('out')
-    ap.add_argument('--hook', default=None); ap.add_argument('--voice', default='M5'); ap.add_argument('--style', default=None, choices=list(STYLES)); ap.add_argument('--allow-repeat', action='store_true', help='test renders of an old card only; never for posting')
+    ap.add_argument('--hook', default=None); ap.add_argument('--voice', default='qwen-sohee'); ap.add_argument('--style', default=None, choices=list(STYLES)); ap.add_argument('--allow-repeat', action='store_true', help='test renders of an old card only; never for posting')
     ap.add_argument('--structure', default=None, choices=['classic', 'viral'], help='viral = fixed headline + scene background shifts + closing recap card')
     ap.add_argument('--intro', type=float, default=None, help='seconds the thumbnail is held at the start (0 = off; default card intro_s or 1.2)')
     a = ap.parse_args()

@@ -108,6 +108,15 @@ def test_duplicate_program_blocked():
     assert check_duplicate(c) == []                      # the first post itself is fine
     assert check_duplicate(dict(again, format='ranking')) == []  # weekly TOP 5 may list it again
 
+def test_longform_card_valid():
+    """The example long card passes the long-form validator (evidence quotes in snapshots, numbers quoted)."""
+    import longform
+    c = json.load(open(os.path.join(ROOT, 'radar/longform_cards/2026-12-19_lf-2027-seniors.json')))
+    E, _ = longform.validate(c)
+    assert E == [], E
+    bad = copy.deepcopy(c); bad['chapters'][1]['slides'][0]['big'] = '150만 개'
+    assert any('150' in e for e in longform.validate(bad)[0])
+
 if __name__ == '__main__':
     for k, f in list(globals().items()):
         if k.startswith('test_'):

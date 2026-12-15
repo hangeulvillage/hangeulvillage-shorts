@@ -78,22 +78,51 @@ def _sim(a, b):
         for j in range(1, len(y) + 1):
             p, d[j] = d[j], min(d[j] + 1, d[j - 1] + 1, p + _cost(x[i - 1], y[j - 1]))
     return 1 - d[len(y)] / max(len(x), len(y))
+# 2026-12-15 owner: "다른 컨텐츠도 이걸로 소리 반영해주고" -> Qwen3-TTS first (female = sohee, male = designed male voice,
+# tools/qwen_voice.py), checked by the same ASR test; if a Qwen take fails the check or Qwen is unavailable,
+# the old supertonic voice is used for that line, so lone syllables still pass the speech check.
+_QV = False
+def _qwen():
+    global _QV
+    if _QV is False:
+        _QV = None
+        if not os.environ.get('QWEN_VOICE_OFF'):
+            sys.path.insert(0, os.path.join(os.path.dirname(SCR), 'tools'))
+            try:
+                import qwen_voice as qv; qv._model('base' if VOICE == 'male' else 'custom'); _QV = qv
+            except Exception as e:
+                print(f'Qwen voice unavailable ({e}); supertonic used', file=sys.stderr)
+    return _QV
+
+def _take(text, speed, use_qwen):
+    if use_qwen:
+        y = _qwen().synth(text, 'male' if VOICE == 'male' else 'sohee', tempo=1.1)
+        return _warm(trim(y))
+    tts, st = _load()
+    w, _ = tts.synthesize(text, voice_style=st, lang='ko', speed=speed, total_steps=STEPS)
+    return _warm(trim(w))
+
 def say(text, speed=0.9, tries=None):
     """Return (samples, sr, heard, ok). Exact match wins; otherwise the take whose recognition is closest (jamo similarity)."""
-    tts, st = _load(); target = _norm(text)
+    target = _norm(text)
     single = len(target) == 1
     tries = tries or (10 if single else 5)
+    q = _qwen() is not None
+    plan = ([True] * 2 if q else []) + [False] * tries
     best = None
-    for k in range(tries):
-        w, _ = tts.synthesize(text, voice_style=st, lang='ko', speed=speed, total_steps=STEPS)
-        y = _warm(trim(w)); h = _norm(hear(y, SR))
+    for k, use_q in enumerate(plan):
+        if not use_q and best is not None and best[3] and best[0] >= (0.65 if single else 0.75):
+            break  # a Qwen take already passed: keep the Qwen voice
+        y = _take(text, speed, use_q); h = _norm(hear(y, SR))
         if single and not h:  # recognizer often drops a lone short syllable: try it doubled ("사 사")
             gap = np.zeros(int(0.18 * SR), dtype=np.float32)
             h2 = _norm(hear(np.concatenate([y, gap, y]), SR))
             if h2: h = h2
         cand = h[:1] if single else h
         score = 1.0 if (cand == target or target in h) else _sim(target, cand)
-        if best is None or score > best[0]: best = (score, y, h)
+        # prefer a passing Qwen take over a slightly better supertonic one (same voice through the video)
+        rank = score + (0.05 if use_q else 0)
+        if best is None or rank > best[4]: best = (score, y, h, use_q, rank)
         if score >= 1.0: break
     ok = best[0] >= (0.65 if single else 0.75)
-    return best[1], SR, f"{best[2]} ({best[0]:.2f})", ok
+    return best[1], SR, f"{best[2]} ({best[0]:.2f}{' qwen' if best[3] else ''})", ok

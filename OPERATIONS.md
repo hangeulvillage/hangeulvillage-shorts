@@ -101,3 +101,14 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
 - The watchdog task (23:43 KST) re-fires a daily task whose record is still "running" and not updated for 60 min,
   at most once per task per day (it sets `refired_at` on the record). A MISSING record is never re-fired (the run may
   have finished without writing one): the watchdog only tells the user. It never does the work itself.
+
+## 8. Voices (since 2026-12-15, owner: "목소리 괜찮아 이거 반영해주고 남자도 만들어줘", "다른 컨텐츠도 이걸로")
+- All channels use Qwen3-TTS through `tools/qwen_voice.py`: `sohee` (Korean female preset) and `male` (a designed narrator,
+  reference `tools/voices/male_ref.wav`; not a real person). Radar shorts/long-form: `qwen-sohee`. HV: female = sohee,
+  male = male. 가게쇼츠공방: female styles = sohee, M* styles = male. Every take still goes through the ASR speech check;
+  a line that fails falls back to the old supertonic voice, and if `qwen-tts` cannot be installed the old voice is used for
+  the whole run (say so in the run message, once).
+- Memory: the workspace has ~7 GB. Load ONE Qwen model process at a time (never two renders in parallel, never the 1.7B
+  VoiceDesign model together with anything else). Speed ≈ 5× real time on CPU: a 30 s short ≈ 5 min, an 8 min video ≈ 40–60 min.
+- Never clone a real person's voice (including the owner's: he declined on 2026-12-15).
+- YouTube: keep the "AI 음성(합성)" line in descriptions.

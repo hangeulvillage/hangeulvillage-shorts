@@ -214,14 +214,26 @@ def make_voice(scenes, voice, work):
     a = os.path.join(ROOT, 'radar', 'asr', 'sherpa-onnx-zipformer-korean-2024-06-24/')
     rec = sherpa_onnx.OfflineRecognizer.from_transducer(encoder=a + 'encoder-epoch-99-avg-1.int8.onnx', decoder=a + 'decoder-epoch-99-avg-1.onnx',
                                                         joiner=a + 'joiner-epoch-99-avg-1.int8.onnx', tokens=a + 'tokens.txt', num_threads=4)
-    tts = TTS(model='supertonic-3'); st = tts.get_voice_style(voice)
+    qv = None  # 2026-12-15: Qwen3-TTS voice for every channel (tools/qwen_voice.py); falls back to supertonic
+    if not os.environ.get('QWEN_VOICE_OFF'):
+        sys.path.insert(0, os.path.join(ROOT, 'tools'))
+        try:
+            import qwen_voice as qv; qv._model('base' if voice in ('M1', 'M2', 'M3', 'M4', 'M5', 'qwen-male') else 'custom')
+        except Exception as e:
+            print(f'Qwen voice unavailable ({e}); supertonic used', file=sys.stderr); qv = None
+    qname = 'male' if voice in ('M1', 'M2', 'M3', 'M4', 'M5', 'qwen-male') else 'sohee'
+    tts = None if qv else TTS(model='supertonic-3'); st = None if qv else tts.get_voice_style(voice)
     report = []
     for i, s in enumerate(scenes):
         say = re.sub(r'\d[\d,]*', lambda m: _kor_num(m.group().replace(',', '')), s['say'])
         target = hangulize(say); best = None
-        for _ in range(6):
-            w, _ = tts.synthesize(say, voice_style=st, lang='ko', speed=1.05, total_steps=32)
-            y = np.asarray(w, dtype=np.float32).squeeze(); idx = np.where(np.abs(y) > 0.01)[0]
+        for _ in range(3 if qv else 6):
+            if qv:
+                y = qv.synth(say, qname, tempo=1.15)
+            else:
+                w, _ = tts.synthesize(say, voice_style=st, lang='ko', speed=1.05, total_steps=32)
+                y = np.asarray(w, dtype=np.float32).squeeze()
+            idx = np.where(np.abs(y) > 0.01)[0]
             if not len(idx): continue
             y = y[max(0, idx[0] - 600): idx[-1] + 2500]
             st_ = rec.create_stream(); st_.accept_waveform(SR, y); rec.decode_stream(st_); heard = st_.result.text.strip()
