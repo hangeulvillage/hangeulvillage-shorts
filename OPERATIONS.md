@@ -129,3 +129,5 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   - End of a run that learned something: `tools/skills/dev/claude-md-management` "revise" = our lessons loop (§5): write the
     new rule into the manual (OPERATIONS.md / README) so the next run does not repeat the mistake.
   - Browser checks: our Chrome tools already do what playwright does; GitHub: git/gh as before.
+- vidIQ connector: not used (owner 2026-12-15: "vidIQ 이거는 사용 안하는게 나을거 같은데"). No research calls, no channel linking.
+  The vidIQ Chrome extension can still interfere with the YouTube upload dialog (radar_config.yt_upload_note).

@@ -157,7 +157,7 @@ Three series, in this rotation (`radar_config.longform.next`):
    `number_ok`; every program number must still be in an evidence quote. Comments asking "저는 ○○인데요" become the next persona.
 3. `howto` — "○○ 신청 따라 하기": the official application step by step on drawn `screen` slides (labelled "그림 예시");
    never a real screenshot of a logged-in page, never personal data.
-Titles (vidIQ keyword research 2026-12-15, radar_config.keyword_research): lead with the searched program name
+Titles (one-time keyword check 2026-12-15, radar_config.keyword_research; the owner decided not to use vidIQ, so do not call it): lead with the searched program name
 (기초생활수급자 ~64k/month, 생계급여 ~58k/month in KR) and put "2027 달라지는" after it; "2027 달라지는 지원금" alone is barely searched.
 Not used: weekly round-up / summary videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
 The no-repeat rule applies per series: never the same audience (changes), the same persona, or the same program (howto) twice.
