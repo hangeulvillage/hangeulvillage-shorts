@@ -317,7 +317,7 @@ def mix_audio(voice, whooshes, work, seed):
     import hashlib
     N = len(voice); rng = np.random.default_rng(int(hashlib.md5(seed.encode()).hexdigest()[:6], 16))
     t = np.arange(N) / SR
-    from music import bright_bed  # bright major-key bed (owner 2026-12-15: old pad too gloomy)
+    from lf_music import bright_bed  # bright major-key bed (owner 2026-12-15: old pad too gloomy)
     music = bright_bed(N, SR, int(hashlib.md5(seed.encode()).hexdigest()[:6], 16), os.environ.get('LF_MUSIC', 'pluck'))
     sfx = np.zeros(N, np.float32)
     for w in whooshes:
