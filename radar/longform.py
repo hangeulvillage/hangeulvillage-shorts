@@ -301,19 +301,13 @@ def make_copy(card, chapters, blog_url=''):
 
 
 def mix_audio(voice, whooshes, work, seed):
-    """Calm pad under the voice (ducked), one soft whoosh per chapter change: about 1-2 effects a minute, as the shared
+    """Bright music bed under the voice (ducked), one soft whoosh per chapter change: about 1-2 effects a minute, as the shared
     editing tips advise (more only in intro/outro). Synthesized here, no third-party audio."""
     import hashlib
     N = len(voice); rng = np.random.default_rng(int(hashlib.md5(seed.encode()).hexdigest()[:6], 16))
     t = np.arange(N) / SR
-    chords = [[220.0, 277.18, 329.63], [196.0, 246.94, 293.66], [174.61, 220.0, 261.63], [196.0, 246.94, 293.66]]
-    music = np.zeros(N, np.float32); bar = 4.0
-    for i in range(int(N / SR / bar) + 1):
-        a, b = int(i * bar * SR), min(N, int((i + 1) * bar * SR))
-        if a >= N: break
-        tt = np.arange(b - a) / SR; env = np.minimum(1, tt / 0.8) * np.minimum(1, (bar - tt) / 0.8)
-        for f in chords[i % 4]:
-            music[a:b] += (0.035 * env * np.sin(2 * np.pi * f * tt)).astype(np.float32)
+    from music import bright_bed  # bright major-key bed (owner 2026-12-15: old pad too gloomy)
+    music = bright_bed(N, SR, int(hashlib.md5(seed.encode()).hexdigest()[:6], 16), os.environ.get('LF_MUSIC', 'pluck'))
     sfx = np.zeros(N, np.float32)
     for w in whooshes:
         L = int(0.4 * SR); n = np.convolve(rng.standard_normal(L), np.ones(60) / 60, 'same')
