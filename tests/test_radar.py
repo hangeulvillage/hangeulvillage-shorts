@@ -121,3 +121,10 @@ if __name__ == '__main__':
     for k, f in list(globals().items()):
         if k.startswith('test_'):
             f(); print('ok', k)
+
+
+def test_recut_skips_covered_chapters():
+    sys.path.insert(0, os.path.join(ROOT, 'radar'))
+    import recut
+    assert recut.covered_by({'title': '기초연금'})  # basic-pension cards exist
+    assert recut.covered_by({'title': '없는지원금테스트'}) == []

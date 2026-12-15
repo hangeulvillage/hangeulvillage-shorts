@@ -322,7 +322,7 @@ def mix_audio(voice, whooshes, work, seed):
 def build(card, out, voice):
     os.makedirs(out, exist_ok=True); work = os.path.join(out, 'work'); os.makedirs(work, exist_ok=True)
     report = make_voice(card, voice, work)
-    segs, audio, chapters, t, whooshes = [], [], [], 0.0, []
+    segs, audio, chapters, t, whooshes, lines = [], [], [], 0.0, [], []
     gap = np.zeros(int(SR * 0.35), dtype=np.float32)
     k = 0
     for ci, ch in enumerate(card['chapters']):
@@ -341,6 +341,7 @@ def build(card, out, voice):
                 for c in cs:
                     p = f'{work}/f{k:03d}.jpg'; caption(base, c).save(p, quality=90); k += 1
                     segs.append((p, d * len(c) / tot))
+                lines.append([round(t, 3), round(t + len(y) / SR, 3), ci])  # for radar/recut.py
                 t += d
             audio.append(np.zeros(int(SR * 0.4), dtype=np.float32)); segs[-1] = (segs[-1][0], segs[-1][1] + 0.4); t += 0.4
     voice_all = np.concatenate(audio); sf.write(f'{work}/voice.wav', voice_all, SR)
@@ -359,7 +360,7 @@ def build(card, out, voice):
     dur = len(voice_all) / SR
     if dur < 240: NOTES.append(f'only {dur / 60:.1f} min: aim for 5+ minutes')
     man = {'qa_pass': not ISSUES, 'issues': ISSUES, 'notes': NOTES, 'duration': round(dur, 1), 'title': card['title'],
-           'chapters': [[ts(a), n] for a, n in chapters], 'voice': voice, 'voice_report': report}
+           'chapters': [[ts(a), n] for a, n in chapters], 'voice': voice, 'voice_report': report, 'lines': lines}
     json.dump(man, open(f'{out}/manifest.json', 'w'), ensure_ascii=False, indent=1)
     # QA sheet: one frame per chapter
     frames = [segs[0][0]]; acc = 0
