@@ -1,0 +1,213 @@
+{
+ "id": "unemployment-benefit-2026",
+ "program": "구직급여 (고용노동부)",
+ "short_name": "실업급여(구직급여)",
+ "region": "전국",
+ "hook": "check",
+ "structure": "viral",
+ "style": "paper",
+ "headline": [
+  "계약만료·권고사직이라면",
+  "미루면 덜 받을 수 있어요"
+ ],
+ "headline_type": "loss",
+ "audience": "계약만료·권고사직",
+ "audience_sub": "실업급여(구직급여)",
+ "audience_noun": "",
+ "amount": "평균임금의 60%",
+ "amount_short": "최대 270일",
+ "pay_note": "120~270일 동안 · 나이와 가입 기간에 따라 달라요",
+ "deadline": null,
+ "deadline_text": "퇴사 후 바로 신청",
+ "publish_date": "2026-12-17",
+ "beats": {
+  "hook": [
+   {
+    "say": "계약이 끝나거나, 권고사직을 당하셨어요?",
+    "cap": "계약이 끝나거나 권고사직 당하셨어요?"
+   },
+   {
+    "say": "실업급여를, 최대 이백칠십 일까지 받을 수 있어요.",
+    "cap": "실업급여, 최대 270일까지"
+   }
+  ],
+  "check": [
+   {
+    "main": "고용보험 180일 이상",
+    "sub": "퇴사 전 18개월 동안 · 보수를 받은 날 기준",
+    "say": "퇴사 전 십팔 개월 동안, 고용보험이 백팔십 일 이상이어야 해요.",
+    "cap": "퇴사 전 18개월 중 고용보험 180일 이상"
+   },
+   {
+    "main": "평균임금의 60%",
+    "sub": "퇴사 전 3개월 기준 · 하루 최대 6만 8100원 (2026년)",
+    "say": "금액은, 퇴사 전 평균임금의 육십 퍼센트예요.",
+    "cap": "금액은 평균임금의 60%"
+   },
+   {
+    "main": "스스로 그만두면 원칙적으로 제외",
+    "sub": "정당한 이직 사유로 인정되면 예외",
+    "bad": true,
+    "say": "단, 스스로 그만두면 원칙적으로 받을 수 없어요.",
+    "cap": "스스로 그만두면 원칙적으로 제외"
+   }
+  ],
+  "steps": [
+   {
+    "main": "고용24에서 구직신청",
+    "sub": "회사에는 이직확인서를 요청하세요",
+    "say": "먼저 고용이십사에서, 구직신청을 하세요.",
+    "cap": "고용24에서 구직신청 먼저"
+   },
+   {
+    "main": "신분증 들고 고용센터 방문",
+    "sub": "퇴사 다음 날부터 12개월 안에서만 지급",
+    "say": "그다음 고용센터에 가세요. 늦게 가면, 덜 받을 수 있어요.",
+    "cap": "고용센터 방문 · 늦으면 덜 받을 수 있어요"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "고용보험 적용 사업장에서 계약만료, 권고사직, 폐업, 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간(보수지급의 기초가 된 날) 180일 이상이고, 근로 의사와 능력이 있으며 적극적으로 재취업 활동을 하는 사람",
+  "금액": "이직 전 3개월간 평균임금의 60%. 현재 하루 상한액 6만 8100원. 내년 이후 퇴사하면 금액 기준이 달라질 수 있으니 고용센터에서 확인",
+  "기간": "피보험기간과 연령에 따라 120일~270일",
+  "받는 기한": "이직일의 다음 날부터 12개월 안에서 본인의 소정급여일수 한도로 지급하므로 이직 후 지체없이 신청",
+  "제외": "자기 사정으로 사직하면 원칙적으로 인정되지 않음. 정당한 이직 사유에 해당하면 제한을 받지 않으며, 최종 판단은 관할 고용센터",
+  "신청": "회사에 이직확인서 처리 요청 → 고용24에서 구직신청 → 신분증을 지참해 거주지 관할 고용센터 방문, 수급자격 인정 신청(온라인 신청 불가). 원칙적으로 접수 후 14일 이내 결정",
+  "문의": "고용노동부 고객상담센터 1350"
+ },
+ "evidence": [
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+   "quote": "고용보험 적용 사업장에서 경영상 해고 등 비자발적으로 이직한 피보험자로서, 이직일 이전 18개월간 피보험 단위기간 180일 이상* 근무하고, 근로의 의사와 능력이 있음에도 불구하고 실업한 상태에서 적극적으로 재취업 활동을 하는 사람",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+   "quote": "이직일의 다음 날부터 12개월(수급기간) 내에서, 피보험기간과 연령에 따라 120일-270일간 이직 전 3개월간 평균임금의 60%*를 구직급여 지급",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+   "quote": "이직 후 지체없이 신청(이직일 다음 날부터 12개월 내 본인의 소정급여일수 한도로 지급)",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+   "quote": "수급자격 인정 신청서는 방문하여 신청, 이후 실업인정 신청서는 인터넷 등으로 제출 가능",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+   "quote": "최종수정일 2026.11.13",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148956574",
+   "quote": "육아휴직 대체인력 지원 1개월 연장…내년 구직급여 상한액 ↑",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/2.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148956574",
+   "quote": "이에 따라 구직급여 상한액도 하루 6만 6000원에서 6만 8100원으로 오른다.",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/2.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "①최종 이직일 이전 18개월(기준기간) 중 피보험단위기간(피보험기간 중 보수지급의 기초가 된 날)이 통산하여 180일 이상이 충족되고, ②최종 퇴사한 마지막 사업장에서 사업장 폐업, 사업장 권고사직, 계약만료 등과 같은 비자발적인 퇴사사유이고",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "고용노동부 1350모바일 상담입니다. 퇴사한 근로자는 구직급여를 지급받기 위하여 사업주에게 이직확인서의 발급을 요청하여야 하고",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "① 전산망(www.work24.go.kr)을 통하여 구직신청을 하고, ② 거주지 관할 고용센터를 방문하여",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "※ 고용24로 구직등록 후 방문시",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "⑤ 관할 고용센터는 원칙적으로 접수 후 14일 이내에 수급자격 인정여부를 결정, 통지 실업급여 수급자격신청은 온라인신청은 불가하며 신분증을 지참하여 거주지 관할 고용센터로 직접방문 신청접수만 가능합니다.",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+   "quote": "답변일 : 2026.04.07 13:51",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/3.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000327294&page=1&type=ALL",
+   "quote": "자기사정으로 사직하는 경우에는 원칙적으로 자발적 실업에 해당하므로 실업급여의 수급자격이 인정되지 않는 것이나",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/4.txt"
+  },
+  {
+   "url": "https://1350.moel.go.kr/rtmview.do?id=1000327294&page=1&type=ALL",
+   "quote": "거주지 관할 고용센터에서 최종 수급자격 인정여부를 결정하게 되어 있습니다.",
+   "snapshot": "radar/evidence/unemployment-benefit-2026/4.txt"
+  }
+ ],
+ "source": "정부24 구직급여 · 고용노동부",
+ "source_urls": [
+  "https://www.gov.kr/portal/service/serviceInfo/SD0000015536",
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148956574",
+  "https://1350.moel.go.kr/rtmview.do?id=1000277172",
+  "https://1350.moel.go.kr/rtmview.do?id=1000327294&page=1&type=ALL"
+ ],
+ "verified": {
+  "at": "2026-12-16",
+  "official_page_opened": true,
+  "notes": "12/16 Chrome으로 정부24 구직급여(최종수정 2026.11.13), 정책브리핑 고용노동부 보도(2025.12.16, 2026년 상한액 6만 8100원), 고용노동부 1350 상담 답변(2026.04.07 신청 절차, 2026.08.25 자발적 이직) 원문 확인. 상한액 68,100원이 현재 적용 중임은 KB 생각 글(2026.11.12)과 일치. 2027년 실업급여 개편(상한·하한, 지급 방식)은 정부 추진안으로 아직 법령에 반영 전(보도·법률정보 2026.9~12월)이라 숫자를 넣지 않고 '내년 이후 달라질 수 있음'만 적음."
+ },
+ "tags": [
+  "실업급여",
+  "구직급여",
+  "계약만료",
+  "권고사직",
+  "고용센터"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "계약만료·권고사직 실업급여 최대 270일, 미루면 덜 받을 수 있어요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "계약 끝나도 실업급여 나와요, 평균임금 60% 최대 270일"
+  },
+  {
+   "pattern": "question",
+   "title": "계약이 끝나셨어요? 실업급여 최대 270일 신청하셨나요"
+  },
+  {
+   "pattern": "check",
+   "title": "퇴사 전 고용보험 180일이면, 실업급여 대상인지 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "퇴사하고 실업급여 신청 미루지 마세요 (12개월 안에만 지급)"
+  }
+ ],
+ "title": "계약만료·권고사직 실업급여 최대 270일, 미루면 덜 받을 수 있어요",
+ "title_pattern": "loss",
+ "hook_line": "계약 끝나셨어요?",
+ "pill": "고용노동부 · 실업급여",
+ "intro_s": 1.2,
+ "thumb_sub": "실업급여 · 평균임금 60%"
+}
