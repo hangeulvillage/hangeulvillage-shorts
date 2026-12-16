@@ -185,7 +185,11 @@ Titles (one-time keyword check 2026-12-15, radar_config.keyword_research; the ow
 (기초생활수급자 ~64k/month, 생계급여 ~58k/month in KR) and put "2027 달라지는" after it; "2027 달라지는 지원금" alone is barely searched.
 Recut to Shorts (owner approved 2026-12-15): after a long-form is public, run
 `python3 radar/recut.py CARD LONG_OUT /tmp/radar_out/recut` → one 9:16 short (≤ 58 s, cut at a sentence end) per middle chapter.
-Chapters whose program already had its own short are skipped (no-repeats rule); never pass `--allow-covered` without the owner's OK.
+Chapters whose program already had its own short are skipped (no-repeats rule); pass `--allow-covered` only for cards listed in
+radar_config.longform.recut.allow_covered (owner OK 2026-12-16 for 2026-12-19_lf-2027-seniors: "예고 쇼츠 3편 올린다").
+Run the recut in the SAME long-form run, right after the long video is scheduled (its files are gone after the run), and schedule
+the shorts at 19:40 on the 1st, 2nd and 3rd day after the long video goes public, each also as a Facebook reel that day
+(radar_config.longform.recut.plan).
 Upload a recut instead of that day's new short only when no new program passes the fact gate; otherwise on the next free day.
 Replace (LONG_VIDEO_URL) in short_N.json's description with the long video's link; title from short_N.json; record
 radar_videos.<id>.recut_of = long-form id. Recuts count as covering that program.
