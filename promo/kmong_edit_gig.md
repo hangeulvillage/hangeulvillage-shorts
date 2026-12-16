@@ -1,5 +1,7 @@
 # 크몽 새 서비스 (2026-12-16, owner: "영상 편집 + 자막 + 모션그래픽 서비스 … 대표 샘플로 쓰기")
 
+> Status 2026-12-16: registered as 크몽 gig #931964 (draft saved: title, category, description, main image, motion sample video, 3 packages, add-ons 러닝타임 +60초 10,000 / 원본 5분 초과 5,000 / 모션그래픽 1개 3,000, 5 keywords, 5 FAQ). Owner must tick the 2 attestation boxes and press 제출하기. Also added to 숨고 as service "영상 편집" with a description block.
+
 Category: 영상·사진·음향 > 영상 편집 (쇼츠/릴스 편집). Representative sample: promo/motion (모락 커피 motion version),
 labelled "샘플 · 가상 매장" (Pexels photos). No contact info, no 1위/최저가/100%/보장 wording (kmong rules).
 

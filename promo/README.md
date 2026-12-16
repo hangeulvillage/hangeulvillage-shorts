@@ -48,7 +48,11 @@ Before writing a quote, a 크몽/숨고 listing, a flyer or a reply template: re
 (what requesters actually ask for), `competitor-profiling` (other 숨고/크몽 sellers, read-only). Log new learnings in that file.
 
 ## 숨고 (2026-11-24, owner approved)
-- Profile: 가게쇼츠공방, 영상 광고 (+ SNS/콘텐츠 마케팅, 썸네일), 활동 지역 인천 남동구, 범위 전국.
+- Profile: 가게쇼츠공방, 영상 광고 (+ SNS/바이럴 마케팅, 영상 편집 added 2026-12-16), 활동 지역 인천 남동구, 범위 전국.
+- 영상 편집 (2026-12-16, owner "크몽 숨고 이런데도 올려줘"; same terms as 크몽 gig #931964, see `kmong_edit_gig.md`):
+  the customer's own footage → 15-60 s vertical short with cuts, big captions, SFX, music, simple motion graphics (HyperFrames).
+  기본 19,000 (원본 ≤3분 1개, 수정 1) / 39,000 (원본 ≤5분, 모션그래픽 3 + 정사각형, 수정 2) / 69,000 (원본 ≤5분 3개 → 3편, 수정 2);
+  +5,000 per extra 5 min of source; +10,000 for a 60 s-3 min finished video. No filming, no 3D/character animation.
 - Concept (2026-11-24): "3시간 가게쇼츠". One-liner on every platform: "사진만 주시면 3시간 안에, 광고 같은 가게 홍보 쇼츠를 만들어 드려요. 결제 전 첫 장면 무료 미리보기." Show quality with proof (free preview, samples), never with superlatives.
 - Delivery promise (2026-11-24, owner): work starts the moment materials (or payment after the free preview) are confirmed.
   09:00-22:00 KST: delivered within 3 hours; night: by 11:00 next day. Watch task: 크몽·숨고 주문 감시 hourly, 09:37-22:37.
@@ -65,10 +69,11 @@ Before writing a quote, a 크몽/숨고 listing, a flyer or a reply template: re
     "49,000원부터" + generic text (3 packages, free preview, no on-site filming).
   - SEND when ALL: (a) result can be made from photos/screenshots as a 15-60 s vertical video (가게·제품·서비스 홍보,
     SNS/릴스/쇼츠, 광고 영상); (b) < 5 quotes so far (지정요청 to us: any count); (c) no stated budget under 50,000원;
-    (d) no on-site filming, interviews, long-form (> 60 s) editing, motion-graphics/3D/animation work, or event coverage;
+    (d) no on-site filming, interviews, long-form (> 3 min) editing, 3D/character animation, or event coverage
+    (editing the customer's own footage ≤ 5 min with simple motion graphics IS in scope since 2026-12-16 → 영상 편집 prices);
     (e) the owner said "보내줘" for it (since 2026-12-13 the cap is 1/day, used by 스마트견적). Price: 49,000 if 1편 wanted, 119,000 if several/unclear, 199,000/월 if ongoing ≥ 1 month.
     Tailor the first 2 lines to the request; always offer the free first-scene preview.
-  - SKIP: 촬영 필요 (현장/출장/360), 행사(돌잔치·사내 행사) 영상, 모션그래픽·애니메이션, 롱폼 편집, 5+ quotes, blog/체험단/keyword ads/follower or cafe-comment work, ad-setup lessons, app UI demo series that need screen recording,
+  - SKIP: 촬영 필요 (현장/출장/360), 행사(돌잔치·사내 행사) 촬영, 3D·캐릭터 애니메이션, 3분 넘는 롱폼 편집, 5+ quotes, blog/체험단/keyword ads/follower or cafe-comment work, ad-setup lessons, app UI demo series that need screen recording,
     vague SNS-account management with no video.
   - FIRST-3 OFFER (owner 2026-11-26 16:23): "첫 고객 3명 한정 영상 1편 + 썸네일 29,000원" until 3 real orders exist.
     Used so far: 0/3 (update this line when an order uses it). Quote amount field = 29,000 while the offer runs; list the
