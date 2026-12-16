@@ -19,8 +19,10 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from validate_card import num_values, squash  # noqa: E402
+sys.path.insert(0, os.path.join(ROOT, 'tools')); from motion import count_up, slide_in  # noqa: E402
 
 W, H, SR = 1920, 1080, 44100
+AF = 12; ANIM = AF / 30  # motion: frames per entrance (0.4 s at 30 fps)
 KINDS = {'changes': '2027 달라지는 지원금', 'persona': '이 사람은 얼마 받을까', 'howto': '신청 따라 하기'}
 STYLES = {
     'paper': dict(bg=(250, 240, 232), bg2=(242, 226, 218), fg=(36, 26, 30), sub=(110, 92, 96), card=(52, 40, 44),
@@ -164,14 +166,19 @@ def make_voice(card, voice, work):
 
 
 # ---------------- drawing ----------------
+_BG = {}
+
+
 def bg():
+    if id(S) in _BG: return _BG[id(S)].copy()
     y = np.linspace(0, 1, H)[:, None, None]
     a = np.array(S['bg']); b = np.array(S['bg2'])
     arr = (a + (b - a) * y).repeat(W, axis=1).astype(np.uint8)
     im = Image.fromarray(arr, 'RGB'); d = ImageDraw.Draw(im)
     for gy in range(40, H, 56):
         for gx in range(40, W, 56): d.ellipse([gx - 2, gy - 2, gx + 2, gy + 2], fill=tuple(max(0, c - 14) for c in S['bg']))
-    return im
+    _BG[id(S)] = im
+    return im.copy()
 
 
 def chrome(im, card, ci):
@@ -204,15 +211,17 @@ def row_box(im, box, k, v, sub=None, hi=False):
     if sub: d.text((x0 + 340, vy + 46), sub, font=F('D', fit(sub, 'D', 30, x1 - x0 - 380, 20, 'row sub')), fill=S['cardsub'], anchor='lm')
 
 
-def draw_slide(card, ci, sl, reveal):
+def draw_slide(card, ci, sl, reveal, count=1.0):
     im = bg(); chrome(im, card, ci); d = ImageDraw.Draw(im)
     L = sl.get('layout', 'rows')
+    if reveal <= 0 and L in ('title', 'big'): return im
     if L == 'title':
         d.text((W / 2, 400), sl['heading'], font=F('B', fit(sl['heading'], 'B', 110, W - 200, 60, 'title')), fill=S['fg'], anchor='mm')
         if sl.get('sub'): d.text((W / 2, 540), sl['sub'], font=F('D', fit(sl['sub'], 'D', 56, W - 260, 34, 'title sub')), fill=S['acc'], anchor='mm')
     elif L == 'big':
         heading(d, sl['heading'])
-        d.text((W / 2, 470), sl['big'], font=F('B', fit(sl['big'], 'B', 170, W - 220, 80, 'big')), fill=S['acc'], anchor='mm')
+        big = count_up(sl['big'], count)  # motion: the big number counts up on its first line
+        d.text((W / 2, 470), big, font=F('B', fit(sl['big'], 'B', 170, W - 220, 80, 'big')), fill=S['acc'], anchor='mm')
         if sl.get('sub'): d.text((W / 2, 640), sl['sub'], font=F('D', fit(sl['sub'], 'D', 54, W - 260, 32, 'big sub')), fill=S['fg'], anchor='mm')
     elif L in ('rows', 'calc'):
         heading(d, sl['heading'])
@@ -341,6 +350,7 @@ def build(card, out, voice):
         for sl in ch['slides']:
             n_items = len(sl.get('rows') or sl.get('lines') or sl.get('steps') or (sl.get('screen') or {}).get('fields', []) or [0])
             n_lines = len(sl['say'])
+            prev = 0
             for li, (line, (wav, dur)) in enumerate(zip(sl['say'], sl['wavs'])):
                 reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
                 base = draw_slide(card, ci, sl, reveal)
@@ -349,9 +359,21 @@ def build(card, out, voice):
                 if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
                 cs = chunks(sl['caps'][li] if sl.get('caps') else line)
                 tot = sum(len(c) for c in cs)
-                for c in cs:
-                    p = f'{work}/f{k:03d}.jpg'; caption(base, c).save(p, quality=90); k += 1
-                    segs.append((p, d * len(c) / tot))
+                # motion (2026-12-16): what is new on screen slides + fades in over ANIM s; big numbers count up
+                anim = 0.0
+                if reveal > prev and d * len(cs[0]) / tot > ANIM + 0.3:
+                    old = draw_slide(card, ci, sl, prev); L = sl.get('layout', 'rows')
+                    for fi in range(AF):
+                        pp = (fi + 1) / AF
+                        full = draw_slide(card, ci, sl, reveal, count=pp) if (L == 'big' and prev == 0) else base
+                        fr = slide_in(old, full, pp, dx=0 if prev == 0 else 80, dy=40 if prev == 0 else 0)
+                        p = f'{work}/f{k:04d}.jpg'; caption(fr, cs[0]).save(p, quality=88); k += 1
+                        segs.append((p, 1 / 30))
+                    anim = AF / 30
+                prev = reveal
+                for j, c in enumerate(cs):
+                    p = f'{work}/f{k:04d}.jpg'; caption(base, c).save(p, quality=90); k += 1
+                    segs.append((p, d * len(c) / tot - (anim if j == 0 else 0)))
                 lines.append([round(t, 3), round(t + len(y) / SR, 3), ci])  # for radar/recut.py
                 t += d
             audio.append(np.zeros(int(SR * 0.4), dtype=np.float32)); segs[-1] = (segs[-1][0], segs[-1][1] + 0.4); t += 0.4
@@ -374,9 +396,9 @@ def build(card, out, voice):
            'chapters': [[ts(a), n] for a, n in chapters], 'voice': voice, 'voice_report': report, 'lines': lines}
     json.dump(man, open(f'{out}/manifest.json', 'w'), ensure_ascii=False, indent=1)
     # QA sheet: one frame per chapter
-    frames = [segs[0][0]]; acc = 0
+    frames = []; acc = 0; want = [a + 0.6 for a, _ in chapters]  # skip the entrance frames
     for (p, d) in segs:
-        if any(abs(acc - a) < 0.01 for a, _ in chapters[1:]): frames.append(p)
+        if want and acc >= want[0]: frames.append(p); want.pop(0)
         acc += d
     ims = [Image.open(p).resize((640, 360)) for p in frames[:9]]
     sheet = Image.new('RGB', (640 * 3, 360 * math.ceil(len(ims) / 3)), (0, 0, 0))

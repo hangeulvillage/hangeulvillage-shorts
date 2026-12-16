@@ -213,3 +213,8 @@ description line), custom thumbnail thumb.jpg (if it does not stick, pick the fi
 Then pin the "[고정 댓글]" (OPERATIONS.md §2e), write the Tistory post (`python3 radar/run.py blog` is for shorts; for long cards use
 `python3 radar/longform.py blog CARD OUT --yt VIDEO_ID` → post.html/post.json, posted like 5d; category by audience), and add the long video's link to the description of the
 next 3 Shorts on related topics ("자세한 설명은 긴 영상에서").
+
+## Motion graphics (2026-12-16, owner: "작업 전반에 음성과 모션그래픽 추가")
+- Shorts: the hook amount counts up from 0 in the first 0.7 s (`tools/motion.py count_up`), on top of the existing pops, pulse and glow.
+- Long-form: every new row/step/field slides + fades in over 0.4 s, each slide enters from below, and `big` numbers count up
+  (`tools/motion.py slide_in`, AF = 12 frames). The QA sheet skips entrance frames. Voice stays Qwen (sohee / male B).

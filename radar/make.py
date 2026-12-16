@@ -5,6 +5,7 @@ Usage: python3 radar/make.py CARD.json OUT_DIR [--hook target|deadline|check] [-
 import argparse, concurrent.futures as cf, datetime as dt, hashlib, json, math, os, re, subprocess, sys
 import numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools")); from motion import count_up  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS, SR = 1080, 1920, 30, 44100
@@ -274,7 +275,7 @@ def scene_hook(im, sc, t, T, card, hook):
     if glowp > 0.01:
         g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([140, 620, 940, 900], fill=(255, 212, 59, int(110 * glowp)))
         im.alpha_composite(g.filter(ImageFilter.GaussianBlur(60)))
-    text(im, (W / 2, 760), amount, 'B', fit(amount, 'B', 178, 980, 100, 'amount'), FG, scale=pulse, stroke=0 if FG != WHITE else 4)
+    text(im, (W / 2, 760), count_up(amount, (T - max(sc['start'], G.get('intro_end', 0))) / 0.7), 'B', fit(amount, 'B', 178, 980, 100, 'amount'), FG, scale=pulse, stroke=0 if FG != WHITE else 4)  # motion: amount counts up
     if chip:
         tag, col = chip, CARD
     else:

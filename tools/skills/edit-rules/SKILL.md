@@ -40,6 +40,10 @@ fix it, then append the rule here (and in the run's lessons), so the next video 
 - No weekly round-up videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
 - Faceless channel: rely on clear graphics, big numbers, and the drawn screens.
 
+- Motion everywhere (owner 2026-12-16): something on screen moves when it appears — numbers count up, new rows slide in,
+  stamps/badges pop with a sound. Radar shorts + long-form use `tools/motion.py`; store promos have a HyperFrames motion
+  version (`promo/motion/brief_build.py`). Hangeul Village shorts already animate in shorts-studio.html.
+
 ## Not adopted (and why)
 - CapCut project export for manual touch-up: the owner wants full automation; we publish directly and fix by rules.
 - Higgsfield images / Katana style transfer: paid, not connected; our code-drawn graphics cover thumbnails and motion.

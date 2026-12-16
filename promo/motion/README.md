@@ -16,3 +16,14 @@ Rebuild:
    assets/fonts ← Noto Sans CJK KR Black/Bold (fontTools: TTCollection('/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc').fonts[1]).
 3. `python3 build.py`, then `check --json` (fix every error), `snapshot --at …`, `render --output out.mp4` (~80 s).
 Scene times come from the voiced render (DUR list); change them if the voice lines change.
+
+## Any brief → motion version (`brief_build.py`, 2026-12-16)
+Owner: "우리가 하는 작업 전반에 음성과 모션그래픽 추가". For any order/brief:
+1. `python3 promo/make_promo.py BRIEF OUT` (voice lines v0..vN.wav land in OUT/work)
+2. `python3 promo/motion/brief_build.py BRIEF OUT/work PROJECT [--render out.mp4]`
+   (templates in promo/motion/template; fonts pulled from the system Noto CJK collection; music from pipeline/shorts/music.py)
+3. In PROJECT: `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs check --json` → fix errors (TikTok right-edge warnings are accepted),
+   `snapshot --at …` to look, then `render --output out.mp4` (~2 min for 22 s on 2 cores). Re-encode crf 26 for upload sites.
+Generic motion: photo window entrance + push + punch-in, words in one by one (numbers in accent), 01/02/03 badges,
+number card (counts up, or pops for 1+1/20%), stamp for the offer, map search typing + pin + info on the CTA, fixed hook title chip,
+progress bar, filmstrip; whoosh/pop/tick/stamp on the actions. Tested on sample_bike_multi (22.2 s, −14.6 LUFS, −1.0 dBTP).
