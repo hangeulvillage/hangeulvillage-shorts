@@ -25,7 +25,7 @@ Read by every marketing skill in tools/skills/marketing (MIT, coreyhaines31/mark
 
 ## Objections & Anti-Personas
 - "작업물(포트폴리오) 링크 주세요" — we have no client work yet (honest answer; show the free first scene instead).
-- Anti-personas (decline politely): on-site filming, long-form/footage editing, event videos, motion graphics,
+- Anti-personas (decline politely): on-site filming, long-form editing, event videos, 3D/character animation,
   follower/comment/review buying, blog 체험단.
 
 ## Customer Language
@@ -43,3 +43,5 @@ Read by every marketing skill in tools/skills/marketing (MIT, coreyhaines31/mark
 ## Learnings
 - 2026-11-24 → 12-14: ~55 숨고 quotes, 0 orders. Replies came only from people wanting filming/long-form (권상호 12/9, 치과 12/14).
   Smart quotes cut to 1/day on 12/13. Next: sample videos per business type, local direct sales.
+- 2026-12-16: owner approved a 2nd 크몽 gig: footage → shorts editing (cuts, subtitles, SFX, simple motion graphics), 19,000/39,000/69,000,
+  listing in promo/kmong_edit_gig.md, sample = promo/motion (HyperFrames). Short footage editing (≤5 min) is now in scope.
