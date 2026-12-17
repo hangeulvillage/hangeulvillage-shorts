@@ -106,6 +106,7 @@ def main():
         # '기준중위소득 100% 이하' / '소득기준 100% 이하' are official income thresholds, not exaggerations
         plain = re.sub(r'중위소득\s*100\s*%', '중위소득 백 퍼센트', title + re.sub(r'<[^>]+>', ' ', body))
         plain = re.sub(r'100\s*%\s*이하', '백 퍼센트 이하', plain)
+        plain = re.sub(r'통상임금(의)?\s*100\s*%', '통상임금 백 퍼센트', plain)  # official benefit rate (육아휴직급여)
         if bad in plain: issues.append(f'banned word: {bad}')
     open(os.path.join(a.out, 'post.html'), 'w').write(body)
     json.dump({'title': title, 'labels': labels, 'description': desc, 'qa': {'pass': not issues, 'issues': issues}},
