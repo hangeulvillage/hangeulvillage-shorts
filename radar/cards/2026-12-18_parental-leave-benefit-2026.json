@@ -1,0 +1,193 @@
+{
+ "id": "parental-leave-benefit-2026",
+ "program": "육아휴직급여 (고용노동부)",
+ "short_name": "육아휴직급여",
+ "region": "전국",
+ "hook": "target",
+ "structure": "viral",
+ "style": "navy",
+ "headline": [
+  "휴직 끝났어도 급여는",
+  "12개월 안에 신청하세요"
+ ],
+ "headline_type": "closing",
+ "audience": "육아휴직 쓰는 부모",
+ "audience_sub": "고용보험 180일 이상 근로자",
+ "audience_noun": "",
+ "amount": "월 최대 250만원",
+ "amount_short": "최대 250만원",
+ "pay_note": "첫 3개월 상한 · 통상임금에 따라 달라요",
+ "deadline": null,
+ "deadline_text": "휴직 끝난 뒤 12개월 이내",
+ "publish_date": "2026-12-18",
+ "beats": {
+  "hook": [
+   {
+    "say": "육아휴직 중이거나, 곧 쓰실 엄마 아빠 보세요.",
+    "cap": "육아휴직 중이거나 곧 쓰실 엄마·아빠"
+   },
+   {
+    "say": "육아휴직 급여가, 한 달에 최대 이백오십만 원이에요.",
+    "cap": "육아휴직급여 월 최대 250만원",
+    "expect": [
+     "250"
+    ]
+   }
+  ],
+  "check": [
+   {
+    "main": "고용보험 180일 이상",
+    "sub": "육아휴직 30일 이상 (단기 육아휴직은 예외)",
+    "say": "고용보험 가입 기간이, 백팔십 일 이상이어야 해요.",
+    "cap": "고용보험 180일 이상이어야 해요"
+   },
+   {
+    "main": "첫 3개월은 통상임금 100%",
+    "sub": "상한 월 250만원 · 4~6개월 200만원 · 그 뒤 160만원",
+    "say": "처음 세 달은, 통상임금만큼 나와요. 단, 상한이 있어요.",
+    "cap": "첫 3개월 통상임금 100% (상한 있음)"
+   },
+   {
+    "main": "부모가 모두 쓰면 상한이 올라요",
+    "sub": "생후 18개월 이내 자녀 · 첫 6개월 월 250~450만원",
+    "say": "아기가 십팔 개월 이내면, 엄마 아빠 둘 다 쓸 때 상한이 더 올라요.",
+    "cap": "생후 18개월 이내 · 부모 모두 쓰면 상한 ↑"
+   }
+  ],
+  "steps": [
+   {
+    "main": "고용24 또는 고용센터에 신청",
+    "sub": "온라인 · 방문 · 우편",
+    "say": "고용이십사나, 가까운 고용센터에 신청하세요.",
+    "cap": "고용24 또는 가까운 고용센터에 신청"
+   },
+   {
+    "main": "휴직 시작 1개월 뒤부터",
+    "sub": "육아휴직 끝난 날 이후 12개월 이내",
+    "say": "휴직이 끝났다면, 십이 개월 안에 꼭 신청하세요.",
+    "cap": "끝난 날 이후 12개월 이내에 신청"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "남녀고용평등법에 따른 육아휴직을 30일 이상 받은 근로자(단기 육아휴직은 30일 미만이어도 지급)로, 피보험 단위기간이 180일 이상(과거 실업급여를 받을 때 인정된 기간은 제외)",
+  "자녀": "만 8세 이하 또는 초등학교 2학년 이하 자녀를 키우기 위한 육아휴직. 기간은 1년(부모 모두 3개월 이상 사용, 한부모, 중증장애 아동 부모는 최대 1년 6개월)",
+  "금액": "1~3개월 통상임금 100%(월 상한 250만원), 4~6개월 통상임금 100%(월 상한 200만원), 7개월 이후 통상임금 80%(월 상한 160만원)",
+  "부모 모두 사용": "생후 18개월 이내 자녀에 대해 부모가 모두 육아휴직을 쓰면 첫 6개월 통상임금 100%, 월 상한 250만~450만원",
+  "한부모": "첫 3개월 월 상한 300만원",
+  "신청 기간": "육아휴직을 시작한 날 이후 1개월부터 끝난 날 이후 12개월 이내",
+  "신청": "고용24 온라인, 가까운 고용센터 방문, 우편",
+  "문의": "고용노동부 고객상담센터 1350"
+ },
+ "evidence": [
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "남녀고용평등법상에 따른 육아휴직을 30일 이상 부여 받은 근로자 (단기 육아휴직의 경우 30일 미만이어도 지급)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "피보험 단위기간이 180일(과거에 실업급여를 받았을 경우 인정받았던 피보험 기간은 제외) 이상",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "육아휴직을 시작한 날 이후 1개월부터 육아휴직이 끝난 날 이후 12개월 이내에 신청(고용보험법 제70조제2항)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "가까운 고용센터를 방문하거나 온라인, 우편으로 신청",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "근로자가 만 8세 이하 또는 초등학교 2학년 이하의 자녀를 양육하기 위하여 육아휴직을 신청하는 경우 사업주는 1년간(최대 1년 6개월*) 육아휴직을 허용하여야 함(무급: 사업주는 임금 지급의무X)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "육아휴직 (1~3개월) : 월 상한 250만원, 통상임금 100%, (4~6개월) 월 상한 200만원, 통상임금 100%, (7개월 이후) 월 상한 160만원, 통상임금 80%)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "부모함께육아휴직제: 생후 18개월 이내 자녀를 대상으로 부모 모두 육아휴직 사용 시, 부모의 첫 6개월 육아휴직급여를 통상임금의 100%(상한 250~450만원*)으로 지급",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "한부모 근로자 육아휴직급여 : (첫 3개월) 통상임금 100%(상한 300만원), (4~6개월) 통상임금 100%(상한 200만원), (7개월 이후) 통상임금 80%(상한 160만원)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "고용노동부 고객상담센터(1350)",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "http://www.work24.go.kr",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008",
+   "quote": "정보 변경내역\n\n2026-11-18",
+   "snapshot": "radar/evidence/parental-leave-benefit-2026/1.txt"
+  }
+ ],
+ "source": "정부24 육아휴직급여 · 고용노동부",
+ "source_urls": [
+  "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999029&bnefType=all&svcId=999000000008"
+ ],
+ "verified": {
+  "at": "2026-12-17",
+  "official_page_opened": true,
+  "notes": "12/17 Chrome으로 정부24 육아휴직급여 상세(정보 변경 2026-11-18) 원문 확인: 대상, 상한, 신청기간, 신청방법. 2027년 상한 인상 공식 발표는 찾지 못함(블로그 3건도 '확인되지 않음') → 내년 금액은 넣지 않음."
+ },
+ "tags": [
+  "육아휴직급여",
+  "육아휴직",
+  "육아휴직신청",
+  "고용보험",
+  "부모함께육아휴직제"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "surprise",
+   "title": "육아휴직 중 무급이어도 월 최대 250만원, 급여 신청하세요"
+  },
+  {
+   "pattern": "loss",
+   "title": "육아휴직 급여 월 최대 250만원, 끝나고 12개월 안에 신청"
+  },
+  {
+   "pattern": "question",
+   "title": "육아휴직 쓰세요? 월 최대 250만원 급여 신청하셨나요"
+  },
+  {
+   "pattern": "check",
+   "title": "고용보험 180일이면 육아휴직급여 월 최대 250만원 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "육아휴직 급여, 12개월 넘기지 마세요 (월 최대 250만원)"
+  }
+ ],
+ "title": "육아휴직 중 무급이어도 월 최대 250만원, 급여 신청하세요",
+ "title_pattern": "surprise",
+ "hook_line": "무급이어도 나와요",
+ "pill": "고용노동부 · 육아휴직급여",
+ "intro_s": 1.2,
+ "thumb_sub": "육아휴직급여 · 월 기준"
+}
