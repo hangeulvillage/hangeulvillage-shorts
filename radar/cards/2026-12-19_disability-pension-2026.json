@@ -1,0 +1,216 @@
+{
+ "id": "disability-pension-2026",
+ "program": "장애인연금 (보건복지부)",
+ "short_name": "장애인연금",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 43 % 3] = deadline → 상시라 check (lesson 2026-11-21)",
+ "structure": "viral",
+ "style": "ember",
+ "headline": [
+  "18세 이상 중증장애인",
+  "신청해야 나와요"
+ ],
+ "headline_type": "loss",
+ "audience": "18세 이상 중증장애인",
+ "audience_sub": "혼자 소득인정액 월 140만원 이하",
+ "audience_noun": "",
+ "amount": "월 최대 349,700원",
+ "amount_short": "최대 34.97만",
+ "pay_note": "2026년 기초급여 · 부부 함께 받으면 감액",
+ "deadline": null,
+ "deadline_text": "연중 언제든 신청",
+ "publish_date": "2026-12-19",
+ "beats": {
+  "hook": [
+   {
+    "say": "열여덟 살 넘은 중증장애인이라면, 장애인연금 그냥 두지 마세요.",
+    "cap": "18세 넘은 중증장애인, 장애인연금 그냥 두지 마세요"
+   },
+   {
+    "say": "한 달 최대 삼십사만 구천칠백 원이에요.",
+    "cap": "한 달 최대 349,700원"
+   }
+  ],
+  "check": [
+   {
+    "main": "18세 이상 · 중증장애인",
+    "sub": "종전 1급·2급, 3급 중복",
+    "say": "열여덟 살 이상 중증장애인이고,",
+    "cap": "18세 이상 · 중증장애인"
+   },
+   {
+    "main": "혼자 월 140만 원 이하",
+    "sub": "부부 224만 원 이하 · 소득+재산",
+    "say": "소득인정액이 혼자 백사십만 원 이하면 돼요.",
+    "cap": "혼자 월 140만 원 이하 (소득+재산)"
+   },
+   {
+    "main": "65세부터는 기초연금으로",
+    "sub": "기초급여 대신 · 따로 신청 필요",
+    "bad": true,
+    "say": "단, 육십오 세부터는 기초연금으로 바뀌어요.",
+    "cap": "65세부터는 기초연금 (따로 신청)"
+   }
+  ],
+  "steps": [
+   {
+    "main": "주민센터 · 복지로",
+    "sub": "연중 언제든 신청",
+    "say": "주민센터나 복지로에서 언제든 신청하고,",
+    "cap": "읍·면·동 주민센터 · 복지로 온라인"
+   },
+   {
+    "main": "신청한 달부터 · 매월 20일",
+    "sub": "심사 1개월 이상, 신청 달 몫부터 소급",
+    "say": "신청한 달 몫부터, 매달 이십 일에 들어와요.",
+    "cap": "신청한 달부터, 매월 20일 지급",
+    "expect": [
+     "20"
+    ]
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "18세 이상 장애인연금법상 중증장애인(종전 1급, 2급, 3급 중복) 중 본인과 배우자의 소득인정액(소득+재산)이 선정기준액 이하. 2026년 선정기준액: 배우자 없는 중증장애인 140만원, 배우자 있는 중증장애인 224만원",
+  "금액": "기초급여 2026년 월 최대 349,700원(감액 없는 최고 지급액). 부부가 모두 받으면 각각 20% 감액. 생계·의료급여 수급자(65세 미만)는 부가급여 월 9만원 추가",
+  "65세 이후": "65세가 되는 달부터는 기초급여 대신 기초연금 대상(별도 신청 필요)",
+  "신청": "연중 수시. 전국 읍·면사무소·동 주민센터 또는 복지로 온라인",
+  "지급": "신청한 날이 속한 달부터 지급. 매월 20일 본인 계좌(토요일·공휴일이면 전날). 소득·재산조사와 장애정도 심사에 1개월 이상 걸리고, 결정되면 신청한 달 몫까지 소급"
+ },
+ "evidence": [
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "18세 이상의 장애인연금법상 중증장애인 중 본인과 배우자의 소득과 재산을 합산한 금액(소득인정액)이 선정기준액 이하인 사람",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "장애인연금법*상의 중증장애인(종전 1급, 2급, 3급 중복)",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "** 선정기준액(2026년) : 배우자가 없는 중증장애인 140만원, 배우자가 있는 중증장애인 224만원",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "* 2026. 1월∼2026. 12월：349,700원(감액이 없는 최고 지급액 기준)",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "부부가 모두 기초급여를 받는 경우 각각의 기초급여액에 20%를 감액",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "(65세 이상) 동일한 성격의 급여인 기초연금으로 지급하고, 기초급여는 미지급",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "65세가 되는 달부터 기초연금 지급 대상자가 됨 (별도 신청필요)",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "기초생활보장수급자\n(일반재가/ 생계, 의료수급)\t9만원",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "* 기초생활보장수급자 : 생계 또는 의료급여 수급자",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "연중 수시로 가능",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "전국 읍 · 면사무소 및 동 주민센터에서 신청 또는 온라인(복지로 홈페이지(www.bokjiro.go.kr))으로 신청",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "장애인연금을 지급하기로 결정되면, 신청한 날이 속한 달부터 지급",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "매월 20일 지급하고 지급일이 토요일, 공휴일인 경우 그 전일에 지급",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "소득 · 재산조사 및 장애정도 재심사에 1개월 이상 소요되며, 지급 결정 월에 신청일이 속한 달의 급여까지 소급하여 지급",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/menu.es?mid=a10710030100",
+   "quote": "최종수정일2026년 03월 31일",
+   "snapshot": "radar/evidence/disability-pension-2026/1.txt"
+  }
+ ],
+ "source": "보건복지부 장애인연금 개요 (12.18 확인)",
+ "source_urls": [
+  "https://www.mohw.go.kr/menu.es?mid=a10710030100"
+ ],
+ "verified": {
+  "at": "2026-12-18",
+  "official_page_opened": true,
+  "notes": "12/18 18:35 KST Chrome으로 보건복지부 장애인연금 개요(최종수정 2026.3.31)를 열어 지급대상·선정기준액(140만/224만)·2026 기초급여 최고 349,700원·부부감액 20%·65세 기초연금 전환·부가급여(생계·의료 수급자 65세 미만 9만원)·연중 신청·신청 달부터 지급·매월 20일 확인. 금액은 2026년 기준(2027년 금액은 아직 영상에 쓰지 않음). 이전 카드에 없는 새 사업."
+ },
+ "tags": [
+  "장애인연금",
+  "중증장애인",
+  "복지로",
+  "보건복지부",
+  "기초급여"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "중증장애인 월 최대 34.97만원, 장애인연금 신청 안 하면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "혼자 월 140만원 이하면 중증장애인 장애인연금 월 최대 34.97만원"
+  },
+  {
+   "pattern": "question",
+   "title": "18세 넘은 중증장애인이세요? 장애인연금 신청하셨나요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "이번 달 신청하면 이번 달 몫부터, 장애인연금 월 최대 34.97만원"
+  },
+  {
+   "pattern": "check",
+   "title": "18세 이상 중증장애인, 혼자 월 140만원 이하면 장애인연금 나와요"
+  },
+  {
+   "pattern": "warning",
+   "title": "중증장애인 월 최대 34.97만원, 장애인연금 그냥 두지 마세요"
+  }
+ ],
+ "title": "중증장애인 월 최대 34.97만원, 장애인연금 그냥 두지 마세요",
+ "title_pattern": "warning",
+ "hook_line": "장애인연금 그냥 두지 마세요",
+ "pill": "보건복지부 · 2026 장애인연금",
+ "intro_s": 1.2,
+ "thumb_sub": "매달 · 2026년 기초급여 기준"
+}
