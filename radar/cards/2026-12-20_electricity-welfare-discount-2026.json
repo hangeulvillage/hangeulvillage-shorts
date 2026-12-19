@@ -1,0 +1,209 @@
+{
+ "id": "electricity-welfare-discount-2026",
+ "program": "전기요금 복지할인 (한국전력공사)",
+ "short_name": "전기요금 복지할인",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 44 % 3] = check",
+ "structure": "viral",
+ "style": "forest",
+ "headline": [
+  "3세 미만 아기 있는 집",
+  "신청해야 깎아줘요"
+ ],
+ "headline_type": "loss",
+ "audience": "만 3세 미만 아기 집",
+ "audience_sub": "자녀 3명 이상 · 5인 이상 가구도",
+ "audience_noun": "",
+ "amount": "월 최대 16,000원",
+ "amount_short": "최대 1.6만원",
+ "pay_note": "주택용 전기요금 30% · 출산가구는 3년간",
+ "deadline": null,
+ "deadline_text": "언제든 신청 (상시)",
+ "publish_date": "2026-12-20",
+ "beats": {
+  "hook": [
+   {
+    "say": "세 살 안 된 아기 키우는 집이라면, 전기세 깎을 수 있어요.",
+    "cap": "3살 안 된 아기 키우는 집, 전기요금 할인"
+   },
+   {
+    "say": "삼십 퍼센트씩, 한 달에 최대 일만 육천 원까지요.",
+    "cap": "30% 할인 · 한 달 최대 16,000원"
+   }
+  ],
+  "check": [
+   {
+    "main": "출생 3년 안 된 아기",
+    "sub": "주민등록표에 같이 있는 집",
+    "say": "주민등록에 세 살 안 된 아기가 있거나,",
+    "cap": "출생 3년 미만 아기가 있는 집"
+   },
+   {
+    "main": "자녀 3명 · 5인 이상 가구",
+    "sub": "같은 30% · 월 1.6만원까지",
+    "say": "아이가 셋 이상이거나, 다섯 명 이상 사는 집도 돼요.",
+    "cap": "자녀 3명 이상 · 가구원 5명 이상도"
+   },
+   {
+    "main": "주택용 전기만 할인",
+    "sub": "할인은 월 16,000원까지",
+    "bad": true,
+    "say": "단, 집에서 쓰는 주택용 전기만 깎아 줘요.",
+    "cap": "주택용 전기만 (월 16,000원 한도)"
+   }
+  ],
+  "steps": [
+   {
+    "main": "한전ON · 고객센터 123",
+    "sub": "행정복지센터 · 한전사업소 방문도",
+    "say": "한전온이나 고객센터, 주민센터에서 신청하고,",
+    "cap": "한전ON 온라인 · 고객센터 123"
+   },
+   {
+    "main": "언제든 신청",
+    "sub": "상시 신청 · 신청해야 할인",
+    "say": "신청은 언제든 할 수 있어요.",
+    "cap": "상시 신청 · 신청한 집만 할인"
+   }
+  ],
+  "cta": [
+   {
+    "say": "내 나이랑 사는 지역을 댓글로 남겨 주세요.",
+    "cap": "내 나이랑 사는 지역을 댓글로"
+   },
+   {
+    "say": "받을 수 있는 지원금, 찾아 드릴게요.",
+    "cap": "받을 수 있는 지원금 찾아드려요"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "출산가구(주민등록표상 출생일로부터 3년 미만인 영아가 포함된 가구), 가구원 중 자녀가 3인 이상인 가구, 가구원수가 5인 이상인 가구",
+  "금액": "주택용 전기요금의 30% 할인, 월 16,000원 한도 (출산가구는 3년간)",
+  "다른 대상": "장애의 정도가 심한 장애인·기초생활수급자(생계·의료급여)는 월 16,000원 한도 할인(여름철 월 20,000원), 주거·교육급여 수급자는 월 10,000원 한도(여름철 월 12,000원), 차상위계층은 월 8,000원 한도(여름철 월 10,000원)",
+  "신청": "상시신청. 한전ON 온라인, 행정복지센터·한전사업소 방문, 한전 고객센터 123"
+ },
+ "evidence": [
+  {
+   "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+   "quote": "주민등록표상 출생일로부터 3년 미만인 영아가 포함된 가구",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/1.txt"
+  },
+  {
+   "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+   "quote": "대가족, 3자녀, 출산가구 : 월 16,000원 한도",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/1.txt"
+  },
+  {
+   "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+   "quote": "출산가구 (3년간)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/1.txt"
+  },
+  {
+   "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+   "quote": "주민등록표상 가구원수가 5인 이상인 주거용 고객",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/1.txt"
+  },
+  {
+   "url": "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+   "quote": "신청방법 : 고객센터(123), 사이버지점(cyber.kepco.co.kr)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "(주택용)해당월 전기요금의 30% 할인(월 16,000원 한도)\n- 가구원 중 자녀가 3인 이상인 가구\n- 가구원수가 5인 이상인 가구\n- 출산 가구",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "(주택용,일반용)해당월 16,000원 한도 전기요금 할인(단, 여름철은 월 20,000원)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "장애인복지법에 의한 장애의 정도가 심한 장애인",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "(주택용,일반용)해당월 10,000원 한도 전기요금 할인(단, 여름철은 월 12,000원)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "(주택용,일반용)해당월 8,000원 한도 전기요금 할인(단, 여름철은 월 10,000원)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/2.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "신청기간 상시신청",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/3.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "전화문의 한전 고객센터 (국번없이) (123)",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/3.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "- 행정복지센터\n- 한전사업소",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/3.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003",
+   "quote": "최종수정일 2026.08.14.",
+   "snapshot": "radar/evidence/electricity-welfare-discount-2026/3.txt"
+  }
+ ],
+ "source": "한국전력공사 복지할인 요금제 · 정부24",
+ "source_urls": [
+  "https://cyber.kepco.co.kr/ckepco/front/jsp/CY/H/C/CYHCHP00208.jsp",
+  "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/B41000200003"
+ ],
+ "verified": {
+  "at": "2026-12-19",
+  "official_page_opened": true,
+  "notes": "12/19 18:50 KST Chrome으로 한전 사이버지점 '복지할인 요금제'와 정부24 보조금24 '전기 요금 복지할인'(최종수정 2026.8.14)을 열어 두 곳이 같은 내용임을 확인: 출산가구(출생 3년 미만 영아)·3자녀 이상·5인 이상 가구 30% 할인 월 16,000원 한도, 장애인·생계/의료 수급자 16,000원(여름 20,000원), 주거/교육 10,000원, 차상위 8,000원, 상시신청, 한전ON·고객센터 123·행정복지센터·한전사업소. 변경 예정 보도 없음(12/19 검색). 이전 카드에 없는 새 사업(통신요금감면·에너지바우처와 다른 제도)."
+ },
+ "tags": [
+  "전기요금할인",
+  "출산가구",
+  "다자녀",
+  "대가족",
+  "한국전력",
+  "복지할인"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "아기 3살 전까지 전기요금 30% 할인, 신청 안 하면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "소득 상관없이 3세 미만 아기 집 전기요금 30% 할인 (월 1.6만원까지)"
+  },
+  {
+   "pattern": "question",
+   "title": "3살 안 된 아기 있으세요? 전기요금 30% 할인 신청하셨나요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "아기 태어나고 3년만, 전기요금 30% 할인 (월 최대 1.6만원)"
+  },
+  {
+   "pattern": "check",
+   "title": "3살 미만 아기 있으면 월 최대 1.6만원, 전기요금 30% 할인돼요"
+  },
+  {
+   "pattern": "warning",
+   "title": "아기 있는 집 전기요금 30% 할인, 그냥 두지 마세요"
+  }
+ ],
+ "title": "3살 미만 아기 있으면 월 최대 1.6만원, 전기요금 30% 할인돼요",
+ "title_pattern": "check",
+ "hook_line": "아기 집 전기요금 30% 할인",
+ "pill": "한국전력공사 · 전기요금 복지할인",
+ "intro_s": 1.2,
+ "thumb_sub": "매달 · 주택용 전기요금 30%"
+}
