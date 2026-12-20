@@ -535,7 +535,7 @@ def build(card, out, voice):
                     g = np.zeros(int(SR * (0.35 if li == len(sl['say']) - 1 else 0.1)), dtype=np.float32)
                 audio += [y, g]; d = len(y) / SR + len(g) / SR
                 if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
-                cs = chunks(sl['caps'][li] if sl.get('caps') else to_digits(line))  # subtitles show digits like the screen
+                cs = chunks(to_digits(sl['caps'][li] if sl.get('caps') else line))  # subtitles show digits like the screen
                 tot = sum(len(c) for c in cs)
                 # motion (2026-12-16): what is new on screen slides + fades in over ANIM s; big numbers count up
                 anim = 0.0

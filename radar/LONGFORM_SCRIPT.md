@@ -99,3 +99,5 @@ What the first render QA (2026-12-20) caught and the code now does: a checklist 
 clipped at the cuts between lines (50 ms lead now), subtitles in Hangul numbers (now digits like the screen: `to_digits`),
 long lists of names that the voice slurs (write "공무원, 군인, 사립학교 교직원 연금" not four compound nouns), the same
 amount said 3–4 times (say it once in the hook, once with the exact figure, once in the check).
+- Exact won amounts with many digits ("삼십사만 구천칠백 원") were heard as 33만 by both ears in 3 takes: say the rounded
+  amount ("약 삼십오만 원") and leave the exact figure to the screen.
