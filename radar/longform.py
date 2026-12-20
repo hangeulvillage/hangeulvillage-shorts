@@ -242,13 +242,44 @@ def split_lines(y, lines, win=0.7):
         lo, hi = max(1, c - r), min(len(e) - 1, c + r)
         if cuts: lo = max(lo, cuts[-1] + 5)
         cuts.append(lo + int(np.argmin(e[lo:hi])) if hi > lo else c)
-    b = [0] + [c * hop for c in cuts] + [len(y)]
+    b = [0] + [max(0, c * hop - int(0.04 * SR)) for c in cuts] + [len(y)]  # cut a little early, never into the next word
     out = []
     for i in range(len(lines)):
         seg = y[b[i]:b[i + 1]]; idx = np.where(np.abs(seg) > 0.01)[0]
-        if len(idx): seg = seg[max(0, idx[0] - 400): idx[-1] + 2000]
+        if len(idx): seg = seg[max(0, idx[0] - 2200): idx[-1] + 2000]  # 50 ms lead: first syllables were clipped (QA 2026-12-20)
         out.append(seg.astype(np.float32))
     return out
+
+
+_D = {'일': 1, '이': 2, '삼': 3, '사': 4, '오': 5, '육': 6, '칠': 7, '팔': 8, '구': 9}
+_NUMRE = re.compile(r'((?:[일이삼사오육칠팔구십백천]+만\s?)?[일이삼사오육칠팔구십백천]+|[일이삼사오육칠팔구십백천]+만)(\s?)(년|원|세|일|개월|명|분|시간|퍼센트)')
+
+
+def _sino(t):
+    t = t.replace(' ', ''); total = 0
+    if '만' in t:
+        a, t = t.split('만', 1); total += (_sino(a) if a else 1) * 10000
+    n = 0; cur = 0
+    for ch in t:
+        if ch in _D: cur = _D[ch]
+        else:
+            n += (cur or 1) * {'십': 10, '백': 100, '천': 1000}[ch]; cur = 0
+    return total + n + cur
+
+
+def _fmt(v, unit):
+    if unit == '원' and v >= 10000:
+        man, rest = divmod(v, 10000)
+        if rest == 0: return f'{man:,}만 원'
+        if rest % 1000 == 0: return f'{man:,}만 {rest // 1000}천 원'
+        return f'{man:,}만 {rest:,}원'
+    return f'{v}{"%" if unit == "퍼센트" else unit}'
+
+
+def to_digits(line):
+    """Subtitles: '이천이십육 년 … 삼십오만 원 … 만 육십오 세' -> '2026년 … 35만 원 … 만 65세'. Only numbers followed by a unit,
+    so words like 이거, 사시면, 일단 stay as they are (owner-side QA 2026-12-20: digits read faster and match the screen)."""
+    return _NUMRE.sub(lambda m: _fmt(_sino(m.group(1)), m.group(3)), line)
 
 
 # ---------------- drawing ----------------
@@ -485,7 +516,9 @@ def build(card, out, voice):
             n_lines = len(sl['say'])
             prev = 0
             for li, (line, (wav, dur)) in enumerate(zip(sl['say'], sl['wavs'])):
-                reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
+                if sl.get('reveal'): reveal = sl['reveal'][min(li, len(sl['reveal']) - 1)]  # explicit: items on screen at each line
+                elif n_lines > n_items: reveal = min(n_items, li + 1)  # one item per line, so the screen keeps up with the voice
+                else: reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
                 base = draw_slide(card, ci, sl, reveal)
                 y, _ = sf.read(wav); y = y.astype(np.float32)
                 g = gap
@@ -493,7 +526,7 @@ def build(card, out, voice):
                     g = np.zeros(int(SR * (0.35 if li == len(sl['say']) - 1 else 0.1)), dtype=np.float32)
                 audio += [y, g]; d = len(y) / SR + len(g) / SR
                 if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
-                cs = chunks(sl['caps'][li] if sl.get('caps') else line)
+                cs = chunks(sl['caps'][li] if sl.get('caps') else to_digits(line))  # subtitles show digits like the screen
                 tot = sum(len(c) for c in cs)
                 # motion (2026-12-16): what is new on screen slides + fades in over ANIM s; big numbers count up
                 anim = 0.0

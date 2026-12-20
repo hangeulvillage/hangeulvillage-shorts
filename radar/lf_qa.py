@@ -61,7 +61,7 @@ def main():
         if g > 1.2: warn.append(f'{g:.1f} s silence after "{say[k]}"')
     # 4) subtitles
     for _, _, l in lines:
-        for c in L.chunks(l):
+        for c in L.chunks(L.to_digits(l)):
             if len(c) > 30: warn.append(f'subtitle chunk too long ({len(c)}): "{c}"')
     # 5) screen numbers vs narration of the same slide (spoken Hangul numbers are hard to compare: digits on screen whose
     #    value never appears in the narration's Hangul reading are flagged for the agent to look at)

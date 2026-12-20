@@ -94,3 +94,8 @@ voice vs script from the ASR transcript, pace per line, long silences, subtitle 
 never says), then reads `qa_report.json`, `qa.jpg` and 4–6 stills (`ffmpeg -ss T -i video.mp4 -frames:v 1`), and answers JSON
 {pass, fix: [{line, problem, rewrite}]}. Blocking: a line heard differently from the script (sim < 0.8), a near-duplicate line,
 a subtitle that does not match what is said. Fix the card, re-render only if a line changed, re-run lf_qa.
+What the first render QA (2026-12-20) caught and the code now does: a checklist that appeared slower than the voice
+(now one item per line when a slide has more lines than items, or set `reveal: [1,2,3,4,4,4]` per line), first syllables
+clipped at the cuts between lines (50 ms lead now), subtitles in Hangul numbers (now digits like the screen: `to_digits`),
+long lists of names that the voice slurs (write "공무원, 군인, 사립학교 교직원 연금" not four compound nouns), the same
+amount said 3–4 times (say it once in the hook, once with the exact figure, once in the check).
