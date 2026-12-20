@@ -101,3 +101,16 @@ long lists of names that the voice slurs (write "공무원, 군인, 사립학교
 amount said 3–4 times (say it once in the hook, once with the exact figure, once in the check).
 - Exact won amounts with many digits ("삼십사만 구천칠백 원") were heard as 33만 by both ears in 3 takes: say the rounded
   amount ("약 삼십오만 원") and leave the exact figure to the screen.
+
+## AI pictures for thumbnails (Nano Banana, owner 2026-12-20: "나노 바나나 … 맞는 그림 생성해서 썸네일로"; owner paid ₩8,000)
+- Zapier app "Google AI Studio (Gemini)", action `generate_image` (tool google_ai_studio_gemini_generate_image),
+  model `gemini-2.5-flash-image`, connection 02f0c722-f79e-8193-9d8a-6dea3962fa88. ~US$0.039 (~55원) per picture:
+  at most 3 per long-form (one per package), never in a loop, never for Shorts unless the owner asks.
+- The packaging agent writes `thumb.photo_prompt` (English): the scene, subject on the right third, dark empty left half for text,
+  "no face visible, no text, no letters, no logos, no watermark". Never a recognisable face, a real person, a government logo or a
+  fake document. The result is a 1024x1024 PNG; lf_thumb crops it.
+- Download: the result is a zapier-dev-files.s3.amazonaws.com URL. The workspace proxy blocks that host unless the owner adds it
+  under claude.ai Settings > Capabilities (allowed domains). Until then: open the URL in Chrome (it downloads to the owner's
+  Downloads as a .tmp/.png) and stage it with the device bridge (`device_stage_files`). If neither works, fall back to Pexels.
+- Save it as OUT/ai_<n>.jpg and set `thumb.photo` to that path, then run lf_thumb. First test 2026-12-20: elderly hands with a
+  house key over a passbook — worked well in the dark style.
