@@ -1,0 +1,214 @@
+{
+ "id": "postpartum-helper-voucher-2026",
+ "program": "산모·신생아 건강관리 지원 (보건복지부)",
+ "short_name": "산모·신생아 건강관리 지원",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 45 % 3] = target",
+ "structure": "viral",
+ "style": "paper",
+ "format_v": 2,
+ "headline": [
+  "산후도우미 지원",
+  "출산 후에만 신청?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "출산 앞둔 가정",
+ "audience_sub": "출산 후 30일까지 신청",
+ "audience_noun": "",
+ "amount": "건강관리사 5~40일",
+ "amount_short": "5~40일",
+ "pay_note": "정부지원금은 소득·출산순위 따라 차등",
+ "deadline": null,
+ "deadline_text": "출산 후 30일까지",
+ "publish_date": "2026-12-21",
+ "beats": {
+  "hook": [
+   {
+    "say": "산후도우미 지원, 아기 낳고 나서 신청한다?",
+    "cap": "산후도우미 지원, 출산 후에만 신청?"
+   },
+   {
+    "say": "건강관리사가 집으로 와서 산후 관리를 돕는 이용권이에요.",
+    "cap": "건강관리사 방문 이용권 · 5일~40일"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "아기 낳은 뒤에만 신청",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "출산예정일 40일 전부터 신청",
+    "sub": "출산 전에 미리 해 둘 수 있어요",
+    "say": "출산 예정일 사십 일 전부터 미리 신청할 수 있어요.",
+    "cap": "출산예정일 40일 전부터 신청"
+   }
+  ],
+  "check": [
+   {
+    "main": "건보료 합산 중위소득 150% 이하",
+    "sub": "산모·배우자 건강보험료 기준",
+    "say": "부부 건보료를 합쳐 기준 중위소득 백오십 퍼센트 이하면 돼요.",
+    "cap": "건보료 합산 기준중위소득 150% 이하"
+   },
+   {
+    "main": "수급자·차상위 가정도",
+    "sub": "생계·의료·주거·교육급여",
+    "say": "기초생활 수급자나 차상위 가정도 받을 수 있어요.",
+    "cap": "수급자 · 차상위 출산가정도 대상"
+   },
+   {
+    "main": "기준 넘어도 예외 지원",
+    "sub": "시·군·구마다 달라요 · 보건소 문의",
+    "say": "기준을 넘어도 지역에 따라 예외로 지원될 수 있어요.",
+    "cap": "기준 넘어도 지역 예외 지원 가능"
+   }
+  ],
+  "steps": [
+   {
+    "main": "출산 후 30일 지나면 끝",
+    "sub": "신청기한: 출산일부터 30일까지",
+    "say": "출산일부터 삼십 일이 지나면 신청할 수 없어요.",
+    "cap": "출산일로부터 30일 지나면 신청 불가"
+   },
+   {
+    "main": "보건소 · 복지로 · 정부24",
+    "sub": "산모 주소지 보건소",
+    "say": "주소지 보건소나 복지로에서 미리 신청하세요.",
+    "cap": "주소지 보건소 · 복지로 · 정부24"
+   }
+  ],
+  "cta": [
+   {
+    "say": "헷갈리는 점은 댓글로 남겨 주세요.",
+    "cap": "헷갈리는 점은 댓글로"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "산모 또는 배우자가 생계·의료·주거·교육급여 수급자 또는 차상위계층인 출산가정, 또는 산모 및 배우자 등 가구의 건강보험료 본인부담금 합산액이 기준중위소득 150% 이하 금액인 출산가정. 기준을 넘어도 시·도 또는 시·군·구가 정한 예외 지원 가능(보건소 문의)",
+  "지원내용": "산모신생아 건강관리사가 출산 가정을 방문해 산후 관리를 돕는 서비스 이용권(바우처). 서비스기간은 태아유형·출산순위·서비스기간 선택에 따라 5일~40일, 정부지원금은 소득구간 등에 따라 차등",
+  "신청기한": "출산예정일 40일 전부터 출산일로부터 30일까지 (상시신청)",
+  "신청": "산모의 주민등록 주소지 관할 시·군·구 보건소, 온라인 복지로·정부24. 산모 본인, 친족, 법정대리인 신청 가능",
+  "서류": "신분증, 출생증명서 등 출산 또는 출산예정일 증빙자료, 산모 및 배우자 소득 증빙자료(건강보험료 납부확인서 등), 가족관계 확인자료"
+ },
+ "evidence": [
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "산모 또는 배우자가 생계·의료·주거·교육급여 수급자 또는 차상위계층*에 해당하는 출산가정",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "산모 및 배우자 등 해당 가구의 건강보험료 본인 부담금 합산액이 기준중위소득 150% 이하 금액에 해당하는 출산가정",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "정해진 소득 기준을 초과하는 경우라도 예외적으로 지원이 필요하다고 인정되는 유형에 대해서는 시.도 또는 시.군.구가 별도의 기준은 정해 예외 지원 가능(자세한 사항은 해당 시.군.구(보건소) 문의)",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "신청기한 : 출산예정일 40일 전부터 출산일로부터 30일 까지",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "산모신생아 건강관리사가 일정 기간 출산 가정을 방문하여 산후 관리를 도와주는 서비스 이용권(바우처) 지원",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "서비스기간 선택(단축/표준/연장)에 따라 5일~40일",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "(정부지원금) 태아유형․출산순위․소득구간 및 서비스기간 선택 결과에 따라 차등 지원",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "신청장소: 산모의 주민등록 주소지 관할 시.군.구(보건소)",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "온라인 신청 : 복지로(www.bokjiro.go.kr), 정부24(www.gov.kr)",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "신청권자: 산모 본인, 친족, 법정대리인, 담당공무원(직권신청)",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "상시신청",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390",
+   "quote": "산모 및 배우자의 소득 증빙자료(건강보험증 사본, 신청일 기준 직전월 건강보험료 납부확인서 등)",
+   "snapshot": "radar/evidence/postpartum-helper-voucher-2026/1.txt"
+  }
+ ],
+ "source": "정부24 혜택알리미 · 보건복지부",
+ "source_urls": [
+  "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl/?svcSeq=741282&bnefType=all&svcId=PTR000050390"
+ ],
+ "verified": {
+  "at": "2026-12-20",
+  "official_page_opened": true,
+  "notes": "12/20 18:45 KST Chrome으로 정부24 혜택알리미 '산모·신생아 건강관리 지원'(소관 보건복지부, 정보 변경 2026-05-13) 상세 페이지를 열어 확인: 대상(수급자·차상위 또는 건보료 합산 기준중위소득 150% 이하 출산가정, 시군구 예외지원), 신청기한 출산예정일 40일 전~출산일로부터 30일, 상시신청, 보건소·복지로·정부24, 서비스기간 5일~40일, 정부지원금 차등. 페이지 상단 요약문('최대 10회 방문, 월 5만 원')은 본문과 맞지 않는 자동 요약이라 쓰지 않음. 이전 카드에 없는 새 사업(서울형 산후조리경비·임신출산 진료비와 다른 제도)."
+ },
+ "tags": [
+  "산모신생아건강관리",
+  "산후도우미",
+  "출산지원",
+  "임산부",
+  "보건소",
+  "복지로"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "출산 후 30일 지나면 못 받아요, 산후도우미 이용권 (5~40일)"
+  },
+  {
+   "pattern": "surprise",
+   "title": "아기 낳기 전부터 신청돼요, 산후도우미 이용권 최대 40일"
+  },
+  {
+   "pattern": "question",
+   "title": "출산 앞두셨어요? 산후도우미 최대 40일, 출산 전부터 신청돼요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "출산예정일 40일 전부터 신청, 산후도우미 이용권 5~40일"
+  },
+  {
+   "pattern": "check",
+   "title": "건보료 합산 기준중위소득 150% 이하면 신청 가능, 산후도우미 이용권"
+  },
+  {
+   "pattern": "warning",
+   "title": "산후도우미 지원, 출산 뒤로 미루지 마세요 (출산 후 30일 마감)"
+  }
+ ],
+ "title": "출산 앞두셨어요? 산후도우미 최대 40일, 출산 전부터 신청돼요",
+ "title_pattern": "question",
+ "hook_line": "출산 전에도 신청돼요",
+ "pill": "보건복지부 · 산모·신생아 건강관리",
+ "intro_s": 1.2,
+ "thumb_sub": "건강관리사 방문 이용권",
+ "review": {
+  "at": "2026-12-20",
+  "checker": "1 agent (fact+viewer)",
+  "result": "FIX applied: steps[0] say 30일 그대로, check[0]/hook[1] say 짧게, title_candidates[4] 수정"
+ }
+}
