@@ -74,3 +74,23 @@ Save as `card.review = {facts: <2>, critic: <3>, rounds: n}` (keep the JSON as r
   0.35 s at a screen change. `make` notes any line under 4.8 syllables/s.
 - Cut every line that only announces the next thing ("이 경우에 가장 먼저 볼 게 있어요", "바로 ○○이에요") or repeats the screen.
 - Change the screen at least every 20 s; a slide with more than 4 lines splits into two.
+
+## Title + thumbnail team (owner 2026-12-20: "썸네일과 제목이 롱폼에서는 제일 중요한거 같으니까 이거 따로 해서 전담")
+**4. Packaging agent** — after the script passes. Reads the card (what the video really delivers) and the evidence, searches how
+strong Korean 복지/연금 videos word titles and thumbnails, and returns 3 packages with different angles (myth-bust, loss,
+self-check …) as `card.packages` (format in `radar/lf_thumb.py`). Rules: line1 ≤ 10 chars, line2 ≤ 12, one red highlight word,
+badge ≤ 6 chars, numbers only from evidence, title starts with the searched keyword and ≤ 60 chars, persona marked 예시;
+never 누구나 / 무조건 / 100% / 공짜 / implying everyone gets the maximum. Photos: Pexels (`tools/pexels_pick.py search …`),
+objects/hands/houses, never a stranger's face as the persona.
+**5. Thumbnail critic agent** — separate. Gets `thumbs_sheet.jpg` (all variants at feed size, made by
+`python3 radar/lf_thumb.py CARD OUT`) and the titles; plays a 68-year-old scrolling the feed and an adult child; checks
+readability at 360 px, one focal point, honesty vs the video; scores each 1–5 and picks `package_pick`. A package that
+over-promises is dropped, not fixed by the critic. Upload the pick as the thumbnail; if Studio offers "테스트 및 비교"
+(Test & Compare), add all variants there with their titles.
+
+## After the render: voice · script · subtitle QA (owner: "음성.대본.자막 … 중복이나 혹은 자연스러운지 체크할수 있는 에이전트")
+**6. Render QA agent** — runs `python3 radar/lf_qa.py CARD OUT` (near-duplicate lines, phrases said 3+ times, same endings,
+voice vs script from the ASR transcript, pace per line, long silences, subtitle chunk length, money on screen the narration
+never says), then reads `qa_report.json`, `qa.jpg` and 4–6 stills (`ffmpeg -ss T -i video.mp4 -frames:v 1`), and answers JSON
+{pass, fix: [{line, problem, rewrite}]}. Blocking: a line heard differently from the script (sim < 0.8), a near-duplicate line,
+a subtitle that does not match what is said. Fix the card, re-render only if a line changed, re-run lf_qa.

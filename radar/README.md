@@ -209,6 +209,9 @@ they read only the card + evidence). 4. Fix, re-run the checkers (max 4 passes),
 that slot, say so in the report. `voice_mode: slide` reads up to 3 lines in one take (with a calm, warm instruct) and cuts
 at the quiet spot after each line, so sentences flow like speech instead of 50 separate clips; gaps 0.2 s in a slide, 0.55 s
 at a slide change. Sample: `radar/longform_samples/sample-v2-basic-pension.json`.
+Then (same run): packaging agent → `card.packages` (3 title+thumbnail pairs) → `python3 radar/lf_thumb.py CARD OUT`
+→ thumbnail critic agent picks `package_pick` → render → `python3 radar/lf_qa.py CARD OUT` + render QA agent (must pass)
+→ upload with the picked title and OUT/thumb.jpg (other variants to Studio "테스트 및 비교" when offered). Prompts in LONGFORM_SCRIPT.md (agents 4–6).
 
 Card: `id, kind, publish_date, title (≤ 70 chars; audience + number + bracketed proof, e.g. "(12월 확정 예산)"), summary,
 thumb {top, big, sub}, source, source_urls, verified {at}, evidence [{url, quote, snapshot}], number_ok, tags, hashtags,
