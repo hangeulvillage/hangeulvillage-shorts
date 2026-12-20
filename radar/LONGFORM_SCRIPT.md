@@ -68,3 +68,9 @@ adult child looking it up for them; read every line aloud in your head. Score 1�
 no_boring_parts, professionalism; give up to 5 rewrites and what is missing (say 'needs evidence' for facts). Do not edit files.
 Reply ONLY JSON {scores, average, pass (avg ≥ 4.0, none < 3), rewrites, missing}."
 Save as `card.review = {facts: <2>, critic: <3>, rounds: n}` (keep the JSON as returned).
+
+## Pace (owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌")
+- The voice runs at tempo 1.25 in slide mode (~6 syllables/s, like Korean info channels); gaps 0.1 s between sentences,
+  0.35 s at a screen change. `make` notes any line under 4.8 syllables/s.
+- Cut every line that only announces the next thing ("이 경우에 가장 먼저 볼 게 있어요", "바로 ○○이에요") or repeats the screen.
+- Change the screen at least every 20 s; a slide with more than 4 lines splits into two.

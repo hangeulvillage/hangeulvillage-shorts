@@ -175,7 +175,7 @@ def make_voice(card, voice, work):
     instr = card.get('voice_instruct', INSTRUCT) if mode == 'slide' else None
     def take(line):
         if qv:
-            return qv.synth(line, voice, tempo=1.0 if mode == 'slide' else 1.05, instruct=instr)
+            return qv.synth(line, voice, tempo=LF_TEMPO if mode == 'slide' else 1.05, instruct=instr)
         w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
         return np.asarray(w, dtype=np.float32).squeeze()
     report = []; n = 0
@@ -206,6 +206,9 @@ def make_voice(card, voice, work):
                 if best is None or sim > best[0]: best = (sim, y, heard)
                 if sim >= 0.85: break
             if best is None: sys.exit(f'TTS produced only silence: {line}')
+            if mode == 'slide':  # pace check: under ~5.5 syllables/s sounds slow (owner 2026-12-20)
+                rate = len(re.findall(r'[가-힣]', line)) / max(0.1, len(best[1]) / SR)
+                if rate < 4.8: NOTES.append(f'slow line ({rate:.1f} syll/s): {line}')
             sim, y, heard = best
             num = {}
             if nc.spoken_values(line):
@@ -224,7 +227,8 @@ def make_voice(card, voice, work):
     return report
 
 
-INSTRUCT = '친절한 이웃이 설명하듯 차분하고 따뜻하게, 자연스럽게 말하고 문장 끝은 부드럽게 내려 주세요.'
+INSTRUCT = '밝고 또렷한 목소리로, 유튜브 정보 영상 진행자처럼 경쾌하고 조금 빠른 속도로 말해 주세요. 문장 사이는 짧게 쉬어 주세요.'
+LF_TEMPO = 1.25  # owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌" — the slide-mode sample ran 4.85 syllables/s; 1.25 gives ~6
 
 
 def split_lines(y, lines, win=0.7):
@@ -486,7 +490,7 @@ def build(card, out, voice):
                 y, _ = sf.read(wav); y = y.astype(np.float32)
                 g = gap
                 if card.get('voice_mode') == 'slide':  # breath between sentences, a longer rest when the screen changes
-                    g = np.zeros(int(SR * (0.55 if li == len(sl['say']) - 1 else 0.2)), dtype=np.float32)
+                    g = np.zeros(int(SR * (0.35 if li == len(sl['say']) - 1 else 0.1)), dtype=np.float32)
                 audio += [y, g]; d = len(y) / SR + len(g) / SR
                 if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
                 cs = chunks(sl['caps'][li] if sl.get('caps') else line)
