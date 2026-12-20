@@ -1,0 +1,221 @@
+{
+ "id": "sample-v2-basic-pension-short",
+ "program": "2026 기초연금 (보건복지부)",
+ "short_name": "기초연금",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 39 % 3] = target",
+ "structure": "viral",
+ "style": "ember",
+ "headline": [
+  "집 있으면",
+  "기초연금 못 받는다?"
+ ],
+ "headline_type": "question",
+ "audience": "만 65세 이상 어르신",
+ "audience_sub": "혼자 소득인정액 월 247만 원 이하",
+ "audience_noun": "",
+ "amount": "월 349,700원",
+ "amount_short": "34.97만",
+ "pay_note": "2026년 기준 금액 · 사람마다 다를 수 있어요",
+ "deadline": null,
+ "deadline_text": "연중 언제든 신청",
+ "publish_date": "2026-12-20",
+ "beats": {
+  "hook": [
+   {
+    "say": "집 있으면 기초연금 못 받는다?",
+    "cap": "집 있으면 기초연금 못 받는다?"
+   },
+   {
+    "say": "만 육십오 세 이상이라면, 한 달 약 삼십오만 원이 걸린 얘기예요.",
+    "cap": "2026년 기준연금액 월 349,700원"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "집이 있으면 못 받는다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "집은 '소득 환산액'만 더해요",
+    "sub": "소득 + 재산 환산액 = 소득인정액",
+    "say": "집값을 통째로 보는 게 아니라, 소득으로 환산한 금액만 더해요.",
+    "cap": "집은 '소득 환산액'만 더해요"
+   }
+  ],
+  "check": [
+   {
+    "main": "혼자 사시면 월 247만 원 이하",
+    "sub": "부부 395만 2천 원 이하 · 2026년",
+    "say": "소득이랑 합쳐서, 혼자 사시면 월 이백사십칠만 원 이하일 때 대상이 될 수 있어요.",
+    "cap": "혼자 사시면 월 247만 원 이하 → 대상 가능"
+   }
+  ],
+  "steps": [
+   {
+    "main": "신청한 달부터 지급",
+    "sub": "미룬 달은 못 받아요",
+    "say": "신청한 달부터 나와서, 미룬 달은 못 받아요.",
+    "cap": "신청한 달부터 · 미룬 달은 못 받아요"
+   },
+   {
+    "main": "주민센터 · 국민연금공단 · 복지로",
+    "sub": "신분증 + 본인 통장 사본",
+    "say": "집 있어도 주민센터에서 일단 신청부터 하세요. 신분증이랑 본인 통장 사본 챙겨서요.",
+    "cap": "집 있어도 신청부터 · 주민센터"
+   }
+  ],
+  "cta": [
+   {
+    "say": "헷갈리는 점은 댓글로 남겨 주세요.",
+    "cap": "헷갈리는 점은 댓글로"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "만 65세 이상, 대한민국 국적, 국내 거주(주민등록자) 어르신 중 가구 소득인정액이 선정기준액 이하. 2026년 선정기준액 단독가구 월 2,470,000원, 부부가구 월 3,952,000원(부부 중 한 분만 신청해도 부부가구)",
+  "소득인정액": "월 소득평가액과 재산의 월 소득환산액을 합산한 금액",
+  "금액": "2026년 기준연금액 월 349,700원. 부부가 모두 받거나 소득인정액이 선정기준액에 가까우면 감액될 수 있음",
+  "제외": "공무원연금·사립학교교직원연금·군인연금·별정우체국연금 수급권자 및 그 배우자는 원칙적으로 제외. 재외국민 주민등록자는 신청 불가",
+  "신청": "연중 신청. 만 65세 생일이 속하는 달의 1개월 전부터 가능. 전국 읍·면·동 주민센터(행정복지센터), 국민연금공단 지사, 복지로 온라인. 대리 신청 가능",
+  "지급": "신청한 날이 속하는 달부터 지급. 매월 25일 본인 계좌 입금(25일이 토요일·공휴일이면 전날). 문의 보건복지부 129, 국민연금공단 1355"
+ },
+ "evidence": [
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "기초연금은 만 65세 이상이고 대한민국 국적을 가지고 계시며 국내에 거주(「주민등록법」제6조 1, 2호에 따른 주민등록자)하는 어르신 중 가구의 소득인정액이 선정기준액 이하인 분들께 드립니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "※ 부부 중 한 분만 신청하시는 경우도 부부가구에 해당합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "2026년 선정기준액 - 구분, 단독가구, 부부가구",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "선정기준액 2,470,000원 3,952,000원",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "‘소득인정액’이란 월 소득평가액과 재산의 월 소득환산액을 합산한 금액을 말합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "공무원연금, 사립학교교직원연금, 군인연금, 별정우체국연금 수급권자 및 그 배우자는 원칙적으로 기초연금 수급대상에서 제외됩니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+   "quote": "‘26.1월 ~ ‘26.12월: 349,700원",
+   "snapshot": "radar/evidence/basic-pension-1215/1.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "단, 재외국민 주민등록자는 기초연금을 신청하실 수 없습니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "전국 읍·면·동 주민센터 또는 행정복지센터, 국민연금공단 지사에서 신청 가능합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "복지로를 통한 온라인 신청도 가능합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "연중",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "만 65세 생일이 속하는 달의 1개월 전부터 신청 가능합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "대리인을 통한 신청도 가능합니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+   "quote": "전화 보건복지부129 국민연금공단1355",
+   "snapshot": "radar/evidence/basic-pension-1215/2.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10202020000",
+   "quote": "기초연금은 기초연금을 신청한 날이 속하는 달부터 지급해 드립니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/3.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10202020000",
+   "quote": "기초연금은 매월 25일에 지급해 드립니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/3.txt"
+  },
+  {
+   "url": "https://basicpension.mohw.go.kr/menu.es?mid=a10202020000",
+   "quote": "25일이 토요일이거나 공휴일인 경우에는 그 전일에 지급해 드립니다.",
+   "snapshot": "radar/evidence/basic-pension-1215/3.txt"
+  }
+ ],
+ "source": "보건복지부 기초연금 누리집 (12.14 확인)",
+ "source_urls": [
+  "https://basicpension.mohw.go.kr/menu.es?mid=a10102010000",
+  "https://basicpension.mohw.go.kr/menu.es?mid=a10201000000",
+  "https://basicpension.mohw.go.kr/menu.es?mid=a10202020000"
+ ],
+ "verified": {
+  "at": "2026-12-14",
+  "official_page_opened": true,
+  "notes": "12/14 18:40 KST Chrome으로 보건복지부 기초연금 공식 누리집(basicpension.mohw.go.kr) 대상자 안내·신청방법·연금지급·기초연금액 감액 페이지를 열어 확인. 첫 화면 공지: 2026년 기준연금액 월 349,700원('26.1.21 시행), 2026년 선정기준액 단독 월 247만원/부부 월 395.2만원('26.1.1 시행). 감액 페이지: 부부 모두 수급 시 각 20% 감액, 소득역전 방지 감액(숫자는 영상에 쓰지 않음). 11/14 기초연금 카드 이후 30일 지나 다시 다룸(topic_rules)."
+ },
+ "tags": [
+  "기초연금",
+  "노인복지",
+  "65세",
+  "국민연금공단",
+  "복지로"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "65세 넘으면 월 최대 34.97만원, 신청 안 하면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "혼자 월 247만원 이하까지, 65세 기초연금 월 최대 34.97만원"
+  },
+  {
+   "pattern": "question",
+   "title": "65세 넘으셨어요? 월 최대 34.97만원 기초연금 신청하셨나요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "65세 생일 한 달 전부터 신청, 기초연금 월 최대 34.97만원"
+  },
+  {
+   "pattern": "check",
+   "title": "혼자 월 247만원 이하면 65세 기초연금 나와요"
+  }
+ ],
+ "title": "기초연금, 집 있으면 못 받는다? 아니에요 (2026년 기준)",
+ "title_pattern": "question",
+ "hook_line": "집 있으면 못 받는다?",
+ "pill": "보건복지부 · 2026 기초연금",
+ "intro_s": 1.2,
+ "thumb_sub": "혼자 소득인정액 월 247만원 이하",
+ "myth_title": "이거 오해예요",
+ "check_title": "기준선",
+ "steps_title": "미루면 손해"
+}

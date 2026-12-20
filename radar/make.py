@@ -138,7 +138,7 @@ def make_voice(card, voice, work):
     warm = 'lowshelf=f=160:g=1.0,highshelf=f=6000:g=-1.5'
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools')); import num_check as nc
     report = []
-    for scene in ('hook', 'items', 'check', 'steps', 'deadline', 'cta'):
+    for scene in ('hook', 'items', 'myth', 'check', 'steps', 'deadline', 'cta'):
         for k, b in enumerate(card['beats'].get(scene, [])):
             target = hangulize(b['say']); best = None
             for attempt in range((4 if b.get('expect') else 3) if qv else (12 if b.get('expect') else 6)):
@@ -197,8 +197,8 @@ def build_timeline_ranking(card):
 
 def build_timeline(card):
     tl = []; cur = 0.0
-    tails = {'hook': 0.35, 'check': 0.35, 'steps': 0.4, 'deadline': 0.9, 'cta': 1.2}
-    for scene in ('hook', 'check', 'steps', 'deadline', 'cta'):
+    tails = {'hook': 0.35, 'myth': 0.35, 'check': 0.35, 'steps': 0.4, 'deadline': 0.9, 'cta': 1.2}
+    for scene in ('hook', 'myth', 'check', 'steps', 'deadline', 'cta'):
         beats = card['beats'].get(scene, [])
         if not beats: continue
         start = cur; t = start + (0.05 if scene == 'hook' else 0.12)
@@ -302,6 +302,26 @@ def check_icon(d, cx, cy, r, color, p, cross=False):
     else:
         a = (q - 0.5) / 0.5; pts = [pts[0], pts[1], (pts[1][0] + (pts[2][0] - pts[1][0]) * a, pts[1][1] + (pts[2][1] - pts[1][1]) * a)]
     d.line(pts, fill=WHITE, width=w, joint='curve')
+
+def scene_myth(im, sc, t, T, card, hook):
+    """오해 -> 사실 (2026-12-20, the long-form v2 format brought to Shorts): beat 1 = the belief (grey, X), beat 2 = the fact
+    (accent, check) with an optional sub line."""
+    title = card.get('myth_title', '이거 오해예요')
+    text(im, (W / 2, 360), title, 'B', fit(title, 'B', 84, 960, 56, 'myth title'), FG, scale=0.9 + 0.1 * ease_out(t / 0.2))
+    b = sc['beats']
+    for i, it in enumerate(b[:2]):
+        lt = T - it['t']
+        if lt < 0: continue
+        p = ease_out(lt / 0.28); y = 470 + i * 260; x = 90 + (1 - p) * (700 if i == 0 else -700)
+        fact = i == 1; h = 210 if it.get('sub') else 170
+        rrect(im, [x, y, x + 900, y + h], 30, STYLE.get('HI', (60, 52, 18)) if fact else (70, 70, 78), YEL if fact else LINE, 4, alpha=p)
+        d = ImageDraw.Draw(im)
+        check_icon(d, x + 80, y + (h / 2 if not it.get('sub') else 70), 42, GREEN if fact else RED, clamp((lt - 0.1) / 0.3), cross=not fact)
+        main = it.get('right' if fact else 'wrong', it.get('main', ''))
+        my = y + (h / 2 if not it.get('sub') else 70)
+        d.text((x + 150, my), main, font=F('B', fit(main, 'B', 52, 720, 32, 'myth main')), fill=WHITE, anchor='lm')
+        if it.get('sub'):
+            d.text((x + 150, y + 150), it['sub'], font=F('D', fit(it['sub'], 'D', 36, 720, 24, 'myth sub')), fill=YEL, anchor='lm')
 
 def scene_check(im, sc, t, T, card, hook):
     title = card.get('check_title', '나도 받을 수 있을까?')
@@ -512,7 +532,7 @@ def scene_rk_recap(im, sc, t, T, card, hook):
         y += 156
     follow_banner(im, t, y=max(1490, y + 90), start=1.4)
 
-RENDER = {'rk_hook': scene_rk_hook, 'rk_item': scene_rk_item, 'rk_recap': scene_rk_recap, 'recap': scene_recap, 'hook': scene_hook, 'check': scene_check, 'steps': scene_steps, 'deadline': scene_deadline, 'cta': scene_cta}
+RENDER = {'myth': scene_myth, 'rk_hook': scene_rk_hook, 'rk_item': scene_rk_item, 'rk_recap': scene_rk_recap, 'recap': scene_recap, 'hook': scene_hook, 'check': scene_check, 'steps': scene_steps, 'deadline': scene_deadline, 'cta': scene_cta}
 
 def caption(im, T, tl):
     for sc in tl:
@@ -605,7 +625,7 @@ def make_audio(card, tl, work, dur):
     for sc in tl:
         if sc['start'] > 0: place(sfx, whoosh(), max(0, sc['start'] - 0.2))
         if sc['name'] == 'rk_item': place(sfx, stamp(), sc['start'] + 0.05, 0.6)
-        if sc['name'] in ('check', 'steps'):
+        if sc['name'] in ('check', 'steps', 'myth'):
             for bt in sc['beats']: place(sfx, pop(), bt['t'])
         if sc['name'] == 'hook' and len(sc['beats']) > 1: place(sfx, stamp(), sc['beats'][1]['t'] - 0.12)
         if sc['name'] == 'deadline' and dday(card) is not None and 0 <= dday(card) <= 60:
