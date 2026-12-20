@@ -1,0 +1,14 @@
+Source: official pages as shown in the search index on 2026-12-20 (the live page fetch returned an older cached copy;
+mohw.go.kr press release blocks fetching). Excerpts copied word for word.
+
+Title: 기초연금액 산정 < 얼마를 받나요? < 제도안내 : 기초연금
+URL: https://basicpension.mohw.go.kr/menu.es?mid=a10103010000
+우선, 다음에 해당하는 분들의 기초연금액은 기준연금액*으로 산정됩니다. ※ 2026년 1월 ~ 2026년 12월: 월 349,700원
+국민연금을 받지 않고 계신 분 (무연금자)
+국민연금 월 급여액이 524,550원 이하인 분
+
+Title: 국민연금 · 기초연금 급여 올해 2.1% 인상 확정 < 보도자료 < 보건복지부
+URL: https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1488572
+한편, 기초연금 기준연금액 역시 기초연금법에 따라 전년도 소비자물가상승률 2.1%를 반영하여, 2025년 34만 2,510원에서 2026년 34만 9,700원으로 늘어난다.
+| 노인 단독 | 34만 2,510원 | 34만 9,700원 | 7,190원(2.1%) |
+| 노인 부부 | 54만 8,000원 | 55만 9,520원 | 1만 1,520원(2.1%) |

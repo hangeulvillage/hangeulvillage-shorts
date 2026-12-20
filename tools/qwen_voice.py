@@ -90,7 +90,7 @@ def _pron(text):
     return text
 
 
-def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean'):
+def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=None):
     voice = voice.replace('qwen-', '').replace('qwen:', '')
     text = _pron(text)
     if voice == 'male':
@@ -106,7 +106,7 @@ def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean'):
     else:
         m = _model('custom')
         try:
-            w, sr = m.generate_custom_voice(text=text, speaker='sohee', language=language)
+            w, sr = m.generate_custom_voice(text=text, speaker='sohee', language=language, **({'instruct': instruct} if instruct else {}))
         except Exception as e:
             raise QwenUnavailable(f'generate failed: {e}')
     return _post(w[0], sr, tempo)

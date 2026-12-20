@@ -197,9 +197,23 @@ radar_videos.<id>.recut_of = long-form id. Recuts count as covering that program
 Not used: weekly round-up / summary videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
 The no-repeat rule applies per series: never the same audience (changes), the same persona, or the same program (howto) twice.
 
+**Script v2 (2026-12-20, owner: "숫자 나열식의 뻔한 내용 … 더빙도 자연스럽지 않은거 같아 … 레퍼런스 … 하위 에이전트나 서로 검산하는 시스템")**
+Every new long card follows `radar/LONGFORM_SCRIPT.md` and sets `"script_v": 2, "voice_mode": "slide"`:
+one household the video follows (`case`), the one rule (`compare`/`big`), its money (`calc`), the common mistake (`myth`),
+an open-loop line into the next chapter, and a self-check (`check`) at the end. Order of work in the long-form run:
+1. Research agent (Agent tool, general-purpose) → `angles` in the card (real viewer questions, the common mistake, the persona).
+2. Write the card (main session). 3. In parallel, a fact-checker agent and a viewer-critic agent (prompts in LONGFORM_SCRIPT.md;
+they read only the card + evidence). 4. Fix, re-run the checkers (max 4 passes), save `review` in the card.
+`validate` refuses a v2 card without a passed review, without case/myth per middle chapter, with press-release phrases
+(역대 최대, 밝혔어요, 증액, 편성 …), fragments, or 3+ `rows` slides in a row. If the review still fails after 4 passes: no upload
+that slot, say so in the report. `voice_mode: slide` reads up to 3 lines in one take (with a calm, warm instruct) and cuts
+at the quiet spot after each line, so sentences flow like speech instead of 50 separate clips; gaps 0.2 s in a slide, 0.55 s
+at a slide change. Sample: `radar/longform_samples/sample-v2-basic-pension.json`.
+
 Card: `id, kind, publish_date, title (≤ 70 chars; audience + number + bracketed proof, e.g. "(12월 확정 예산)"), summary,
 thumb {top, big, sub}, source, source_urls, verified {at}, evidence [{url, quote, snapshot}], number_ok, tags, hashtags,
-chapters [{title, slides [{layout: title|big|rows|calc|steps|screen, heading, …, say: [lines]}]}]` — see
+chapters [{title, slides [{layout: title|big|rows|calc|steps|screen|case|compare|myth|check, heading, …, say: [lines]}]}]`
+(case: person {name, who, facts [[k, v, sub]]}; compare: left/right {title, items, tone good|bad}; myth: wrong, right, cost; check: checks [..]) — see
 `radar/longform_cards/2026-12-19_lf-2027-seniors.json`. ≥ 4 chapters, 50–80 narration lines (40 lines came out at 3.6 min on 2026-12-15, so aim for 50+ for 5 min). Narration uses Hangul
 numbers (same as shorts); screen text may use digits, and every number on screen must be in an evidence quote.
 Writing aids (MIT, vendored in `tools/skills/youtube`): `yt-script` (21 hook formulas; score the first line with

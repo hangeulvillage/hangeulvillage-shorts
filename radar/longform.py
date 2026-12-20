@@ -65,6 +65,13 @@ def screen_texts(sl):
     for k in ('rows', 'steps', 'lines'):
         for r in sl.get(k, []) or []: out += [str(x) for x in r]
     if sl.get('total'): out += [str(x) for x in sl['total']]
+    pc = sl.get('person') or {}
+    out += [pc.get('name', ''), pc.get('who', '')] + [str(x) for f in pc.get('facts', []) for x in f]
+    for k in ('left', 'right'):
+        side = sl.get(k)
+        if isinstance(side, dict): out += [side.get('title', '')] + [str(x) for x in side.get('items', [])]
+        elif isinstance(side, str): out.append(side)  # myth slide: right = the fact
+    out += [sl.get('wrong', ''), sl.get('cost', '')] + [str(x) for x in sl.get('checks', [])]
     sc = sl.get('screen') or {}
     out += [sc.get('title', ''), sc.get('button', '')] + [str(x) for f in sc.get('fields', []) for x in f]
     return [t for t in out if t]
@@ -103,6 +110,40 @@ def validate(card):
                     continue  # small counters: step 1, 3 things ...
                 if v not in have and v not in allow:
                     E.append(f'number not in any evidence quote: {t}')
+    # script guide (radar/LONGFORM_SCRIPT.md, owner 2026-12-20: "숫자 나열식의 뻔한 내용 … 더빙도 자연스럽지 않은")
+    if card.get('script_v', 1) >= 2:
+        chs = card['chapters']; lines = []
+        for ci, ch in enumerate(chs):
+            lays = [sl.get('layout', 'rows') for sl in ch['slides']]
+            if 0 < ci < len(chs) - 1:
+                if 'case' not in lays: E.append(f'chapter {ci + 1} ({ch["title"]}): needs a case slide (one household it follows)')
+                if not ({'myth', 'compare'} & set(lays)): E.append(f'chapter {ci + 1} ({ch["title"]}): needs a myth or compare slide')
+            run = 0
+            for l in lays:
+                run = run + 1 if l == 'rows' else 0
+                if run > 2: E.append(f'chapter {ci + 1}: more than 2 rows slides in a row (a table read aloud)'); break
+            for sl in ch['slides']:
+                nums = sum(len(num_values(t)) for t in screen_texts(sl))
+                if nums > 4: Wn.append(f'chapter {ci + 1} "{sl.get("heading", "")}": {nums} numbers on one slide (aim for ≤ 3)')
+                lines += sl.get('say', [])
+        if 'check' not in [sl.get('layout') for sl in chs[-1]['slides']]: E.append('last chapter needs a check slide (self-check)')
+        first = ' '.join(chs[0]['slides'][0].get('say', [])[:2])
+        for g in ('안녕하세요', '오늘은', '이번 영상'):
+            if first.startswith(g): E.append(f'hook starts with a greeting/announcement ({g}): open with a person and the money at stake')
+        for line in lines:
+            n = len(line.replace(' ', ''))
+            if n < 6 or re.fullmatch(r'[^.?!]*,\s*', line): E.append(f'fragment line (join it into a sentence): {line}')
+            elif len(line) > 70: Wn.append(f'long line, hard to say in one breath: {line}')
+            for b in ('역대 최대', '밝혔어요', '밝혔습니다', '확정됐습니다', '예정입니다', '증액', '편성', '규모로'):
+                if b in line: E.append(f'press-release phrase "{b}": {line}')
+            if len(re.findall(r'(?:십|백|천|만|억)', line)) > 6: Wn.append(f'many numbers in one line: {line}')
+        since = 0
+        for line in lines:
+            since = 0 if '?' in line else since + 1
+            if since > 10: Wn.append('10+ lines without a question to the viewer'); break
+        rv = card.get('review') or {}
+        if not (rv.get('facts', {}).get('pass') and rv.get('critic', {}).get('pass')):
+            E.append('review not passed: run the fact-checker and viewer-critic agents (LONGFORM_SCRIPT.md) and save card.review')
     nlines = sum(len(sl.get('say', [])) for _, _, _, sl in all_slides(card))
     if nslides < 8 or nlines < 50: Wn.append(f'{nslides} slides / {nlines} lines: long-form needs ~50+ lines for 5 minutes')
     seen = []
@@ -130,17 +171,35 @@ def make_voice(card, voice, work):
         from supertonic import TTS
         tts = TTS(model='supertonic-3'); st = tts.get_voice_style('M4')
     import num_check as nc  # Whisper second ear for numbers (owner approved 2026-12-15)
+    mode = card.get('voice_mode', 'line')  # 'slide' (2026-12-20): one take per group of lines -> natural flow between sentences
+    instr = card.get('voice_instruct', INSTRUCT) if mode == 'slide' else None
     def take(line):
         if qv:
-            return qv.synth(line, voice, tempo=1.05)
+            return qv.synth(line, voice, tempo=1.0 if mode == 'slide' else 1.05, instruct=instr)
         w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
         return np.asarray(w, dtype=np.float32).squeeze()
     report = []; n = 0
     for ci, si, ch, sl in all_slides(card):
         sl['wavs'] = []
+        pieces = {}
+        if mode == 'slide' and qv:  # say up to 3 lines in one breath group, then cut at the quiet spot nearest each line end
+            say = sl['say']
+            for g0 in range(0, len(say), 3):
+                grp = say[g0:g0 + 3]; tgt = hangulize(' '.join(grp)); best = None
+                for _ in range(2):
+                    y = take(' '.join(grp))
+                    if not len(y) or np.abs(y).max() < 0.01: continue
+                    sim = lcs_ratio(tgt, hangulize(hear(y)))
+                    if best is None or sim > best[0]: best = (sim, y)
+                    if sim >= 0.88: break
+                if best and best[0] >= 0.8:
+                    for k, piece in enumerate(split_lines(best[1], grp)): pieces[g0 + k] = piece
         for li, line in enumerate(sl['say']):
             target = hangulize(line); best = None
-            for _ in range(2):
+            if li in pieces:
+                y = pieces[li]; heard = hear(y); best = (lcs_ratio(target, hangulize(heard)), y, heard)
+                if best[0] < 0.7: best = None  # a bad cut: fall back to a take of this line alone
+            for _ in range(0 if best else 2):
                 y = take(line)
                 if not len(y) or np.abs(y).max() < 0.01: continue
                 heard = hear(y); sim = lcs_ratio(target, hangulize(heard))
@@ -163,6 +222,29 @@ def make_voice(card, voice, work):
             report.append({'line': line, 'heard': heard, 'sim': round(sim, 2), **num})
             if sim < 0.75: ISSUES.append(f'voice check weak: said "{line}" heard "{heard}"')
     return report
+
+
+INSTRUCT = '친절한 이웃이 설명하듯 차분하고 따뜻하게, 자연스럽게 말하고 문장 끝은 부드럽게 내려 주세요.'
+
+
+def split_lines(y, lines, win=0.7):
+    """Cut one take of several lines into one piece per line: expected cut = share of characters, moved to the quietest
+    20 ms frame within +-win s."""
+    if len(lines) == 1: return [y]
+    hop = int(SR * 0.02); e = np.array([np.sqrt(np.mean(y[i:i + hop] ** 2)) for i in range(0, len(y) - hop, hop)])
+    w = [max(1, len(l.replace(' ', ''))) for l in lines]; tot = sum(w); cuts = []; acc = 0
+    for k in range(len(lines) - 1):
+        acc += w[k]; c = int(len(e) * acc / tot); r = int(win / 0.02)
+        lo, hi = max(1, c - r), min(len(e) - 1, c + r)
+        if cuts: lo = max(lo, cuts[-1] + 5)
+        cuts.append(lo + int(np.argmin(e[lo:hi])) if hi > lo else c)
+    b = [0] + [c * hop for c in cuts] + [len(y)]
+    out = []
+    for i in range(len(lines)):
+        seg = y[b[i]:b[i + 1]]; idx = np.where(np.abs(seg) > 0.01)[0]
+        if len(idx): seg = seg[max(0, idx[0] - 400): idx[-1] + 2000]
+        out.append(seg.astype(np.float32))
+    return out
 
 
 # ---------------- drawing ----------------
@@ -261,6 +343,52 @@ def draw_slide(card, ci, sl, reveal, count=1.0):
             d.rounded_rectangle([W / 2 - 180, y1 - 110, W / 2 + 180, y1 - 40], 20, fill=S['acc'])
             d.text((W / 2, y1 - 75), sc['button'], font=F('B', 36), fill=(255, 255, 255), anchor='mm')
         if sl.get('note'): d.text((W / 2, 950), sl['note'], font=F('D', fit(sl['note'], 'D', 34, W - 300, 22, 'note')), fill=S['sub'], anchor='mm')
+    elif L == 'case':  # a made-up household the chapter follows (2026-12-20 script guide)
+        pc = sl['person']; heading(d, sl.get('heading', '이런 분이라면'))
+        d.rounded_rectangle([180, 260, 620, 900], 36, fill=S['card'])
+        d.ellipse([300, 320, 500, 520], fill=S['acc'])
+        d.ellipse([360, 350, 440, 430], fill=(255, 255, 255)); d.pieslice([330, 430, 470, 560], 180, 360, fill=(255, 255, 255))
+        d.text((400, 600), pc['name'], font=F('B', fit(pc['name'], 'B', 54, 400, 30, 'case name')), fill=S['cardfg'], anchor='mm')
+        if pc.get('who'): d.text((400, 670), pc['who'], font=F('D', fit(pc['who'], 'D', 34, 400, 22, 'case who')), fill=S['cardsub'], anchor='mm')
+        d.text((400, 860), '예시 인물', font=F('D', 26), fill=S['cardsub'], anchor='mm')
+        facts = pc.get('facts', []); y = 280
+        for i, f in enumerate(facts[:reveal]):
+            row_box(im, [680, y + i * 130, W - 180, y + i * 130 + 108], f[0], f[1], f[2] if len(f) > 2 else None)
+    elif L == 'compare':  # two columns: 받는 분 / 못 받는 분, before / after
+        heading(d, sl['heading'])
+        for k, side in enumerate(('left', 'right')):
+            if reveal < k + 1: break
+            sd = sl[side]; x0 = 180 if k == 0 else W / 2 + 30; x1 = W / 2 - 30 if k == 0 else W - 180
+            good = sd.get('tone', 'good' if k == 1 else 'bad') == 'good'
+            col = S['acc'] if good else (120, 112, 116)
+            its = sd.get('items', [])[:4]; bh = 100 + 120 * len(its) + 40; o = max(0, (620 - bh) / 2)
+            y1 = 280 + o + bh
+            d.rounded_rectangle([x0, 280 + o, x1, y1], 32, fill=S['card'])
+            d.rounded_rectangle([x0, 280 + o, x1, 380 + o], 32, fill=col); d.rectangle([x0, 350 + o, x1, 380 + o], fill=col)
+            d.text(((x0 + x1) / 2, 330 + o), sd['title'], font=F('B', fit(sd['title'], 'B', 52, x1 - x0 - 60, 30, 'compare title')), fill=(255, 255, 255), anchor='mm')
+            for j, it in enumerate(its):
+                yy = 440 + o + j * 120; big = j == len(its) - 1  # the last item is the point: larger, accent colour
+                d.text(((x0 + x1) / 2, yy), it, font=F('B', fit(it, 'B', 66 if big else 44, x1 - x0 - 80, 26, 'compare item')),
+                       fill=S['acc'] if big and good else S['cardfg'], anchor='mm')
+    elif L == 'myth':  # 오해 → 사실, and what the mistake costs
+        heading(d, sl.get('heading', '이렇게 생각하면 손해예요'))
+        d.rounded_rectangle([180, 270, W - 180, 470], 30, fill=(120, 112, 116))
+        d.line([222, 342, 278, 398], fill=(255, 255, 255), width=12); d.line([222, 398, 278, 342], fill=(255, 255, 255), width=12)
+        d.text((330, 370), sl['wrong'], font=F('B', fit(sl['wrong'], 'B', 52, W - 600, 30, 'myth wrong')), fill=(255, 255, 255), anchor='lm')
+        if reveal >= 2:
+            d.rounded_rectangle([180, 510, W - 180, 710], 30, fill=S['acc'])
+            d.text((250, 610), '✓', font=F('B', 90), fill=(255, 255, 255), anchor='mm')
+            d.text((330, 610), sl['right'], font=F('B', fit(sl['right'], 'B', 52, W - 600, 30, 'myth right')), fill=(255, 255, 255), anchor='lm')
+            if sl.get('cost'): d.text((W / 2, 790), sl['cost'], font=F('B', fit(sl['cost'], 'B', 50, W - 300, 30, 'myth cost')), fill=S['acc'], anchor='mm')
+    elif L == 'check':  # self-check the viewer answers for themself
+        heading(d, sl.get('heading', '나도 해당될까? 체크해 보세요'))
+        ck = sl['checks']; n = len(ck); gap = min(120, 620 / max(n, 1)); y = 270
+        for i, c in enumerate(ck[:reveal]):
+            yy = y + i * gap
+            d.rounded_rectangle([260, yy, W - 260, yy + gap - 20], 24, fill=S['card'])
+            d.rounded_rectangle([290, yy + (gap - 20) / 2 - 30, 350, yy + (gap - 20) / 2 + 30], 10, outline=S['acc'], width=6)
+            d.text((320, yy + (gap - 20) / 2), '✓', font=F('B', 46), fill=S['acc'], anchor='mm')
+            d.text((390, yy + (gap - 20) / 2), c, font=F('B', fit(c, 'B', 44, W - 720, 26, 'check')), fill=S['cardfg'], anchor='lm')
     return im
 
 
@@ -348,14 +476,18 @@ def build(card, out, voice):
     for ci, ch in enumerate(card['chapters']):
         chapters.append((t, ch['title']))
         for sl in ch['slides']:
-            n_items = len(sl.get('rows') or sl.get('lines') or sl.get('steps') or (sl.get('screen') or {}).get('fields', []) or [0])
+            n_items = len(sl.get('rows') or sl.get('lines') or sl.get('steps') or (sl.get('screen') or {}).get('fields', [])
+                          or (sl.get('person') or {}).get('facts', []) or sl.get('checks', []) or ([0, 0] if sl.get('layout') in ('compare', 'myth') else [0]))
             n_lines = len(sl['say'])
             prev = 0
             for li, (line, (wav, dur)) in enumerate(zip(sl['say'], sl['wavs'])):
                 reveal = max(1, math.ceil((li + 1) / n_lines * n_items))
                 base = draw_slide(card, ci, sl, reveal)
                 y, _ = sf.read(wav); y = y.astype(np.float32)
-                audio += [y, gap]; d = len(y) / SR + len(gap) / SR
+                g = gap
+                if card.get('voice_mode') == 'slide':  # breath between sentences, a longer rest when the screen changes
+                    g = np.zeros(int(SR * (0.55 if li == len(sl['say']) - 1 else 0.2)), dtype=np.float32)
+                audio += [y, g]; d = len(y) / SR + len(g) / SR
                 if li == 0 and sl is ch['slides'][0] and ci > 0: whooshes.append(t)
                 cs = chunks(sl['caps'][li] if sl.get('caps') else line)
                 tot = sum(len(c) for c in cs)

@@ -1,0 +1,70 @@
+# 지원금 레이더 롱폼 대본 가이드 (2026-12-20)
+
+Why this exists: the owner watched the first long-form (2026-12-19 어르신) and said it felt meaningless — "숫자 나열식의 뻔한 내용",
+a press release read aloud, and the dubbing sounded unnatural. That card listed budget figures ("130만 개", "6.8만 개 늘어요",
+"역대 최대 규모") with no answer to the viewer's real question: *am I eligible, how much do I get, what do I do, what do I lose if I wait.*
+
+## What the references do (checked 2026-12-20)
+- Korean senior-welfare channels that grow (실버로그, 백세추구, 봄꿈실버정보, 백세복지 on vling.net) sell one promise: money people
+  "억울하게 놓치는" — and they explain *strategy* (삭감 방지, 같이 받을 수 있는 것, 신청 타이밍), "라디오처럼 편안히" in a calm voice.
+  None of them reads a budget table.
+- YouTube script guides (StudioBinder, Celtx, vidIQ, Toptal, creatorskills long-form system): open with the payoff, not a greeting;
+  promise what the viewer will know by the end; re-hook with an open loop every 45–60 s; each point ends with a mini-payoff;
+  show, don't tell — the screen carries half the story; read the script aloud — if it cannot be said smoothly, rewrite it.
+
+## The shape of every video
+1. **Hook (0:00–0:20)** — one concrete person and the money at stake. "혼자 사는 72세 김 할머니, 국민연금이 있어서 기초연금은
+   못 받는 줄 알았대요. 계산해 보니 매달 이십만 원 넘게 놓치고 있었어요." No greeting, no channel name, no "오늘은".
+2. **Promise (0:20–0:40)** — "이 영상 끝나면 세 가지를 아시게 돼요: 내가 대상인지, 얼마인지, 어디서 신청하는지."
+3. **Chapters (each 60–120 s)**, every one in this order:
+   - *상황* — a made-up but typical household (`case` slide). Its own numbers go in `number_ok`.
+   - *규칙 하나* — the one rule that decides it, in plain words (`big` or `compare`).
+   - *계산* — that household's money worked out (`calc`).
+   - *오해/실수* — what people get wrong and what it costs (`myth`).
+   - *다음 예고* — one line that opens the next chapter's question ("그런데 재산이 집 한 채 있으면 어떻게 될까요?").
+4. **Self-check (`check`)** — 3–5 yes/no questions the viewer answers for themself.
+5. **One action** — the single next step (where, what to bring), then the comment prompt. No "좋아요 구독" sermon.
+
+## Rules the validator enforces (`python3 radar/longform.py validate CARD`)
+- Every middle chapter has a `case` slide and a `myth` (or `compare`) slide; the last chapter has a `check` slide.
+- No more than 2 `rows` slides in a row; at most 3 numbers on one slide, 2 in one spoken line.
+- Spoken lines 8–60 characters; no line that is only a list fragment ("노인일자리," on its own).
+- Banned press-release phrases in `say`: 역대 최대, 밝혔어요/밝혔습니다, 확정됐습니다, 예정입니다, 증액, 편성, 규모로.
+- A question to the viewer at least every 8 lines.
+- `review` block present and passed (see below) before `make`.
+
+## Spoken Korean for the AI voice
+- Write how a kind neighbour talks: "~거든요", "~잖아요", "그런데요", "여기서 중요한 건요". Mix short and medium sentences.
+- Round in speech, exact on screen: say "약 삼십오만 원", show "349,700원".
+- One idea per line; join list items into a sentence ("공익활동, 역량활용, 공동체사업단 세 가지가 있어요").
+- Pauses come from punctuation: use commas where a person breathes.
+
+## Review loop (writer + independent checkers)
+Run by the long-form scheduled task. Each checker is a separate subagent (Agent tool) that sees only the card and the evidence,
+not the writer's reasoning, so the work is not grading itself.
+1. **Research agent** — searches the web for 3–5 explainer videos/articles and real questions (네이버 지식iN, 커뮤니티, YouTube comments
+   seen in search results) on the topic; writes `angles` into the card: the 3 questions viewers actually ask, the common mistake, the
+   best persona. Never copies their wording.
+2. **Writer** (main session) — writes the card from `angles` + evidence, following this guide.
+3. **Fact checker agent** — for every on-screen number and every claim, quote the evidence line that supports it, or mark FAIL.
+   Persona numbers must be in `number_ok`. Output `review.facts: {pass, fails:[…]}`.
+4. **Viewer critic agent** — plays a 68-year-old 시청자 and a 35-year-old 자녀 who look it up for parents; scores 1–5 on
+   hook, 내 얘기 같음 (relevance), 이해 쉬움, 말이 자연스러움 (read every line aloud in their head), 지루한 곳 없음, and lists the
+   3 lines to cut or rewrite. Pass = average ≥ 4.0 and no score < 3.
+5. Writer revises; repeat 3–4 up to three more times (4 review passes in all; the 2026-12-20 sample needed 4: fact fails 8→4→1→0, critic 3.67→4.0). Save `review: {facts, critic: {scores, notes}, rounds}` in the card.
+   If it still fails after the 4th pass, do not publish: save the card, tell the owner in the report, skip that slot.
+
+## Agent prompts (copy, fill CARD; run 2 and 3 in parallel, background)
+**1. Research** — "Research the Korean benefit topic <TOPIC> for a YouTube explainer aimed at <AUDIENCE>. Use WebSearch only.
+Find 3–5 explainer videos or articles (titles + what angle they take) and the questions real people ask (네이버 지식iN,
+커뮤니티 글, 유튜브 댓글 that appear in search results). Return JSON {questions:[3 most common], mistake: the most costly
+misunderstanding, persona: one typical household, angles:[how the good references open and what they show]}. Do not invent facts;
+mark anything that would need an official source as 'needs evidence'."
+**2. Fact checker** — "You are an independent fact checker … Card: CARD. For EVERY narration line and every on-screen text decide
+SUPPORTED (quote the snapshot sentence) / PERSONA (in number_ok) / ARITHMETIC (show the math) / FAIL. grep the snapshots before
+failing. No outside knowledge. Do not edit files. Reply ONLY JSON {pass, fails:[{where,text,why,fix}], notes}."
+**3. Viewer critic** — "You are a viewer critic … read CARD and radar/LONGFORM_SCRIPT.md. Play (A) the target viewer and (B) an
+adult child looking it up for them; read every line aloud in your head. Score 1–5: hook, relevance, clarity, naturalness,
+no_boring_parts, professionalism; give up to 5 rewrites and what is missing (say 'needs evidence' for facts). Do not edit files.
+Reply ONLY JSON {scores, average, pass (avg ≥ 4.0, none < 3), rewrites, missing}."
+Save as `card.review = {facts: <2>, critic: <3>, rounds: n}` (keep the JSON as returned).
