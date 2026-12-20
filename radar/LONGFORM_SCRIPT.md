@@ -102,7 +102,7 @@ amount said 3–4 times (say it once in the hook, once with the exact figure, on
 - Exact won amounts with many digits ("삼십사만 구천칠백 원") were heard as 33만 by both ears in 3 takes: say the rounded
   amount ("약 삼십오만 원") and leave the exact figure to the screen.
 
-## AI pictures for thumbnails (Nano Banana, owner 2026-12-20: "나노 바나나 … 맞는 그림 생성해서 썸네일로"; owner paid ₩8,000)
+## AI pictures for thumbnails — the default since 2026-12-20 (owner: "생성형으로 만든 이미지로") (Nano Banana, owner 2026-12-20: "나노 바나나 … 맞는 그림 생성해서 썸네일로"; owner paid ₩8,000)
 - Zapier app "Google AI Studio (Gemini)", action `generate_image` (tool google_ai_studio_gemini_generate_image),
   model `gemini-2.5-flash-image`, connection 02f0c722-f79e-8193-9d8a-6dea3962fa88. ~US$0.039 (~55원) per picture:
   at most 3 per long-form (one per package), never in a loop, never for Shorts unless the owner asks.

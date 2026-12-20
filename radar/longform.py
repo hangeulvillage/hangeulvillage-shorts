@@ -172,7 +172,7 @@ def make_voice(card, voice, work):
         tts = TTS(model='supertonic-3'); st = tts.get_voice_style('M4')
     import num_check as nc  # Whisper second ear for numbers (owner approved 2026-12-15)
     mode = card.get('voice_mode', 'line')  # 'slide' (2026-12-20): one take per group of lines -> natural flow between sentences
-    instr = card.get('voice_instruct', INSTRUCT) if mode == 'slide' else None
+    instr = card.get('voice_instruct', INSTRUCT) if mode == 'slide' else None  # owner picked sample B (no instruct)
     def take(line):
         if qv:
             return qv.synth(line, voice, tempo=LF_TEMPO if mode == 'slide' else 1.05, instruct=instr)
@@ -235,7 +235,7 @@ def make_voice(card, voice, work):
     return report
 
 
-INSTRUCT = '밝고 또렷한 목소리로, 유튜브 정보 영상 진행자처럼 경쾌하고 조금 빠른 속도로 말해 주세요. 문장 사이는 짧게 쉬어 주세요.'
+INSTRUCT = None  # owner 2026-12-20 chose sample B (grouped lines, no instruct) over C (instruct); set card.voice_instruct to try one
 VCACHE = os.environ.get('LF_VCACHE', '/tmp/lf_voice_cache')  # reuse group takes across re-renders (edits re-voice only what changed)
 LF_TEMPO = 1.25  # owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌" — the slide-mode sample ran 4.85 syllables/s; 1.25 gives ~6
 

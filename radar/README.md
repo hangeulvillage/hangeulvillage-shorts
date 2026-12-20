@@ -50,7 +50,16 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
   (or 상시 신청). Nationwide or big-region (서울/경기/인천/부산 …) programs first.
 - `beats.<scene>[].say` is what the voice reads: write numbers in Hangul (이천일 년, 이십오만 원, 십이월 일일,
   오후 여섯 시). `cap` is the caption with digits. `expect` lists digit strings the speech checker must hear.
-- Scenes: hook (2 beats: audience, then amount), check (2–5 conditions; `bad: true` = exclusion),
+- **Shorts format v2 (owner 2026-12-20: "새쇼츠형식으로")** — every new card from 2026-12-21:
+  hook (2 beats: a myth/question line, e.g. "집 있으면 기초연금 못 받는다?", then the money at stake in one line) →
+  `myth` (2 beats: `{"wrong": …, "say": "아니에요.", …}` then `{"right": …, "sub": …}`; the most common real misunderstanding of
+  this program, sourced like any fact) → check (1–3 conditions, the one threshold first) → steps (2: the cost of waiting or the
+  deadline, then ONE action) → cta (1 beat). `headline` = the myth as a question (line1 ≤ 10, line2 ≤ 12), `headline_type: question`,
+  `myth_title` (default "이거 오해예요"). Aim 28–38 s. No beat that only repeats the hook. When no honest myth exists for the
+  program, keep the old order (hook → check → steps) but still open with a question. Sample:
+  `radar/longform_samples/sample-v2-basic-pension-short.json`. Before rendering, run ONE checker agent (fact check + viewer
+  critic in one, prompt in radar/LONGFORM_SCRIPT.md agents 2–3, Shorts pace) and fix what it finds.
+- Old scenes (still valid): hook (2 beats: audience, then amount), check (2–5 conditions; `bad: true` = exclusion),
   steps (2–4), deadline (1 beat, omit for 상시), cta (2 beats, keep as in the example).
 - Hooks (A/B/C test): `target` (audience big), `deadline` (D-N big; give `hook_beats.deadline` voice lines,
   e.g. "마감 이십사 일 전, …"), `check` (3초 체크). Thumbnail and first frame always show audience + amount.
@@ -197,6 +206,9 @@ radar_videos.<id>.recut_of = long-form id. Recuts count as covering that program
 Not used: weekly round-up / summary videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
 The no-repeat rule applies per series: never the same audience (changes), the same persona, or the same program (howto) twice.
 
+**Owner decisions 2026-12-20:** voice = sample B (lines read together per slide, no speaking-style instruction, tempo 1.25);
+thumbnails = Nano Banana AI pictures by default (LONGFORM_SCRIPT.md "AI pictures"), Pexels only as a fallback;
+recut preview shorts of 2026-12-19 stay scheduled as they are.
 **Script v2 (2026-12-20, owner: "숫자 나열식의 뻔한 내용 … 더빙도 자연스럽지 않은거 같아 … 레퍼런스 … 하위 에이전트나 서로 검산하는 시스템")**
 Every new long card follows `radar/LONGFORM_SCRIPT.md` and sets `"script_v": 2, "voice_mode": "slide"`:
 one household the video follows (`case`), the one rule (`compare`/`big`), its money (`calc`), the common mistake (`myth`),
