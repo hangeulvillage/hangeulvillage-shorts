@@ -186,19 +186,27 @@ def make_voice(card, voice, work):
             say = sl['say']
             for g0 in range(0, len(say), 3):
                 grp = say[g0:g0 + 3]; tgt = hangulize(' '.join(grp)); best = None
-                for _ in range(2):
+                import hashlib
+                key = hashlib.sha1(f"{' '.join(grp)}|{voice}|{LF_TEMPO}|{instr}".encode()).hexdigest()[:16]
+                cp = os.path.join(VCACHE, key + '.wav'); retake = [r for r in os.environ.get('LF_RETAKE', '').split('|') if r]
+                if os.path.exists(cp) and not any(r in ' '.join(grp) for r in retake):
+                    best = (1.0, sf.read(cp)[0].astype(np.float32))  # same words, same voice settings: reuse the take
+                for _ in range(0 if best else 2):
                     y = take(' '.join(grp))
                     if not len(y) or np.abs(y).max() < 0.01: continue
                     sim = lcs_ratio(tgt, hangulize(hear(y)))
                     if best is None or sim > best[0]: best = (sim, y)
                     if sim >= 0.88: break
                 if best and best[0] >= 0.8:
+                    os.makedirs(VCACHE, exist_ok=True); sf.write(cp, best[1], SR)
                     for k, piece in enumerate(split_lines(best[1], grp)): pieces[g0 + k] = piece
         for li, line in enumerate(sl['say']):
             target = hangulize(line); best = None
             if li in pieces:
                 y = pieces[li]; heard = hear(y); best = (lcs_ratio(target, hangulize(heard)), y, heard)
-                if best[0] < 0.7: best = None  # a bad cut: fall back to a take of this line alone
+                if best[0] < 0.8: best = None  # a bad cut or a misread: fall back to a take of this line alone
+                elif nc.spoken_values(line) and not nc.check('', y, SR, say=line)[0] and best[0] < 0.98:
+                    best = None  # a number the second ear did not hear right (2026-12-20: 349,700 heard as 33만): retake the line alone
             for _ in range(0 if best else 2):
                 y = take(line)
                 if not len(y) or np.abs(y).max() < 0.01: continue
@@ -228,6 +236,7 @@ def make_voice(card, voice, work):
 
 
 INSTRUCT = '밝고 또렷한 목소리로, 유튜브 정보 영상 진행자처럼 경쾌하고 조금 빠른 속도로 말해 주세요. 문장 사이는 짧게 쉬어 주세요.'
+VCACHE = os.environ.get('LF_VCACHE', '/tmp/lf_voice_cache')  # reuse group takes across re-renders (edits re-voice only what changed)
 LF_TEMPO = 1.25  # owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌" — the slide-mode sample ran 4.85 syllables/s; 1.25 gives ~6
 
 
