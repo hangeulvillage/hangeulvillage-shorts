@@ -1,0 +1,231 @@
+{
+ "id": "childcare-service-2026",
+ "program": "아이돌봄서비스 정부지원 (성평등가족부)",
+ "short_name": "아이돌봄서비스",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 46 % 3] = deadline, 연중 신청이라 check (lesson 2026-11-21)",
+ "structure": "viral",
+ "style": "navy",
+ "format_v": 2,
+ "headline": [
+  "아이돌봄 정부지원",
+  "맞벌이만 받는다?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "12세 이하 자녀",
+ "audience_sub": "시간제 돌봄 · 2026년 기준",
+ "audience_noun": "",
+ "amount": "시간제 연 960시간",
+ "amount_short": "연 960시간",
+ "pay_note": "이용요금 정부지원은 소득 따라 차등",
+ "deadline": null,
+ "deadline_text": "주민센터 신청",
+ "deadline_sub": "주민센터에서 정부지원 신청",
+ "publish_date": "2026-12-22",
+ "beats": {
+  "hook": [
+   {
+    "say": "아이돌봄 서비스 지원, 맞벌이만 받는다?",
+    "cap": "아이돌봄 정부지원, 맞벌이만?"
+   },
+   {
+    "say": "조건이 맞으면 나라에서 돌봄 요금을 나눠 내 줘요.",
+    "cap": "12세 이하 · 시간제 연 960시간"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "맞벌이 가정만 정부지원",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "한부모·조손·다자녀도 대상",
+    "sub": "다자녀 = 12세 이하 아이 2명 이상",
+    "say": "한부모 가정, 열두 살 이하 아이가 둘 이상인 집도 돼요.",
+    "cap": "한부모 · 다자녀(12세 이하 2명 이상)도"
+   }
+  ],
+  "check": [
+   {
+    "main": "중위소득 250% 이하 차등",
+    "sub": "소득이 낮을수록 더 많이 지원",
+    "say": "중위소득 이백오십 퍼센트 이하, 소득 낮을수록 더 받아요.",
+    "cap": "기준 중위소득 250% 이하 차등 지원"
+   },
+   {
+    "main": "중위 75% 이하 취학 전 85%",
+    "sub": "시간제 기본형 1시간 12,790원 기준",
+    "say": "소득이 가장 낮은 구간은 취학 전 아이 요금의 대부분을 지원해요.",
+    "cap": "중위 75% 이하 · 취학 전 85% 지원"
+   },
+   {
+    "main": "양육공백 사유 없으면 제외",
+    "sub": "없으면 전액 본인부담으로 이용",
+    "say": "맞벌이나 한부모, 다자녀 같은 사유가 없으면 나라 지원은 안 돼요.",
+    "cap": "부모 모두 미취업 등은 정부지원 제외",
+    "bad": true
+   }
+  ],
+  "steps": [
+   {
+    "main": "국민행복카드 먼저",
+    "sub": "서비스 신청인 명의 카드",
+    "say": "먼저 신청하는 분 이름으로 된 국민행복카드가 있어야 해요.",
+    "cap": "신청인 명의 국민행복카드 필요"
+   },
+   {
+    "main": "주민센터 · 복지로 신청",
+    "sub": "복지로는 맞벌이·한부모(직장보험)만",
+    "say": "주민센터에서 정부지원을 신청하고 소득 유형을 결정받으세요.",
+    "cap": "읍·면사무소, 동 주민센터 · 복지로"
+   }
+  ],
+  "cta": [
+   {
+    "say": "헷갈리는 점은 댓글로 남겨 주세요.",
+    "cap": "헷갈리는 점은 댓글로"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "12세 이하 아동(시간제), 36개월 이하 영아(영아종일제). 정부지원은 양육공백 가정: 맞벌이 가정, 한부모가정(조손가족 포함), 장애부모가정, 다자녀 가정(12세 이하 아동 2명 이상), 다문화가정(12세 이하 아동 2명 이상), 아동학대 피해 위기 아동 가정 등. 부모가 모두 미취업 등 양육공백 사유가 없으면 정부지원 제외(전액 본인부담으로는 이용 가능)",
+  "지원내용": "기준 중위소득 250% 이하 가정의 소득 수준에 따라 이용요금 차등 지원('26년 기준). 시간제 연 960시간(한부모·장애부모 등 연 1,080시간), 종일제 월 80~200시간",
+  "예시": "시간제 기본형 이용요금 1시간 12,790원. 가형(중위소득 75% 이하) 취학 전 아동은 정부지원금 10,872원(85%), 본인부담금 1,918원(15%)",
+  "추가지원": "다자녀 가구(12세 이하 아동 2명 이상)는 본인부담금의 10% 추가 지원",
+  "신청": "신청인 명의 국민행복카드 필요. 읍·면사무소, 동 주민센터에 정부지원 신청 및 소득유형 결정 후 서비스 연계 신청. 복지로 신청은 맞벌이부부(직장보험 가입자)·한부모가구(직장보험 가입자)만. 문의 1577-2514"
+ },
+ "evidence": [
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "12세 이하 아동에 시간 단위 돌봄을 제공하는 시간제서비스와 36개월 이하 영아를 종일 돌보는 영아종일제서비스로 구분",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "※정부지원 대상에 해당하지 않는 가정도 전액 본인부담으로 서비스 이용 가능",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "※ 부모가 모두 미취업 등 양육공백 사유가 없는 경우 정부지원 결정 대상 가정에서 제외",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "맞벌이 가정\n한부모가정(조손가족 포함)\n장애부모가정",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "다자녀 가정\n- 12세 이하 아동 2명 이상",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "다문화가족지원법 제2조 제1호에 해당하는 다문화가정으로서 12세 이하 아동 2명 이상인 가정",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "(지원비용) 기준 중위소득 250% 이하 가정의 소득 수준에 따라 차등 지원(‘26년 기준)",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "(지원시간) 시간제 연 960시간*, 종일제 월 80~200시간",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "* 한부모·장애부모·장애아동(장애의 정도가 심하지 않은 장애인, 특수교육 대상자)·청소년부모·조손가정의 경우 연 1,080시간 지원",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "가형 (중위소득 75% 이하) * (3인) 401.9만원 이하 / (4인) 487.1만원 이하\n취학 전(2019.1.1.이후 출생 아동)\n시간제 기본형/영아종일제 10,872원(85%) 1,918원(15%) 12,790원(100%)",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "※ ① 다자녀 가구(12세 이하 아동 2명 이상)는 본인부담금의 10% 추가 지원",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "아이돌봄서비스 이용을 위해서는 서비스 신청인 명의의 국민행복카드 필요",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "읍･면사무소, 동 주민센터에 정부지원 신청 및 소득유형 결정 후 지역 서비스제공기관에 서비스 연계 신청",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "* 단, 복지로(www.bokjiro.go.kr)를 통한 신청은 맞벌이부부(직장보험 가입자) 및 한부모가구(직장보험 가입자)만 공인인증서를 통해 신청 가능",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do",
+   "quote": "문의전화 : 1577-2514",
+   "snapshot": "radar/evidence/childcare-service-2026/1.txt"
+  }
+ ],
+ "source": "성평등가족부 아이돌봄지원사업 안내",
+ "source_urls": [
+  "https://www.mogef.go.kr/sp/fam/sp_fam_f005.do"
+ ],
+ "verified": {
+  "at": "2026-12-21",
+  "official_page_opened": true,
+  "notes": "12/21 18:55 KST Chrome으로 성평등가족부 정책정보 '아이돌봄지원사업' 페이지를 열어 확인: 대상(12세 이하 시간제, 36개월 이하 영아종일제), 양육공백 가정 종류(맞벌이·한부모·장애부모·다자녀 12세 이하 2명 이상·다문화 등), 부모 모두 미취업이면 정부지원 제외, 중위소득 250% 이하 차등('26년 기준), 시간제 연 960시간, 가형 취학 전 기본형 10,872원(85%)/1,918원(15%)/12,790원, 국민행복카드, 주민센터·복지로 신청. 공고에 신청 마감 없음(deadline null). 2026년 기준 금액이며 2027년 기준은 공식 발표 전이라 쓰지 않음. 이전 카드에 없는 새 사업."
+ },
+ "tags": [
+  "아이돌봄서비스",
+  "아이돌보미",
+  "맞벌이",
+  "다자녀",
+  "한부모",
+  "국민행복카드"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "신청 안 하면 돌봄 요금 전액 내요, 아이돌봄 정부지원 (12세 이하)"
+  },
+  {
+   "pattern": "surprise",
+   "title": "맞벌이만 아니에요, 한부모·다자녀도 아이돌봄 정부지원 (12세 이하)"
+  },
+  {
+   "pattern": "question",
+   "title": "12세 이하 아이 있으세요? 아이돌봄 요금 소득 따라 지원돼요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "지금 신청 가능, 아이돌봄 정부지원 시간제 연 960시간 (12세 이하)"
+  },
+  {
+   "pattern": "check",
+   "title": "다자녀·한부모면 확인하세요, 아이돌봄 정부지원 연 960시간"
+  },
+  {
+   "pattern": "warning",
+   "title": "아이돌봄 전액 내지 마세요, 중위소득 250% 이하 정부지원 (12세 이하)"
+  }
+ ],
+ "title": "맞벌이만 아니에요, 한부모·다자녀도 아이돌봄 정부지원 (12세 이하)",
+ "title_pattern": "surprise",
+ "hook_line": "맞벌이만 되는 거 아냐",
+ "pill": "성평등가족부 · 아이돌봄서비스",
+ "intro_s": 1.2,
+ "thumb_sub": "한부모·다자녀도 정부지원",
+ "review": {
+  "at": "2026-12-21",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 5 → all fixed (title condition, hook[1]/myth[1]/check[2] say, deadline_text '연중' removed); critic 3.4 → rewrites applied; render 1: both ears heard '정부가'→'전부가' (hook1) and '조손'→'조선' → reworded hook1/myth1/check2"
+ }
+}
