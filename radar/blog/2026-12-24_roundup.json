@@ -1,0 +1,40 @@
+{
+ "title": "지금 신청 가능한 지원금 총정리 23가지 (12월 24일 기준)",
+ "labels": [
+  "지원금",
+  "정부지원금",
+  "지원금총정리",
+  "신청방법",
+  "마감임박"
+ ],
+ "description": "12월 24일 기준 신청 가능한 지원금 23가지: 대상·금액·마감 정리",
+ "programs": [
+  "energy-voucher-deadline-1208",
+  "onnuri-special-discount-1213",
+  "forest-welfare-voucher-2027h1",
+  "basic-pension-1215",
+  "home-childcare-allowance-2026",
+  "uninsured-birth-benefit-2026",
+  "unemployment-benefit-2026",
+  "livelihood-benefit-2027",
+  "emergency-livelihood-2026",
+  "k-pass-youth-2026",
+  "postpartum-helper-voucher-2026",
+  "seoul-postpartum-care-2026",
+  "child-allowance-2026",
+  "childcare-service-2026",
+  "parental-leave-benefit-2026",
+  "medical-aid-2026",
+  "telecom-discount-2026",
+  "pregnancy-care-voucher-2026",
+  "disability-pension-2026",
+  "diaper-formula-voucher-2026",
+  "electricity-welfare-discount-2026",
+  "housing-benefit-2027",
+  "single-parent-childcare-2026"
+ ],
+ "qa": {
+  "pass": true,
+  "issues": []
+ }
+}
