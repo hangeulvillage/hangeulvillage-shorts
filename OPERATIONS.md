@@ -37,6 +37,7 @@ youtube.com/channel_switcher does NOT change the channel Studio uses (Studio kee
 2. To switch: avatar (top right, ≈1543,24) → "계정 전환" (≈1390,196) → the channel ("지원금 레이더" @jiwongeumradar ≈1360,285, or "Hangeul Village" @hangeulvillage ≈1360,494) → wait 6 s.
 3. Verify: `#entity-name` is the channel name AND the URL contains its channel id. Retry once; else skip YouTube and say so.
 4. After switching back to Hangeul Village, open https://studio.youtube.com/ once more and confirm it lands on Hangeul Village.
+5. **은빛이야기** (since 2026-12-24, senior shorts, silver/README.md): channel id UCd1BVbxldA-97eDHquoVE-g, in the 계정 전환 list as "은빛이야기 @은빛이야기-p8j". Same switch-back rule as 지원금 레이더. The Studio assistant panel can cover the avatar: close it (X at the panel's top right) first.
 
 ### 2b. Facebook
 - Profile switch: avatar (top right, ≈1526,24) → pick the page profile ("지원금 레이더" or "Hangeul Village"); verify the avatar menu shows it as current.
