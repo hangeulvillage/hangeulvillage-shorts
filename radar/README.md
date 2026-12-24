@@ -33,6 +33,12 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
   deadline reminder, not in another colour or year. `run.py make`, `make.py` and `validate_card.py` stop with "duplicate topic".
   Only the blog roundup may list covered programs (the weekly TOP 5 ranking stopped 2026-12-15). Before searching, list `radar/cards/*.json` programs
   and pick something new; if no new program passes the fact gate today, make nothing and say so.
+- **Remake of our own hit (owner 2026-12-24, "전부 적용해줘"):** the one exception to No repeats. At most ONE a week, and only when
+  no new program passes the fact gate or on a day the topic list is thin: pick one of OUR OWN top-3 single cards by `views_48h`
+  in radar_videos (now: basic-pension-1215, 1,206 views) whose program is still open, re-check every fact today (new evidence and
+  snapshots), and make it with a NEW angle: a different myth, audience slice or question, a new title and headline. Set
+  `"remake": {"of": "<earlier card id>", "angle": "<what is new>"}`. `validate_card.py` allows it only if the earlier card is ≥ 21
+  days old, not remade in the last 60 days, and no other remake ran in the 6 days before. Never reuse anyone else's video.
 - **Evidence (required for cards published from 2026-11-17):** `"evidence": [{"url": "<official page>", "quote": "<the exact
   sentences copied from it>"}]`. `validate_card.py` checks that EVERY number and date in `facts`, `amount`, `deadline`
   (and ranking items) appears in some quote — 349,700원 = 34.97만 원 and 2026.11.30 = 11월 30일 count as the same. A number
@@ -59,6 +65,12 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
   program, keep the old order (hook → check → steps) but still open with a question. Sample:
   `radar/longform_samples/sample-v2-basic-pension-short.json`. Before rendering, run ONE checker agent (fact check + viewer
   critic in one, prompt in radar/LONGFORM_SCRIPT.md agents 2–3, Shorts pace) and fix what it finds.
+- **Length test (owner 2026-12-24):** top senior shorts run 16–29 s; ours run 28–41 s. From publish_date 2026-12-25 every card
+  sets `length_variant`: EVEN day → `"short"` (aim 20–27 s: hook 2 beats, myth 2, check 1–2 items, steps 1 action, cta 1; make.py
+  fails a short over 30 s), ODD day → `"std"` (28–38 s as above). The validator enforces the day rule. Daily step 1 compares
+  `views_48h` (and YouTube "계속 시청함" when read) median short vs std once each has ≥ 4 videos 48 h old; write
+  radar_config.length_test {short: {n, median}, std: {n, median}, winner, decided_at} and, when one wins by ≥ 20 %, use it for
+  every card after that (say it in the message). Until then keep alternating.
 - Old scenes (still valid): hook (2 beats: audience, then amount), check (2–5 conditions; `bad: true` = exclusion),
   steps (2–4), deadline (1 beat, omit for 상시), cta (2 beats, keep as in the example).
 - Hooks (A/B/C test): `target` (audience big), `deadline` (D-N big; give `hook_beats.deadline` voice lines,
@@ -71,6 +83,20 @@ Every line with money, dates or counts is heard twice: the Korean ASR (sherpa, `
 faster-whisper small; numbers from `cap` digits, else from the Korean number words in `say`). Both fail → QA issue (fix the line).
 Only Whisper fails → a review note: Whisper itself mishears some amounts (339,700 for 349,700 while sherpa heard 삼십사만 구천칠백),
 so read the line in voice_report before posting. Long-form makes one more take when both ears are unsure.
+
+## Audience insights: weekly comment study (owner 2026-12-24)
+Every Monday run (before step 3), read-only, ≤ 10 min: YouTube search "기초연금 쇼츠", "노인 지원금", "어르신 혜택" (Shorts
+filter) → the 5 most-viewed shorts from the last 30 days by Korean channels about welfare/subsidies. For each read the title and
+the top ~40 comments (get_page_text; never like, comment, subscribe or download). Summarise WHY people reacted (the worry, the
+myth, the phrase they repeat, questions they ask) and write radar_config.audience_insights = {date, items: [{title, views,
+channel, why}], themes: [3–5 short themes], questions: [what viewers asked]}. Use it in step 3: prefer programs that answer those
+questions, and build the hook and myth from the themes. Copy no one's video, wording or thumbnail; names of commenters are not
+stored.
+
+## Shorts safe zone (owner 2026-12-24)
+YouTube covers the bottom ~20 % (title, channel) and the right ~13 % below mid-screen (like/comment/share). make.py keeps captions
+≤ 780 px wide and wraps them to two lines (`cap_lines`, break at a " · " separator near the middle), and the big amount ≤ 840 px.
+In the proofreading gate check that no caption, number or box reaches the right edge between y 800 and 1540.
 
 ## Thumbnail / click design
 - Yellow band: who it is for (the viewer recognises themself), huge amount, red deadline + D-N badge.

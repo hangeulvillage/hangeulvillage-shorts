@@ -235,6 +235,8 @@ def check_duplicate(card, cards_dir=CARDS_DIR):
         return []
     pk, sk = program_key(card), slug_key(card)
     pub = card.get('publish_date', '9999-12-31')
+    if card.get('remake'):
+        return check_remake(card, cards_dir)
     out = []
     for f in sorted(os.listdir(cards_dir)) if os.path.isdir(cards_dir) else []:
         if not f.endswith('.json'): continue
@@ -252,13 +254,59 @@ def check_duplicate(card, cards_dir=CARDS_DIR):
     return out
 
 
+def _load_cards(cards_dir):
+    for f in sorted(os.listdir(cards_dir)) if os.path.isdir(cards_dir) else []:
+        if f.endswith('.json'):
+            try: yield f, json.load(open(os.path.join(cards_dir, f)))
+            except Exception: pass
+
+
+def check_remake(card, cards_dir=CARDS_DIR):
+    """Owner 2026-12-24 ("전부 적용해줘", the remake idea): one of OUR OWN best programs may be made again with a new angle.
+    card.remake = {"of": "<earlier card id>", "angle": "<what is new: a different myth, audience or question>"}.
+    Allowed only if: the earlier card exists and is the same program, it was published >= 21 days before, no remake of that
+    card in the last 60 days, no other remake in the 6 days before this one, and the title and headline are new."""
+    r = card['remake']; of = (r or {}).get('of'); pub = card.get('publish_date', '9999-12-31')
+    if not of or not (r.get('angle') or '').strip():
+        return ['remake: needs "of" (earlier card id) and "angle" (what is new)']
+    cards = list(_load_cards(cards_dir)); old = next((c for f, c in cards if c.get('id') == of), None)
+    if not old:
+        return [f'remake: earlier card "{of}" not found in radar/cards']
+    out = []
+    if program_key(old) != program_key(card) and slug_key(old) != slug_key(card):
+        out.append(f'remake: "{of}" is a different program')
+    d = lambda x: dt.date.fromisoformat(x[:10])
+    try:
+        if (d(pub) - d(old.get('publish_date', pub))).days < 21: out.append('remake: the earlier card is less than 21 days old')
+    except ValueError: out.append('remake: bad publish_date')
+    for f, c in cards:
+        if c.get('id') == card.get('id') or not c.get('remake') or c.get('publish_date', '') >= pub: continue
+        try: gap = (d(pub) - d(c['publish_date'])).days
+        except (KeyError, ValueError): continue
+        if c['remake'].get('of') == of and gap < 60: out.append(f'remake: "{of}" was already remade on {c["publish_date"]}')
+        elif gap < 7: out.append(f'remake: another remake on {c["publish_date"]} (max 1 a week)')
+    if (card.get('title') or '').strip() == (old.get('title') or '').strip(): out.append('remake: title must be new')
+    if card.get('headline') and card.get('headline') == old.get('headline'): out.append('remake: headline must be new')
+    return out
+
+
+def check_length_variant(card):
+    """Owner 2026-12-24: Shorts length test. Even publish day -> "short" (aim 20-27 s), odd -> "std" (aim 28-38 s)."""
+    pub = card.get('publish_date', '')
+    if card.get('format') == 'ranking' or pub < '2026-12-25': return []
+    try: want = 'short' if dt.date.fromisoformat(pub).day % 2 == 0 else 'std'
+    except ValueError: return []
+    got = card.get('length_variant')
+    return [] if got == want else [f'length_variant must be "{want}" for {pub} (even day = short 20-27 s, odd = std 28-38 s), got {got!r}']
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('card'); ap.add_argument('--today', default=None)
     a = ap.parse_args()
     card = json.load(open(a.card))
     today = dt.date.fromisoformat(a.today) if a.today else None
     E, W = validate(card, today)
-    E = E + check_duplicate(card)
+    E = E + check_duplicate(card) + check_length_variant(card)
     print(json.dumps({'ok': not E, 'errors': E, 'warnings': W}, ensure_ascii=False, indent=1))
     sys.exit(0 if not E else 1)
 

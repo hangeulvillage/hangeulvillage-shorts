@@ -48,3 +48,4 @@ fix it, then append the rule here (and in the run's lessons), so the next video 
 - CapCut project export for manual touch-up: the owner wants full automation; we publish directly and fix by rules.
 - Higgsfield images / Katana style transfer: paid, not connected; our code-drawn graphics cover thumbnails and motion.
 - Whisper: our Korean ASR (sherpa-onnx) already checks every narration line; re-recorded human footage is not used.
+- 2026-12-24 (owner "전부 적용해줘", senior-shorts lessons): Shorts text stays out of YouTube's covered areas (bottom 20 %, right 13 % below mid-screen); captions max two short lines, clean bold font, one accent colour. Senior audiences want calm, readable shots: speed up talk, not cuts.

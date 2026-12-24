@@ -275,7 +275,7 @@ def scene_hook(im, sc, t, T, card, hook):
     if glowp > 0.01:
         g = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([140, 620, 940, 900], fill=(255, 212, 59, int(110 * glowp)))
         im.alpha_composite(g.filter(ImageFilter.GaussianBlur(60)))
-    text(im, (W / 2, 760), count_up(amount, (T - max(sc['start'], G.get('intro_end', 0))) / 0.7), 'B', fit(amount, 'B', 178, 980, 100, 'amount'), FG, scale=pulse, stroke=0 if FG != WHITE else 4)  # motion: amount counts up
+    text(im, (W / 2, 760), count_up(amount, (T - max(sc['start'], G.get('intro_end', 0))) / 0.7), 'B', fit(amount, 'B', 178, 840, 100, 'amount'), FG, scale=pulse, stroke=0 if FG != WHITE else 4)  # motion: amount counts up
     if chip:
         tag, col = chip, CARD
     else:
@@ -540,10 +540,32 @@ def caption(im, T, tl):
             nxt = sc['beats'][i + 1]['t'] if i + 1 < len(sc['beats']) else sc['end']
             if b['t'] - (0.05 if b['t'] < 0.1 else 0) <= T < nxt - 0.05 and b.get('cap'):
                 p = 1.0 if b['t'] < 0.1 else ease_out((T - b['t']) / 0.12)
-                s = fit(b['cap'], 'B', 54, 940, 38, 'caption'); tw = _meas.textlength(b['cap'], font=F('B', s)); y = 1240 + (1 - p) * 14
-                rrect(im, [W / 2 - tw / 2 - 30, y - 50, W / 2 + tw / 2 + 30, y + 46], 20, (0, 0, 0), alpha=0.67 * p)
-                text(im, (W / 2, y), b['cap'], 'B', s, WHITE, alpha=p)
+                # Shorts safe zone (owner 2026-12-24): YouTube's like/comment buttons cover the right edge, so a caption is at
+                # most CAP_W wide and wraps to two lines instead of running edge to edge on one.
+                lines = cap_lines(b['cap'])
+                s = min(fit(l, 'B', 54, CAP_W, 38, 'caption') for l in lines)
+                tw = max(_meas.textlength(l, font=F('B', s)) for l in lines); lh = int(s * 1.32)
+                y = 1240 + (1 - p) * 14 - (len(lines) - 1) * lh / 2
+                rrect(im, [W / 2 - tw / 2 - 30, y - 50, W / 2 + tw / 2 + 30, y + 46 + (len(lines) - 1) * lh], 20, (0, 0, 0), alpha=0.67 * p)
+                for k, l in enumerate(lines):
+                    text(im, (W / 2, y + k * lh), l, 'B', s, WHITE, alpha=p)
                 return
+
+CAP_W = 780
+def cap_lines(cap):
+    """One line if it fits CAP_W at 50 px, else two lines. Break at a '·' / ',' / '→' separator near the middle first
+    (the separator is dropped or kept at the line end), else at the space nearest the middle."""
+    if _meas.textlength(cap, font=F('B', 50)) <= CAP_W or ' ' not in cap.strip(): return [cap]
+    n = len(cap); mid = n / 2
+    ok = lambda i: 0.25 * n <= i <= 0.75 * n
+    spaced = [i for i, ch in enumerate(cap) if ok(i) and (ch in ',→' or (ch == '·' and cap[i - 1:i] == ' '))]
+    seps = spaced or [i for i, ch in enumerate(cap) if ok(i) and ch == '·']
+    if seps:
+        i = min(seps, key=lambda c: abs(c - mid))
+        a, b = cap[:i + (1 if cap[i] in ',→' else 0)], cap[i + 1:]
+    else:
+        i = min((c for c, ch in enumerate(cap) if ch == ' '), key=lambda c: abs(c - mid)); a, b = cap[:i], cap[i:]
+    return [a.strip().rstrip('·').strip(), b.strip().lstrip('·').strip()]
 
 G = {}
 def intro_frame(T):
@@ -778,6 +800,7 @@ def main():
     for i, s in enumerate(shots[:4 * rows]): sheet.paste(s.resize((360, 640)), ((i % 4) * 360, (i // 4) * 640))
     sheet.save(os.path.join(out, 'qa.png'))
     if not (18 <= vdur <= (60 if ranking else 48)): ISSUES.append(f'duration {vdur:.1f}s outside 18-45s')
+    if card.get('length_variant') == 'short' and vdur > 30: ISSUES.append(f'length_variant short: {vdur:.1f}s > 30 s (aim 20-27 s): cut a check item or a step line')
     manifest = {'id': card['id'], 'hook': hook, 'voice': a.voice, 'style': style, 'structure': structure, 'format': card.get('format', 'single'), 'duration': round(vdur, 2), 'title': copy['yt_title'],
                 'copy': copy, 'voice_check': vreport, 'qa': {'pass': not ISSUES, 'issues': ISSUES, 'review': REVIEW}, 'intro_s': G.get('intro_end', 0),
                 'title_pattern': card.get('title_pattern'), 'title_candidates': card.get('title_candidates', []),

@@ -22,7 +22,7 @@ import argparse, datetime as dt, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from validate_card import validate, check_duplicate  # noqa: E402
+from validate_card import validate, check_duplicate, check_length_variant  # noqa: E402
 
 
 def out(obj, code):
@@ -45,7 +45,7 @@ def cmd_make(a, extra):
     card = json.load(open(a.card))
     today = dt.date.fromisoformat(a.today) if a.today else None
     E, W = validate(card, today)
-    E = E + check_duplicate(card)
+    E = E + check_duplicate(card) + check_length_variant(card)
     if E:
         out({'ok': False, 'step': 'validate', 'errors': E, 'warnings': W}, 1)
     os.makedirs(a.out, exist_ok=True)
