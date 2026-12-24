@@ -33,7 +33,8 @@ modification and commercial use allowed), or our own/AI pictures. Our narration 
 
 ## Pexels download note
 Pexels is not reachable from the cloud workspace; clips are downloaded in the owner's Chrome to ~/Downloads and staged.
-Chrome blocks rapid repeated downloads: download one clip at a time and wait until the .mp4 appears.
+Since 2026-12-24 the owner allowed automatic downloads for [*.]pexels.com in Chrome (tested: two clips in a row OK). Still
+download one clip at a time and wait until the .mp4 appears; the file may be `<id>-uhd_2160_4096_25fps.mp4` (4K) instead of hd.
 
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
