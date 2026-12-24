@@ -1,0 +1,201 @@
+{
+ "id": "child-support-advance-2026",
+ "program": "양육비 선지급제 (양육비이행관리원)",
+ "short_name": "양육비 선지급",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 49 % 3] = deadline, but no fixed deadline -> check (lesson 2026-11-21)",
+ "structure": "viral",
+ "style": "paper",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "양육비 못 받는 분",
+  "소득 높으면 못 받나?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "양육비 못 받는 한부모",
+ "audience_sub": "만 18세 이하 자녀",
+ "audience_noun": "",
+ "amount": "최대 월 20만원",
+ "amount_short": "최대 20만원",
+ "pay_note": "국가가 먼저 주고 상대방에게 받아내요",
+ "deadline": null,
+ "deadline_text": "온라인·우편 신청",
+ "deadline_sub": "양육비이행관리원",
+ "publish_date": "2026-12-25",
+ "beats": {
+  "hook": [
+   {
+    "say": "양육비 못 받는데, 소득 때문에 포기하셨어요?",
+    "cap": "소득 높으면 못 받는다?"
+   },
+   {
+    "say": "국가가 먼저, 자녀 한 명당 매달 최대 이십만 원 줘요.",
+    "cap": "자녀 1명당 매달 최대 20만원",
+    "expect": [
+     "20"
+    ]
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "소득 높으면 못 받는다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "소득 기준이 없어졌어요",
+    "sub": "10월 29일부터 (성평등가족부 발표)",
+    "say": "시월 이십구일부터 소득 기준이 없어졌어요.",
+    "cap": "10월 29일부터 소득 기준 폐지"
+   }
+  ],
+  "check": [
+   {
+    "main": "양육비 판결·조서가 있어요",
+    "sub": "판결 없으면 관리원 법률지원부터",
+    "say": "양육비를 정한 판결문이나 조서가 있어야 해요.",
+    "cap": "양육비 판결문·부담조서 있음"
+   },
+   {
+    "main": "최근 3개월 받은 돈이 적어요",
+    "sub": "선지급금 = 자녀 1명당 최대 20만원",
+    "say": "최근 석 달 평균 양육비가 선지급금보다 적어야 해요.",
+    "cap": "최근 3개월 평균 < 선지급금"
+   },
+   {
+    "main": "받아내려고 노력한 기록",
+    "sub": "관리원 법률·추심지원 또는 소송",
+    "say": "법률지원이나 추심, 소송을 해본 기록이 있어야 해요.",
+    "cap": "법률·추심지원 또는 소송(진행·종료)"
+   }
+  ],
+  "steps": [
+   {
+    "main": "신청한 달분부터 나와요",
+    "sub": "예: 7/9 신청·8/1 결정 → 8월에 7월분 함께",
+    "say": "신청한 달 몫부터 나와요. 미루면 손해예요.",
+    "cap": "신청한 달분부터 지급"
+   },
+   {
+    "main": "양육비이행관리원 누리집",
+    "sub": "선지급 → 지원신청 · 우편도 가능",
+    "say": "양육비이행관리원 누리집에서 온라인으로 신청하세요.",
+    "cap": "양육비이행관리원 온라인 · 우편"
+   }
+  ],
+  "cta": [
+   {
+    "say": "만 열여덟 살까지 나와요. 궁금한 건 댓글로요.",
+    "cap": "만 18세까지 지원 · 궁금하면 댓글로"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "만 18세 이하 자녀를 양육하는 양육비 채권자. 양육비 집행권원(양육비부담조서, 판결문 등)이 있고, 신청한 달 직전 3개월 동안 받은 양육비 평균액이 선지급금 미만이며, 양육비이행관리원 법률지원·채권추심지원을 받았거나 소송 등 이행확보 절차가 진행 중이거나 끝난 경우 (요건 모두 충족)",
+  "소득": "소득 기준 없음. 10월 29일부터 소득 기준(기준중위소득 150% 이하) 폐지, 소급 적용 안 됨 (성평등가족부 발표, 보도로 확인)",
+  "금액": "선지급이 결정된 대상자의 자녀 1인당 최대 20만원을 매월 지급, 자녀 연령 만 18세까지",
+  "방식": "국가가 양육비를 우선 지급하고, 추후 양육비 채무자(비양육자)에게 국세 강제징수의 예에 따라 징수",
+  "지급시작": "예: 7월 9일 신청, 8월 1일 지원 결정 시 첫 지급 월인 8월에 7월분까지 소급 지급",
+  "신청": "양육비이행관리원 누리집 온라인(선지급 → 지원신청) 또는 우편(양육비이행관리원 선지급 담당자 앞). 신청서와 구비서류 모두 제출"
+ },
+ "evidence": [
+  {
+   "url": "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+   "quote": "양육비 선지급이 결정된 대상자의 자녀 1인당 최대 20만원을 매월 지급하고, 자녀 연령 만 18세까지 지원합니다.",
+   "snapshot": "radar/evidence/child-support-advance-2026/1.txt"
+  },
+  {
+   "url": "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+   "quote": "1. 만 18세 이하인 자녀를 양육하고 있는 양육비 채권자",
+   "snapshot": "radar/evidence/child-support-advance-2026/1.txt"
+  },
+  {
+   "url": "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+   "quote": "3. 신청한 날이 속하는 달의 직전 3개월동안 양육비 채무자가 이행한 양육비 평균액이 선지급금 미만인 경우",
+   "snapshot": "radar/evidence/child-support-advance-2026/1.txt"
+  },
+  {
+   "url": "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+   "quote": "* (예) 2026년 7월 9일 신청, 8월 1일 지원 결정 한 경우, (※ 2026년 기준 만 18세는 2007년 이후 출생자)\n자녀가 2007년 11월 1일생인 경우 2026년 7월분부터 10월까지 지원(첫 지급 월인 8월에 7월까지 소급하여 지급)",
+   "snapshot": "radar/evidence/child-support-advance-2026/1.txt"
+  },
+  {
+   "url": "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+   "quote": "- 양육비이행관리원의 법률지원, 채권추심지원 등 지원을 받았거나 소송 등 양육비 이행확보를 위한 절차 종료 또는 진행중인 경우",
+   "snapshot": "radar/evidence/child-support-advance-2026/1.txt"
+  },
+  {
+   "url": "https://www.cbci.co.kr/news/articleViewAmp.html?idxno=608626",
+   "quote": "성평등가족부는 21일, 10월 29일부터 양육비 선지급 신청 시 소득 수준에 관계없이 모든 한부모가구가 지원을 받을 수 있도록 제도를 변경한다고 발표했다. 기존에는 기준중위소득 150% 이하의 한부모가구만 양육비 선지급을 신청할 수 있었으나, 앞으로는 소득 기준이 적용되지 않는다.",
+   "snapshot": "radar/evidence/child-support-advance-2026/3.txt"
+  },
+  {
+   "url": "https://biz.sbs.co.kr/amp/article/20000335772",
+   "quote": "성평등가족부는 다음 달 29일부터 양육비 선지급제 소득 기준을 폐지한다고 오늘(21일) 밝혔습니다.",
+   "snapshot": "radar/evidence/child-support-advance-2026/2.txt"
+  },
+  {
+   "url": "https://biz.sbs.co.kr/amp/article/20000335772",
+   "quote": "기존에는 기준중위소득 150% 이하 한부모가구만 신청할 수 있었지만 소득 기준 폐지로 제도 접근성이 좋아질 것으로 성평등부는 보고 있습니다.",
+   "snapshot": "radar/evidence/child-support-advance-2026/2.txt"
+  }
+ ],
+ "source": "양육비이행관리원 선지급제 안내",
+ "source_urls": [
+  "https://www.childsupport.or.kr/lay1/S1T134C136/contents.do",
+  "https://www.mogef.go.kr/sp/fam/sp_fam_f017.do"
+ ],
+ "verified": {
+  "at": "2026-12-24",
+  "official_page_opened": true,
+  "notes": "12/24 18:45 KST Chrome으로 양육비이행관리원 '선지급제 안내'(2026년 예시가 들어간 현행 안내)와 성평등가족부 '양육비 선지급 지원' 페이지를 열어 확인: 자녀 1인당 최대 20만원 매월, 만 18세까지, 요건 4가지(만 18세 이하 자녀 양육 채권자, 집행권원, 직전 3개월 평균 < 선지급금, 이행확보 노력) 모두 충족, 온라인·우편 신청. 두 공식 페이지 모두 지원대상에 소득 요건이 없음. 소득 기준(중위소득 150%) 폐지·10월 29일 시행·소급 불가는 일치하는 보도 2건(SBS Biz 2026.09.21, CBC뉴스 2026.09.22, 둘 다 성평등가족부 발표 인용)으로 확인. 찾기쉬운생활법령(easylaw)에는 아직 150% 문구가 남아 있으나 날짜 없는 옛 설명으로 보고 쓰지 않음. 신청 마감 없음(공식 페이지에 기간 표기 없음) → '상시'라는 말은 쓰지 않음. 이전 카드에 없는 새 사업(한부모 아동양육비와 다른 제도)."
+ },
+ "tags": [
+  "양육비선지급",
+  "양육비",
+  "한부모",
+  "양육비이행관리원",
+  "한부모가족",
+  "지원금"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "양육비 못 받고 있다면, 신청 안 하면 월 최대 20만원 못 받아요 (소득 상관없음)"
+  },
+  {
+   "pattern": "surprise",
+   "title": "소득 상관없이, 양육비 못 받는 한부모에 국가가 먼저 월 최대 20만원"
+  },
+  {
+   "pattern": "question",
+   "title": "양육비 판결 받고도 못 받으세요? 국가가 먼저 월 최대 20만원 (소득 상관없음)"
+  },
+  {
+   "pattern": "countdown",
+   "title": "지금 신청 가능, 양육비 선지급 자녀당 월 최대 20만원 (만 18세까지)"
+  },
+  {
+   "pattern": "check",
+   "title": "양육비 판결 받았는데 못 받았다면 확인하세요, 월 최대 20만원"
+  },
+  {
+   "pattern": "warning",
+   "title": "양육비 그냥 포기하지 마세요, 국가가 먼저 월 최대 20만원 (소득 상관없음)"
+  }
+ ],
+ "title": "양육비 판결 받고도 못 받으세요? 국가가 먼저 월 최대 20만원 (소득 상관없음)",
+ "title_pattern": "question",
+ "hook_line": "소득 상관없이 최대20만",
+ "pill": "양육비이행관리원 · 선지급",
+ "intro_s": 1.2,
+ "thumb_sub": "자녀 1명당 매달",
+ "review": {
+  "at": "2026-12-24",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 1 (title implied every unpaid parent qualifies) -> title now says 판결 받고도; critic avg 3.67 -> rewrites applied (hook1, check sub/say, steps0 sub with decision date, no-court-order hint, until-18 in cta)"
+ }
+}
