@@ -40,6 +40,9 @@ shown ("Claude desktop window isn't available") → no clip could be staged, bot
 `get_device_info.connectedFolders` FIRST; if ~/Downloads is missing and the request fails, stop before any download and ask
 the owner to open the Claude desktop app (and allow the Downloads folder). Chunking a clip through javascript_tool is not
 possible (output ≈1,000 chars).
+2026-12-25 17:34 KST run of the re-created task (folder attached in its settings): connectedFolders was still empty and the
+access dialog failed again (desktop window not available) → both slots skipped again. The folder grant only applies while
+the Claude desktop app window is open on the PC.
 
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
