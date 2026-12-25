@@ -205,6 +205,8 @@ Requested on 2026-12-15: /21 /23 /24 /26 /28. Normal, ignore: "/m/N 대체 페�
 Backfill (5d) may now take **up to 3** older videos per run until every qa_pass video has a blog post.
 
 ## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
+**Since 2026-12-25: once a week (Tuesday 10:41), owner approved** ("제안한거 그대로 실행해줘") after the long-form mains got
+3–12 views while the recut preview shorts got 495–1,000. Keep making the recut previews; they carry the views.
 16:9 videos of 5–12 minutes, made by `radar/longform.py` from a long card in `radar/longform_cards/<publish_date>_<id>.json`,
 uploaded as normal (not Shorts) videos on the 지원금 레이더 YouTube channel, plus one Tistory post per video.
 Three series, in this rotation (`radar_config.longform.next`):
