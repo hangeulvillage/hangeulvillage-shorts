@@ -44,6 +44,26 @@ possible (output ≈1,000 chars).
 access dialog failed again (desktop window not available) → both slots skipped again. The folder grant only applies while
 the Claude desktop app window is open on the PC.
 
+## Clip library (since 2026-12-25 evening) — scheduled runs need NOTHING from the PC
+Why: scheduled runs can only read ~/Downloads while the Claude desktop app window is open on the PC (failed twice on
+2026-12-25). So clips are stocked in the repo: `silver/clips/<pexels id>.mp4` (1080x1920, no audio) + `silver/clips/clips.json`
+(scene notes, used_for). A scheduled run takes the first clip with `used_for: null`, looks at its frames, writes the card
+with `"clip": "silver/clips/<id>.mp4"`, and sets used_for. Never reuse a used clip.
+Restocking: when the PC folder IS connected (get_device_info.connectedFolders has Downloads), also download 4–6 new portrait
+Pexels clips (≥ 15 s, warm senior/family scenes; trigger downloads with a page script that clicks
+`<a href="/download/video/<id>/">` 3 at a time, 9 s apart — a navigate per download is refused in batches), stage, re-encode
+(`-an -vf scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920 -crf 24 -preset veryfast`), add to clips.json.
+When fewer than 4 unused clips are left and the PC is not reachable, tell the owner in the final message:
+"은빛 영상 재료가 N개 남았어요. PC에서 Claude 앱을 연 채로 '은빛 영상 채워줘'라고 보내 주세요."
+
+## YouTube upload blocked by the vidIQ Chrome extension (2026-12-25)
+When the Studio upload dialog opens, the vidIQ extension injects its own panel ("Optimize 점수 …"); from then on every
+Claude-in-Chrome action on that tab fails with "Cannot access a chrome-extension:// URL of different extension"
+(script, click, screenshot). The listing pages still work. Fix = the owner turns the vidIQ extension off
+(chrome://extensions → vidIQ 끄기) or sets its site access to "클릭 시". If a run hits this error, stop the upload, keep
+the rendered mp4 + card committed (`silver/ready/<card id>.mp4`, ≤3.5 MB copy), log it with yt_id null, and tell the owner.
+A draft left by a blocked dialog stays in Studio as 초안 — the next run reopens it ("초안 수정") instead of uploading again.
+
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
 disclosed). Old long videos (13, 2025) left as they are.
@@ -53,14 +73,13 @@ Since 2026-12-25 (owner: "제안한거 그대로 실행해줘", after the first 
 scheduled tomorrow **12:10** and **20:10** KST, two different clips and themes. Do steps 2–6 once per short (one Qwen
 process at a time; render the second after the first finishes). Skip a slot that silver/log.json already fills.
 1. `git pull`; read this file, `silver/log.json` (clips already used — never reuse a Pexels id) and the edit-rules skill.
-2. FIND: in your own Chrome tab search `https://www.pexels.com/ko-kr/search/videos/<english words>/?orientation=portrait`
-   (themes rotate: grandparents & grandchild, old couple, mother & adult child, family meal, countryside/old memories).
-   Read ids + titles from `#__NEXT_DATA__` (regex `"id":(\d{6,9}),[^{}]*?"title":"…"`). Pick ONE clip 15–40 s that shows a
-   small warm moment (no famous-looking person, no logos/text on screen, no children shown in a way a parent would mind).
-3. DOWNLOAD one clip: navigate to `https://www.pexels.com/download/video/<id>/`, wait ~25 s, then stage
-   `~/Downloads/<id>-hd_1080_1920_<fps>fps.mp4` (list ~/Downloads if the name differs). If Chrome blocks it (nothing appears
-   after 60 s), stop and tell the owner "Chrome 주소창의 '여러 파일 다운로드' 허용 필요". The video's own page title is
-   only a hint: the file name can belong to another scene — always look at the frames.
+0. FIRST: if `silver/ready/` holds a finished short for an empty slot (made earlier but blocked at upload), upload that
+   one (skip steps 2–5 for it; reopen its Studio draft with "초안 수정" if one exists) and delete it from ready/ after upload.
+2. CLIP: take the first clip in `silver/clips/clips.json` with `used_for: null` (themes alternate: grandparents & grandchild,
+   then couple). No PC folder and no Pexels download needed. If none is left, skip the slot and tell the owner (see
+   "Clip library"). If the PC's Downloads folder happens to be connected, restock as described there.
+3. (Downloading from Pexels happens only when restocking — see "Clip library".) The clip's scene note is only a hint:
+   always look at the frames.
 4. LOOK: frames every 3 s (ffmpeg + a contact sheet), Read it. Write the card (title 2 lines: line 2 = the emotional key
    phrase; 4–5 lines, each `cap` = 2 short lines joined by " / ", `say` = the same idea spoken; last line = warm one-liner;
    every line must match what is visible at its time). Run one checker pass yourself: does each caption match the frame,
@@ -71,7 +90,7 @@ process at a time; render the second after the first finishes). Skip a slot that
    3.8 MB: re-encode with the bitrate that fits, `-preset slow`, 96 kb/s audio) from the session folder, title
    "<title line 1> <title line 2> #shorts", description = 2 story lines + "구독하시면 매일 저녁 따뜻한 이야기를 보내 드려요." +
    "영상: Pexels 무료 영상 · 해설: AI 음성(합성)" + 5 hashtags, 아동용 아님, 변경된 콘텐츠 = 아니요, schedule tomorrow at the slot (12:10 or 20:10)
-   (set the time input by JS: value "오후 8:10" + input/change events), read the confirmation. Switch Studio back to Hangeul
+   (set the time input by JS: value "오후 8:10" + input/change events), read the confirmation. If the dialog fails with "chrome-extension:// URL of different extension", follow the vidIQ section above. Switch Studio back to Hangeul
    Village and verify `#entity-name`.
-7. Append `{date, pexels_id, title, yt_id, scheduled_for}` to `silver/log.json`, commit card + log (not the mp4), push.
+7. Append `{date, pexels_id, title, yt_id, scheduled_for}` to `silver/log.json`, set `used_for` in clips.json, commit card + log + clips.json, push.
 8. One SendUserMessage (Korean, ≤ 4 lines): title, publish time, link, anything skipped.
