@@ -1,0 +1,174 @@
+{
+ "id": "disability-allowance-2026",
+ "program": "장애수당 (보건복지부)",
+ "short_name": "장애수당",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 50 % 3] = check",
+ "structure": "viral",
+ "style": "navy",
+ "format_v": 2,
+ "length_variant": "short",
+ "headline": [
+  "경증 장애인 분",
+  "연금 안 되면 끝?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "경증 장애인",
+ "audience_sub": "수급·차상위 · 18세 이상",
+ "audience_noun": "",
+ "amount": "최대 월 6만원",
+ "amount_short": "최대 6만원",
+ "pay_note": "현금으로 매달 받아요",
+ "deadline": null,
+ "deadline_text": "주민센터·복지로 신청",
+ "deadline_sub": "보건복지부 장애수당",
+ "publish_date": "2026-12-26",
+ "beats": {
+  "hook": [
+   {
+    "say": "경증이라 장애인연금 안 된다고, 포기하셨어요?",
+    "cap": "경증이라 연금 안 되면 끝?"
+   },
+   {
+    "say": "수급자나 차상위라면 장애수당, 매달 최대 육만 원이에요.",
+    "cap": "장애수당 매달 최대 6만원",
+    "expect": [
+     "6"
+    ]
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "경증은 받을 게 없다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "경증은 장애수당이 있어요",
+    "sub": "종전 3~6급 · 장애인연금법상 중증 아닌 분",
+    "say": "중증이 아닌 경증, 예전 삼에서 육급 분이에요.",
+    "cap": "중증 아닌 경증(옛 3~6급) 장애인"
+   }
+  ],
+  "check": [
+   {
+    "main": "수급자 또는 차상위계층",
+    "sub": "생계·의료·주거·교육급여 · 시설 수급자는 월 3만원",
+    "say": "기초생활 수급자나 차상위계층이어야 해요.",
+    "cap": "기초생활 수급자 · 차상위계층"
+   },
+   {
+    "main": "18세 이상 등록 장애인",
+    "sub": "18~20세 학교 재학·휴학 중이면 제외",
+    "say": "열여덟 살 이상 등록 장애인이어야 하고요.",
+    "cap": "18세 이상 등록 장애인"
+   }
+  ],
+  "steps": [
+   {
+    "main": "주민센터 또는 복지로",
+    "sub": "신분증 · 본인 통장 사본 준비",
+    "say": "주민센터나 복지로에서 신청하세요.",
+    "cap": "주민센터 방문 · 복지로 온라인"
+   }
+  ],
+  "cta": [
+   {
+    "say": "자세한 건 국번 없이 백이십구에 물어보세요.",
+    "cap": "문의 보건복지상담센터 129"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "18세 이상의 등록한 장애인 중 장애인연금법상 중증장애인에 해당하지 않는 자(종전 3~6급)로 국민기초생활보장수급자(생계·의료·주거·교육급여) 및 차상위계층",
+  "금액": "생계 또는 의료급여수급자 월 60,000원, 주거 또는 교육급여수급자·차상위계층 월 60,000원, 보장시설 수급자(생계, 의료) 월 30,000원 (현금)",
+  "연령": "신청 월 현재 18세 이상. 18세~20세로서 초·중등교육법에 따른 학교에 재학(휴학 포함) 중인 자는 제외",
+  "신청": "읍면동 주민센터 방문 또는 온라인(복지로 사이트) 신청",
+  "서류": "신분증, 사회보장급여제공 신청서, 소득재산 신고서, 금융 정보 동의서, 본인 명의 통장 사본",
+  "문의": "보건복지상담센터 129"
+ },
+ "evidence": [
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+   "quote": "- 국민기초생활 보장 생계 또는 의료급여수급자 : 60,000원/월\n - 보장시설 수급자(생계, 의료) : 30,000원/월\n - 국민기초생활 보장 주거 또는 교육급여수급자(단, 생계 또는 의료급여수급자 제외), 차상위계층 : 60,000원/월",
+   "snapshot": "radar/evidence/disability-allowance-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+   "quote": "- 18세 이상의 등록한 장애인 중 장애인연금법*상 중증장애인에 해당하지 않는 자로 국민기초생활보장수급자 및 차상위계층(종전 3~6급인 자)",
+   "snapshot": "radar/evidence/disability-allowance-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+   "quote": "- 연령 : 신청 월 현재 18세 이상인 자, 다만 18세~20세로서 초·중등교육법 제2조에 따른 학교*에 재학(휴학도 포함됨) 중인 자는 제외",
+   "snapshot": "radar/evidence/disability-allowance-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+   "quote": "절차/방법 읍면동 주민센터에 방문 또는 온라인(복지로 사이트) 신청",
+   "snapshot": "radar/evidence/disability-allowance-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+   "quote": "문의처 보건복지상담센터 / 연락처 129",
+   "snapshot": "radar/evidence/disability-allowance-2026/1.txt"
+  }
+ ],
+ "source": "정부24 장애수당 (보건복지부)",
+ "source_urls": [
+  "https://www.gov.kr/portal/service/serviceInfo/SPE000000010",
+  "https://m.korea.kr/news/policyNewsView.do?newsId=148957512"
+ ],
+ "verified": {
+  "at": "2026-12-25",
+  "official_page_opened": true,
+  "notes": "12/25 18:50 KST Chrome으로 정부24 '장애수당' 페이지(소관 보건복지부 장애인자립기반과, 최종수정일 2026.10.27)를 열어 확인: 18세 이상 등록 장애인 중 장애인연금법상 중증이 아닌 사람(종전 3~6급), 기초생활 수급자(생계·의료·주거·교육) 및 차상위계층, 월 6만원(보장시설 수급자 3만원), 현금, 18~20세 학교 재학생 제외, 주민센터 방문 또는 복지로 온라인 신청. 보건복지부 2026년 1월 보도(정책브리핑 148957512)도 '경증장애인 중 기초생활 수급자 및 차상위계층 대상으로 월 6만 원의 장애수당'으로 일치. 2027년 금액 변경 발표는 찾지 못함(장애인연금 대상 확대는 국정과제 단계라 쓰지 않음). 신청 기간 표기 없음 → '상시'라는 말은 쓰지 않음. 이전 카드에 없는 새 사업(장애인연금과 다른 제도)."
+ },
+ "tags": [
+  "장애수당",
+  "경증장애인",
+  "차상위계층",
+  "기초생활수급자",
+  "장애인복지",
+  "지원금"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "경증 장애인 수급·차상위, 신청 안 하면 장애수당 월 최대 6만원 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "장애인연금법상 중증이 아니어도, 경증 수급·차상위면 장애수당 월 최대 6만원"
+  },
+  {
+   "pattern": "question",
+   "title": "경증 장애인 월 최대 6만원? 수급·차상위면 장애수당 받으세요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "주민센터·복지로 신청, 경증 장애인 장애수당 월 최대 6만원"
+  },
+  {
+   "pattern": "check",
+   "title": "경증 장애가 있고 수급자·차상위라면, 장애수당 월 최대 6만원 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "경증이라 포기하지 마세요, 수급·차상위면 장애수당 월 최대 6만원"
+  }
+ ],
+ "title": "경증 장애인 월 최대 6만원? 수급·차상위면 장애수당 받으세요",
+ "title_pattern": "question",
+ "hook_line": "경증 수급·차상위 월6만",
+ "pill": "보건복지부 · 장애수당",
+ "intro_s": 1.2,
+ "thumb_sub": "매달 현금으로",
+ "review": {
+  "at": "2026-12-25",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 6 (myth subject, 장애인연금-대상 framing → 장애인연금법상 중증 아님, '이면 돼요' overstated, student exclusion = all schools incl. 휴학, income condition missing in hook, countdown title implied 상시) -> all fixes applied; critic avg 3.67 -> rewrites applied (hook, myth, check, CTA → 129 contact, 시설 수급자 3만원 sub)"
+ }
+}
