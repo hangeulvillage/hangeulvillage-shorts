@@ -62,7 +62,7 @@ Claude-in-Chrome action on that tab fails with "Cannot access a chrome-extension
 (script, click, screenshot). The listing pages still work. Fix = the owner turns the vidIQ extension off
 (chrome://extensions → vidIQ 끄기) or sets its site access to "클릭 시". If a run hits this error, stop the upload, keep
 the rendered mp4 + card committed (`silver/ready/<card id>.mp4`, ≤3.5 MB copy), log it with yt_id null, and tell the owner.
-A draft left by a blocked dialog stays in Studio as 초안 — the next run reopens it ("초안 수정") instead of uploading again.
+2026-12-25 18:55 the owner turned vidIQ off → uploads work again (both 12/26 shorts scheduled). A draft left by a blocked dialog stays in Studio as 초안 — the next run reopens it ("초안 수정") instead of uploading again.
 
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
