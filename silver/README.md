@@ -35,6 +35,11 @@ modification and commercial use allowed), or our own/AI pictures. Our narration 
 Pexels is not reachable from the cloud workspace; clips are downloaded in the owner's Chrome to ~/Downloads and staged.
 Since 2026-12-24 the owner allowed automatic downloads for [*.]pexels.com in Chrome (tested: two clips in a row OK). Still
 download one clip at a time and wait until the .mp4 appears; the file may be `<id>-uhd_2160_4096_25fps.mp4` (4K) instead of hd.
+2026-12-25 scheduled run: ~/Downloads was NOT a connected folder of the session and the folder-access dialog could not be
+shown ("Claude desktop window isn't available") → no clip could be staged, both slots skipped. Check
+`get_device_info.connectedFolders` FIRST; if ~/Downloads is missing and the request fails, stop before any download and ask
+the owner to open the Claude desktop app (and allow the Downloads folder). Chunking a clip through javascript_tool is not
+possible (output ≈1,000 chars).
 
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
