@@ -1,0 +1,201 @@
+{
+ "id": "senior-dental-implant-2026",
+ "program": "치과임플란트 건강보험 급여 (국민건강보험공단)",
+ "short_name": "어르신 임플란트 건강보험",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 51 % 3] = target",
+ "structure": "viral",
+ "style": "ember",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "65세 이상 어르신",
+  "앞니는 보험 안 되나?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "만 65세 이상",
+ "audience_sub": "건강보험 가입자·피부양자",
+ "audience_noun": "",
+ "amount": "본인부담 30%",
+ "amount_short": "부담 30%",
+ "pay_note": "1인당 평생 2개까지 건강보험",
+ "deadline": null,
+ "deadline_text": "치과에서 등록 신청",
+ "deadline_sub": "국민건강보험공단",
+ "publish_date": "2026-12-27",
+ "beats": {
+  "hook": [
+   {
+    "say": "앞니 임플란트는 보험 안 된다고 들으셨어요?",
+    "cap": "앞니는 보험 안 된다?"
+   },
+   {
+    "say": "만 육십오 세부터 본인부담 삼십 퍼센트예요.",
+    "cap": "만 65세 이상 · 본인부담 30%"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "앞니는 보험 안 된다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "앞니·어금니 모두 돼요",
+    "sub": "이가 하나도 없는 완전 무치악만 제외",
+    "say": "이가 하나도 없는 분만 빼고, 앞니 어금니 다 돼요.",
+    "cap": "모든 부위 · 완전 무치악만 제외"
+   }
+  ],
+  "check": [
+   {
+    "main": "만 65세 이상",
+    "sub": "건강보험 가입자 또는 피부양자",
+    "say": "건강보험 가입자나 피부양자면 돼요.",
+    "cap": "만 65세 이상 가입자·피부양자"
+   },
+   {
+    "main": "한 사람당 평생 2개",
+    "sub": "의사 판단으로 부득이 중단하면 개수 제외",
+    "say": "한 사람당 평생 두 개까지예요.",
+    "cap": "1인당 평생 2개까지"
+   },
+   {
+    "main": "정해진 재료로 해야 돼요",
+    "sub": "분리형 재료 · 비귀금속 크라운(PFM)",
+    "say": "정해진 재료가 아니면 시술 전체가 비보험이에요.",
+    "cap": "정해진 재료 아니면 전체 비급여"
+   }
+  ],
+  "steps": [
+   {
+    "main": "시술 전에 등록부터",
+    "sub": "공단 등록 확인 후 시술",
+    "say": "시술 전에 공단 등록이 먼저예요.",
+    "cap": "등록 확인 후 시술"
+   },
+   {
+    "main": "치과에서 등록 대행",
+    "sub": "의료급여 수급자는 시군구에서 등록",
+    "say": "치과에서 보험 임플란트라고 말하세요.",
+    "cap": "치과에 '보험 임플란트' 요청"
+   }
+  ],
+  "cta": [
+   {
+    "say": "의료급여 일종은 십 퍼센트예요. 궁금한 건 댓글로요.",
+    "cap": "의료급여 1종 10%·2종 20%"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "만 65세 이상 건강보험가입자 또는 피부양자. 적응증: 부분무치악 환자(완전무치악 제외)",
+  "개수": "1인당 평생 2개. 치과의사의 의학적 판단 하에 불가피하게 시술을 중단하는 경우 평생인정개수에 포함되지 않음",
+  "부위": "상·하악 구분 없이 모든 치식부위에 급여적용 (앞니·어금니 모두)",
+  "본인부담": "건강보험가입자: 요양급여비용 총액의 30%. 의료급여대상자: 1종 10%, 2종 20%. 본인부담상한제 제외",
+  "재료": "식립재료: 분리형 식립재료, 보철수복재료: PFM crown (비귀금속도재관). 일체형 식립재료나 PFM crown 이외 재료로 시술하면 시술전체 비급여",
+  "신청": "치과 병·의원에서 진료 후 급여대상자 판정 → 치과에서 공단에 등록 신청 대행 → 등록결과 통보 → 등록여부 확인 후 시술. 의료급여 수급권자는 관할 보장기관(시군구)에서만 등록신청"
+ },
+ "evidence": [
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "만 65세 이상('15.7.1 이전 : 만75세 이상, ’15.7.1~‘16.6.30. : 만70세 이상) 건강보험가입자 또는 피부양자",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "적응증 : 부분무치악 환자(완전무치악 제외)",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "급여적용 개수 : 1인당 평생 2개",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "상·하악 구분 없이 모든 치식부위에 급여적용",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "건강보험가입자 : 요양급여비용 총액의 30%",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "※ 의료급여대상자 : 1종 10%, 2종 20%",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "아래 중 하나에 해당하는 65세 이상 치과임플란트 시술은 시술전체 비급여",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html",
+   "quote": "④ 치과 병·의원에서 ‘(신)요양기관정보마당-치과치료-임플란트-임플란트대상자자격조회’ 화면에서 등록여부 확인 후 시술",
+   "snapshot": "radar/evidence/senior-dental-implant-2026/1.txt"
+  }
+ ],
+ "source": "국민건강보험공단 치과임플란트 급여안내",
+ "source_urls": [
+  "https://www.nhis.or.kr/static/html/wbma/c/wbmac0221.html"
+ ],
+ "verified": {
+  "at": "2026-12-26",
+  "official_page_opened": true,
+  "notes": "12/26 18:45 KST Chrome으로 국민건강보험공단 '치과임플란트 급여안내' 공식 페이지를 열어 확인: 만 65세 이상 가입자·피부양자, 부분무치악(완전무치악 제외), 1인당 평생 2개, 상·하악 구분 없이 모든 부위, 본인부담 30%(의료급여 1종 10%·2종 20%), 분리형 식립재료·PFM 크라운 외에는 전체 비급여, 치과가 등록 신청 대행 후 등록 확인 뒤 시술. 신청 기간 표기 없음 → '상시'라는 말은 쓰지 않음. 연말 규칙(12/25): 금액이 아닌 비율·개수 기준이라 1월 1일 바뀌는 금액 없음. SBS Biz 2026.07.28 보도에 '무치악 어르신도 적용 대상에 포함' 계획(시행일 없음)이 있어 완전무치악 제외는 현재 공식 기준이라 영상에 넣음(계획된 변경은 시행일 없음). 이전 카드에 없는 새 사업."
+ },
+ "tags": [
+  "임플란트",
+  "노인임플란트",
+  "임플란트건강보험",
+  "65세이상",
+  "어르신",
+  "건강보험"
+ ],
+ "hashtags": [
+  "#임플란트",
+  "#노인임플란트",
+  "#임플란트건강보험",
+  "#어르신",
+  "#건강보험",
+  "#지원금"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "65세 넘었는데 임플란트 비보험으로 하면 손해예요 (평생 2개 30%)"
+  },
+  {
+   "pattern": "surprise",
+   "title": "65세 이상 임플란트, 앞니도 건강보험 돼요 (평생 2개·30%)"
+  },
+  {
+   "pattern": "question",
+   "title": "65세 넘으셨어요? 임플란트 2개는 비용 30%만 내요"
+  },
+  {
+   "pattern": "countdown",
+   "title": "65세 이상 임플란트 평생 2개, 시술 전 등록부터 하세요"
+  },
+  {
+   "pattern": "check",
+   "title": "65세 이상이면 임플란트 2개 건강보험 돼요 (본인부담 30%)"
+  }
+ ],
+ "title": "65세 이상 임플란트, 앞니도 건강보험 돼요 (평생 2개·30%)",
+ "title_pattern": "surprise",
+ "hook_line": "앞니도 보험 돼요",
+ "pill": "국민건강보험공단 · 임플란트",
+ "intro_s": 1.2,
+ "thumb_sub": "평생 2개까지",
+ "review": {
+  "at": "2026-12-26",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 4 (완전무치악 omission, 넘으면→부터, 중단 조건, 의료급여 등록처) + material wording -> all fixed; critic 4/4/4, rewrites A-C applied"
+ }
+}
