@@ -44,6 +44,14 @@ def _model(kind):
         repo = {'custom': 'Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice', 'base': 'Qwen/Qwen3-TTS-12Hz-0.6B-Base'}[kind]
         # 2026-12-15: float32 sohee (~6 GB) + Whisper was OOM-killed mid-render; bfloat16 needs ~3.5 GB. 'base' (male) untested in it.
         dtype = torch.bfloat16 if kind == 'custom' else torch.float32
+        # 2026-12-28: one failed download (LocalEntryNotFoundError) put the old voice on a whole short -> fetch first, retry 4x
+        from huggingface_hub import snapshot_download
+        import time
+        for k in range(4):
+            try: snapshot_download(repo); break
+            except Exception as e:
+                if k == 3: raise
+                print(f'Qwen download failed ({type(e).__name__}), retry {k + 1}/3', flush=True); time.sleep(30 * (k + 1))
         _models[kind] = Qwen3TTSModel.from_pretrained(repo, device_map='cpu', dtype=dtype)
     except Exception as e:  # missing package, no network, out of memory ...
         raise QwenUnavailable(f'{type(e).__name__}: {e}')

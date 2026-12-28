@@ -109,6 +109,8 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   male = male. 가게쇼츠공방: female styles = sohee, M* styles = male. Every take still goes through the ASR speech check;
   a line that fails falls back to the old supertonic voice, and if `qwen-tts` cannot be installed the old voice is used for
   the whole run (say so in the run message, once).
+- 2026-12-28: the radar short of 12/29 got the old voice because one model download failed. `_model` now retries 4 times
+  (~3 min). If it still fails, wait 10 min and render once more before accepting the old voice; then say so in the message.
 - Memory: the workspace has ~7 GB. `sohee` loads in bfloat16 (~3.5 GB; float32 was OOM-killed on 2026-12-15), `male` in float32 (~6 GB).
   Start no other heavy python while a render runs. Load ONE Qwen model process at a time (never two renders in parallel, never the 1.7B
   VoiceDesign model together with anything else). Speed ≈ 5× real time on CPU: a 30 s short ≈ 5 min, an 8 min video ≈ 40–60 min.
