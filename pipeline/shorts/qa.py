@@ -47,6 +47,7 @@ def check(job, items, pk, info, video, exact_flags=None, lang='en'):
         if not ex: review.append(f'name "{it["en"]}" spelled {it["ko"]} by rule, not dictionary: confirm the usual Korean spelling')
     bad = [c for c in info.get('voice_check', []) if not c[2]]
     if bad: issues.append(f'speech check failed: {bad}')
+    if info.get('sync_bad'): issues.append(f'voice/screen sync: {info["sync_bad"]}')
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', video], capture_output=True, text=True).stdout or 0)
     if not 6 <= dur <= 35: issues.append(f'duration {dur:.1f}s')
     if dur > 12.5 and fmt != 'C': review.append(f'{dur:.1f}s is over the 8-12 s target')

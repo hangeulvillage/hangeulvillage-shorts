@@ -90,6 +90,18 @@ def _pron(text):
     return text
 
 
+def raw(text, voice='sohee', max_sec=10):
+    """One untouched take (samples, sr), capped at max_sec so a babbling take ends early. Used by pipeline/shorts/voice.say_word."""
+    n = int(max_sec * 12.5)
+    if voice == 'male':
+        m = _model('base')
+        if 'male' not in _prompt: _prompt['male'] = m.create_voice_clone_prompt(ref_audio=MALE_REF, ref_text=MALE_REF_TEXT)
+        w, sr = m.generate_voice_clone(text=text, language='korean', voice_clone_prompt=_prompt['male'], max_new_tokens=n)
+    else:
+        w, sr = _model('custom').generate_custom_voice(text=text, speaker='sohee', language='korean', max_new_tokens=n)
+    return np.asarray(w[0], dtype=np.float32), sr
+
+
 def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=None):
     voice = voice.replace('qwen-', '').replace('qwen:', '')
     text = _pron(text)

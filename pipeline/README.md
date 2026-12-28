@@ -47,3 +47,14 @@ batch.py adds one line with the Google Form link ("Hangeul Village 앱 알림 �
 - Decision rule (config.sfx_test, applied by the daily task): compare the median YouTube "계속 시청함" of English
   shorts per set once each set has at least 4 shorts with 2-day data. earshot ≥ classic − 1 pt → earshot for all;
   classic better by more than 1 pt → classic for all. Then set every plan's `"sfx"` to the winner.
+
+## Voice and sync (2026-12-28, owner: "성우와 말하는 싱크로가 어색한지 확인하고 … 개선하게끔 해줘")
+Found: lone syllables were made one by one, so they came out mumbled (택시 → "헿, 슉"), dropped (귀여워), or in the old voice next
+to the Qwen voice; one lone "나" was 16 s of babble that still passed; and every clip sat in a fixed slot whatever its length.
+- `voice.say_word`: the speaker reads "리. 나. 리나." in one take, cut at the pauses. One voice for the whole build. If Qwen
+  fails 6 takes, ALL parts use supertonic (never a mix).
+- `voice.say` rejects takes that are too long or contain extra words.
+- `make_short.py` places clips by their real length: a syllable is heard within ~0.05 s of its block landing, no line starts
+  before the previous one ends, and the second reading of the word is left out when there is no room.
+- QA fails with "voice/screen sync" when a line still overlaps or is late; the manifest keeps `sync` = [text, start, end].
+- About 3-4 min per video on 2 cores: run batch.py for 3 videos in the background (it passes the 10 min foreground limit).

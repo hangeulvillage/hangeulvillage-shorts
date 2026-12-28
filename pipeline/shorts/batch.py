@@ -106,7 +106,7 @@ def main(plan_path, out_dir):
             f.write(f"\n[Language] video/title language: {lang}\n")
             for lg, tr in yt_tr.items():
                 f.write(f"\n[YouTube translation {lg}]\nTitle: {tr['title']}\nDescription:\n{tr['description']}\n")
-        manifest.append({'n': n, 'job': job, 'video': base + '.mp4', 'copy': base + '.txt', 'items': items, 'voice_ok': ok, 'voice_check': info['voice_check'], 'package': pk, 'lang': lang, 'hook': info.get('hook', 0), 'sfx': info.get('sfx', job['sfx']), 'duration': info.get('duration'), 'yt_translations': yt_tr, 'qa': report})
+        manifest.append({'n': n, 'job': job, 'video': base + '.mp4', 'copy': base + '.txt', 'items': items, 'voice_ok': ok, 'voice_check': info['voice_check'], 'package': pk, 'lang': lang, 'hook': info.get('hook', 0), 'sfx': info.get('sfx', job['sfx']), 'sync': info.get('sync'), 'duration': info.get('duration'), 'yt_translations': yt_tr, 'qa': report})
     json.dump(manifest, open(os.path.join(out_dir, 'manifest.json'), 'w'), ensure_ascii=False, indent=1)
     print(json.dumps([{'n': m['n'], 'hook': m.get('hook'), 'sfx': m.get('sfx'), 'sec': round(m.get('duration') or 0, 1), 'qa_pass': (m.get('qa') or {}).get('pass'), 'issues': (m.get('qa') or {}).get('issues'), 'review': (m.get('qa') or {}).get('review'), 'video': os.path.basename(m.get('video', '')), 'error': m.get('error', '')[:200]} for m in manifest], ensure_ascii=False))
     # non-zero exit when any job failed or failed QA, so a caller can't mistake a partial batch for success

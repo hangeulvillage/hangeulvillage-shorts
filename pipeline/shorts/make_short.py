@@ -63,20 +63,23 @@ PER, HOLD, HOLD_C = 0.6, 2.0, 1.4
 def nsyl(ko): return len(ko.replace(' ', ''))
 lines = []  # (time, text, speed)
 text_word, text_idx = {}, {}
+kind = {}   # line index -> ('syl', word number, k) | ('word', word number, scene end); other lines are sentences
+words = []  # Korean words in build order
 def syl_lines(ko, base, per=PER):
     for k, ch in enumerate(ko.replace(' ', '')):
-        text_word[len(lines)] = ko; text_idx[len(lines)] = k
+        text_word[len(lines)] = ko; text_idx[len(lines)] = k; kind[len(lines)] = ('syl', len(words) - 1, k)
         lines.append((base + 0.5 + per * k + 0.55, ch, 0.8))
 sfx = []  # (time, kind)
 def land_sfx(base, n, per=PER):
     for k in range(n): sfx.append((base + 0.5 + per * k + 0.53, f'pop_{min(k, 5)}'))  # rising pitch per block
 def word_build(ko, t, hold=HOLD):
     """syllables land, chime, then the whole word read once (twice if short). returns scene end."""
+    words.append(ko); end = t + 0.6 + PER * nsyl(ko) + hold
     syl_lines(ko, t); land_sfx(t, nsyl(ko))
     done = t + 0.5 + PER * nsyl(ko) + 0.2; sfx.append((done, 'chime'))
-    lines.append((done + 0.35, ko, 0.85))
-    if nsyl(ko) <= 3 and hold >= 2.0: lines.append((done + 1.15, ko, 0.85))
-    return t + 0.6 + PER * nsyl(ko) + hold
+    kind[len(lines)] = ('word', len(words) - 1, end); lines.append((done + 0.35, ko, 0.85))
+    if nsyl(ko) <= 3 and hold >= 2.0: kind[len(lines)] = ('word', len(words) - 1, end); lines.append((done + 1.15, ko, 0.85))
+    return end
 HOOK_VOICE = {
     # voice starts at once (0.05 s): the first second decides whether people swipe away
     'D': [[(0.05, '이 말, 들어 봤죠?')], [(0.05, '드라마에 꼭 나와요!')], [(0.05, '진짜 팬이면 알죠?')]],
@@ -122,16 +125,42 @@ def norm(x):
     r = float(np.sqrt((v ** 2).mean())) if len(v) else 1.0
     g = min(0.14 / max(r, 1e-6), 0.95 / max(float(np.abs(x).max()), 1e-6))
     return x * g
+# 2026-12-28 sync: clips are made first, then placed by their real length (before, fixed slots let long clips overlap)
+built = []
+for w in words:
+    sy, wd, rep = voice.say_word(w); built.append((sy, wd)); report += rep
+SR = voice.SR
+clips = []
 for i, (ts, text, sp) in enumerate(lines):
-    y, sr, heard, ok = voice.say(text, speed=0.85 if len(text) == 1 else 0.9)
-    report.append((text, heard, ok))
-    f = os.path.join(HERE, f'_v{i}.wav'); sf.write(f, norm(y), sr)
-    inputs += ['-i', f]; ms = int(ts * 1000)
-    filt.append(f'[{i+1}:a]adelay={ms}|{ms}[a{i}]')
+    k = kind.get(i)
+    if k and k[0] == 'syl': y = voice.fit(built[k[1]][0][k[2]], PER - 0.04)
+    elif k: y = built[k[1]][1]
+    else:
+        y, _, heard, ok = voice.say(text, speed=0.9); report.append((text, heard, ok))
+    clips.append(y)
+vdur = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',vid],capture_output=True,text=True).stdout.strip()
+sync, sync_bad, prev_end, placed = [], [], 0.0, []
+for i, (ts, text, sp) in enumerate(lines):
+    y, k = clips[i], kind.get(i)
+    repeat = bool(k) and k[0] == 'word' and kind.get(i - 1, ('',))[0] == 'word'
+    if k and k[0] == 'syl': at = ts + 0.02 - voice.onset(y)          # heard exactly when the block lands
+    else: at = max(ts, prev_end + (0.25 if repeat else 0.10))        # never on top of the previous line
+    limit = k[2] + 0.1 if k and k[0] == 'word' else float(vdur) - 0.05 if i == len(lines) - 1 else None
+    nxt = next((lines[j][0] for j in range(i + 1, len(lines)) if kind.get(j, ('',))[0] == 'syl'), None)
+    if not k and i < len(lines) - 1 and nxt and kind.get(i + 1, ('',))[0] == 'syl': limit = nxt - 0.05
+    if limit and at + len(y) / SR > limit:
+        if repeat: continue                                          # no room for the second reading: leave it out
+        y = voice.fit(y, max(0.3, limit - at))
+    if at < prev_end - 0.02: sync_bad.append(f'"{text}" starts {prev_end - at:.2f}s before the previous line ends')
+    if k and k[0] == 'word' and at - ts > 0.35: sync_bad.append(f'"{text}" is read {at - ts:.2f}s late')
+    f = os.path.join(HERE, f'_v{len(placed)}.wav'); sf.write(f, norm(y), SR)
+    n = len(placed); inputs += ['-i', f]; ms = max(0, int(at * 1000))
+    filt.append(f'[{n+1}:a]adelay={ms}|{ms}[a{n}]'); placed.append(i)
+    prev_end = at + len(y) / SR; sync.append((text, round(at, 2), round(prev_end, 2)))
+lines = [lines[i] for i in placed]
 # voice: clean up each clip (upsample, band-limit, light denoise, gentle compression, tiny room)
 VCHAIN = 'aresample=48000:resampler=soxr,highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80'
 filt = [f.split('[a')[0] + ',' + VCHAIN + '[a' + f.split('[a')[1] for f in filt]
-vdur = subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',vid],capture_output=True,text=True).stdout.strip()
 import sfx as _sfx
 # sound effects: 'earshot' = designed bank in brand/sfx (rendered once with earshot, see README), 'classic' = the old synth set
 BANK = os.path.join(HERE, '..', 'brand', 'sfx')
@@ -169,4 +198,4 @@ I = float(_I[-1])
 tmp = a.out + '.tmp.mp4'
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a.out, '-c:v', 'copy', '-af', f'volume={-14 - I:.2f}dB,alimiter=limit=0.95:level=false', '-c:a', 'aac', '-b:a', '192k', tmp], check=True)
 os.replace(tmp, a.out)
-print(json.dumps({'out': a.out, 'korean': kos, 'voice_check': report, 'hook': HOOK, 'sfx': SFX_MODE, 'style': STYLE, 'duration': float(vdur)}, ensure_ascii=False))
+print(json.dumps({'out': a.out, 'korean': kos, 'voice_check': report, 'sync': sync, 'sync_bad': sync_bad, 'hook': HOOK, 'sfx': SFX_MODE, 'style': STYLE, 'duration': float(vdur)}, ensure_ascii=False))

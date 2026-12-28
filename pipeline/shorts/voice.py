@@ -102,6 +102,70 @@ def _take(text, speed, use_qwen):
     w, _ = tts.synthesize(text, voice_style=st, lang='ko', speed=speed, total_steps=STEPS)
     return _warm(trim(w))
 
+def max_sec(target):
+    return 0.8 if len(target) == 1 else 0.7 + 0.28 * len(target)
+
+def onset(y, sr=SR):
+    """seconds until the clip is really heard (15% of its peak level)"""
+    h = int(sr * 0.005); e = np.array([np.sqrt((y[i:i+h] ** 2).mean()) for i in range(0, max(1, len(y) - h), h)])
+    return float(np.argmax(e > e.max() * 0.15) * 0.005)
+
+def _segments(y, sr, gap=0.10, thr=0.03):
+    h = int(sr * 0.005); e = np.array([np.sqrt((y[i:i+h] ** 2).mean()) for i in range(0, len(y) - h, h)])
+    out, a, last = [], None, 0
+    for i, v in enumerate(e > e.max() * thr):
+        if v: a, last = (i if a is None else a), i
+        elif a is not None and (i - last) * 0.005 > gap: out.append((a * h, (last + 1) * h)); a = None
+    if a is not None: out.append((a * h, (last + 1) * h))
+    return [o for o in out if (o[1] - o[0]) / sr > 0.06]
+
+def say_word(ko, tries=6):
+    """One voice for the whole build: the speaker reads "리. 나. 리나." in one breath and the take is cut at the pauses
+    (2026-12-28: lone syllables made one by one came out mumbled, clipped, or in a different voice from the next one).
+    Returns (list of syllable clips, word clip, report). Falls back to supertonic for ALL parts, never a mix."""
+    syl = list(ko.replace(' ', '')); want = syl + [ko]; slot = [None] * len(want)
+    if _qwen() is not None:
+        for _ in range(tries):
+            try: w, sr = _qwen().raw('. '.join(syl) + '. ' + ko + '.', 'male' if VOICE == 'male' else 'sohee', max_sec=3 + 1.5 * len(want))
+            except Exception as e: print(f'Qwen take failed ({e})', file=sys.stderr); break
+            seg = _segments(w, sr)
+            if len(seg) != len(want): continue
+            for i, (a, b) in enumerate(seg):
+                t = _norm(want[i]); d = (b - a) / sr
+                if d < 0.12 or d > (0.62 if i < len(syl) else max_sec(t)): continue
+                y = _resample(w[max(0, a - int(0.025 * sr)): b + int(0.05 * sr)], sr); h = _norm(hear(y, SR))
+                sc = 1.0 if h == t else _sim(t, h[:1] if len(t) == 1 and len(h) <= 3 else h)
+                if sc >= (0.65 if len(t) == 1 else 0.85) and (slot[i] is None or sc > slot[i][1]): slot[i] = (trim(y), sc, h)
+            if all(slot): break
+        if all(slot[:-1]) and slot[-1] is None:
+            y, _, h, ok = say(ko)
+            if ok and 'qwen' in h: slot[-1] = (y, 0.9, h)
+    if all(slot):
+        return [_warm(c[0]) for c in slot[:-1]], _warm(slot[-1][0]), [(t, f'{c[2]} ({c[1]:.2f} qwen)', True) for t, c in zip(want, slot)]
+    global _QV
+    keep, _QV = _QV, None
+    try: r = [say(t, speed=0.85 if len(t) == 1 else 0.9) for t in want]
+    finally: _QV = keep
+    return [x[0] for x in r[:-1]], r[-1][0], [(t, x[2], x[3]) for t, x in zip(want, r)]
+
+def _resample(y, sr):
+    with tempfile.TemporaryDirectory() as d:
+        a, b = os.path.join(d, 'a.wav'), os.path.join(d, 'b.wav'); sf.write(a, y, sr)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-ar', str(SR), b], check=True)
+        return sf.read(b)[0].astype(np.float32)
+
+def fit(y, sec):
+    """make a clip at most `sec` long: gentle speed-up (max 1.25x), then a faded cut of the tail"""
+    d = len(y) / SR
+    if d <= sec: return y
+    with tempfile.TemporaryDirectory() as t:
+        a, b = os.path.join(t, 'a.wav'), os.path.join(t, 'b.wav'); sf.write(a, y, SR)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-af', f'atempo={min(1.25, d / sec):.3f}', b], check=True)
+        y = sf.read(b)[0].astype(np.float32)
+    n = int(sec * SR)
+    if len(y) > n: y = y[:n].copy(); f = int(0.05 * SR); y[-f:] *= np.linspace(1, 0, f)
+    return y
+
 def say(text, speed=0.9, tries=None):
     """Return (samples, sr, heard, ok). Exact match wins; otherwise the take whose recognition is closest (jamo similarity)."""
     target = _norm(text)
@@ -119,7 +183,9 @@ def say(text, speed=0.9, tries=None):
             h2 = _norm(hear(np.concatenate([y, gap, y]), SR))
             if h2: h = h2
         cand = h[:1] if single else h
-        score = 1.0 if (cand == target or target in h) else _sim(target, cand)
+        score = 1.0 if (cand == target or (target in h and len(h) <= len(target) + 1)) else _sim(target, cand)
+        # 2026-12-28: Qwen once babbled 16 s for a lone "나" and still passed (the target was somewhere inside)
+        if len(y) / SR > max_sec(target) or len(h) > len(target) + 3: score = 0.0
         # prefer a passing Qwen take over a slightly better supertonic one (same voice through the video)
         rank = score + (0.05 if use_q else 0)
         if best is None or rank > best[4]: best = (score, y, h, use_q, rank)
