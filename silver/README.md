@@ -64,20 +64,37 @@ Claude-in-Chrome action on that tab fails with "Cannot access a chrome-extension
 the rendered mp4 + card committed (`silver/ready/<card id>.mp4`, ≤3.5 MB copy), log it with yt_id null, and tell the owner.
 2026-12-25 18:55 the owner turned vidIQ off → uploads work again (both 12/26 shorts scheduled). A draft left by a blocked dialog stays in Studio as 초안 — the next run reopens it ("초안 수정") instead of uploading again.
 
+## Theme test (owner 2026-12-28: "손녀 시리즈 말고 영상과 제목이 맞을만한 다른 것들 올려보고 성과가 좋으면 그쪽으로 집중해서 제작")
+Grandchild shorts every other day, another theme on the days between. Same slot every day, so the time does not blur the result.
+1. VIEWS (every run): on any youtube.com page, `fetch('/watch?v='+id)` and read `"viewCount":"(\d+)"` for every log.json short
+   up to 14 days old; append {at, age_h, views} to `test.json.views[yt_id]`. Public page: no channel switch needed.
+2. DECIDE (from `decide_on`, then every run). Judge a short only when it is ≥ 48 h old; theme score = median of its shorts
+   published from 2026-12-29 on.
+   - A theme with ≥ 2 judged shorts, median ≥ 200 and ≥ 2x the median of the rest → status "focus:<theme>": 2 of every 3 days
+     that theme, the third day another theme (keep testing).
+   - One short of a new theme reaches ≥ 300 at 48 h → give that theme the next free day at once to confirm it (even before
+     `decide_on`), and note it in `decisions`.
+   - Everything under 50 → the theme is not the cause. Do not raise the number of uploads; tell the owner plainly once and
+     propose one next step (title style, opening second, or a longer video).
+   - Otherwise extend the alternation 7 more days. Write every change to `decisions` {at, what, numbers} and tell the owner.
+3. TITLE: must describe what the clip shows, action first, subject in the first word ("손녀 밥 먹는 걸 지켜보는 …" style, as in the
+   two hits). Name the real subject: 강아지, 고양이, 할아버지, 엄마와 딸. Never "손녀" when no girl is visible, never a made-up story.
+   Vague titles ("오래된 부부의 온기") are out.
+
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
 disclosed). Old long videos (13, 2025) left as they are.
 
 ## Daily run (scheduled task "은빛이야기 매일 쇼츠", 15:17 KST)
-Since 2026-12-25 (owner: "제안한거 그대로 실행해줘", after the first short reached 1,100 views in 13 h): **TWO shorts per run**,
-scheduled tomorrow **12:10** and **20:10** KST, two different clips and themes. Do steps 2–6 once per short (one Qwen
-process at a time; render the second after the first finishes). Skip a slot that silver/log.json already fills.
+**ONE short a day at 12:10 KST since 2026-12-29** (was two a day 12/26–12/28; views fell from 1,157 to 0–23 from the evening
+of 12/26). Make tomorrow's short. Skip it if silver/log.json already fills that date.
 1. `git pull`; read this file, `silver/log.json` (clips already used — never reuse a Pexels id) and the edit-rules skill.
 0. FIRST: if `silver/ready/` holds a finished short for an empty slot (made earlier but blocked at upload), upload that
    one (skip steps 2–5 for it; reopen its Studio draft with "초안 수정" if one exists) and delete it from ready/ after upload.
-2. CLIP: take the first clip in `silver/clips/clips.json` with `used_for: null` (themes alternate: grandparents & grandchild,
-   then couple). No PC folder and no Pexels download needed. If none is left, skip the slot and tell the owner (see
-   "Clip library"). If the PC's Downloads folder happens to be connected, restock as described there.
+2. CLIP + THEME: `silver/test.json`: first do "Theme test" steps 1–2, then take the `plan` entry for tomorrow's date (theme, clip).
+   No entry → pick by the decision rule there. No PC folder and no Pexels download needed. If no clip of the theme is left,
+   use the next best theme and tell the owner (see "Clip library"). If the PC's Downloads folder is connected and a leading
+   theme has fewer than 3 unused clips, restock THAT theme.
 3. (Downloading from Pexels happens only when restocking — see "Clip library".) The clip's scene note is only a hint:
    always look at the frames.
 4. LOOK: frames every 3 s (ffmpeg + a contact sheet), Read it. Write the card (title 2 lines: line 2 = the emotional key
@@ -88,9 +105,9 @@ process at a time; render the second after the first finishes). Skip a slot that
    and retake/re-word any line it mishears.
 6. UPLOAD (YouTube Studio, OPERATIONS §2a): switch Studio to 은빛이야기, upload a ≤ 3.5 MB copy (file_upload limit
    3.8 MB: re-encode with the bitrate that fits, `-preset slow`, 96 kb/s audio) from the session folder, title
-   "<title line 1> <title line 2> #shorts", description = 2 story lines + "구독하시면 매일 저녁 따뜻한 이야기를 보내 드려요." +
-   "영상: Pexels 무료 영상 · 해설: AI 음성(합성)" + 5 hashtags, 아동용 아님, 변경된 콘텐츠 = 아니요, schedule tomorrow at the slot (12:10 or 20:10)
-   (set the time input by JS: value "오후 8:10" + input/change events), read the confirmation. If the dialog fails with "chrome-extension:// URL of different extension", follow the vidIQ section above. Switch Studio back to Hangeul
+   "<title line 1> <title line 2> #shorts", description = 2 story lines + "구독하시면 매일 따뜻한 이야기를 보내 드려요." +
+   "영상: Pexels 무료 영상 · 해설: AI 음성(합성)" + 5 hashtags, 아동용 아님, 변경된 콘텐츠 = 아니요, schedule tomorrow at 12:10
+   (set the time input by JS: value "오후 12:10" + input/change events), read the confirmation. If the dialog fails with "chrome-extension:// URL of different extension", follow the vidIQ section above. Switch Studio back to Hangeul
    Village and verify `#entity-name`.
 7. Append `{date, pexels_id, title, yt_id, scheduled_for}` to `silver/log.json`, set `used_for` in clips.json, commit card + log + clips.json, push.
 8. One SendUserMessage (Korean, ≤ 4 lines): title, publish time, link, anything skipped.

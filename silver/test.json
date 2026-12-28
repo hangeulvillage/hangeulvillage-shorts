@@ -1,0 +1,73 @@
+{
+ "_note": "Theme test, owner 2026-12-28. One short a day at 12:10 KST. The daily run reads this file, updates views, and decides (README 'Theme test').",
+ "status": "testing",
+ "started": "2026-12-29",
+ "decide_on": "2027-01-07",
+ "slot": "12:10",
+ "themes": {
+  "grandchild": "손주와 할머니·할아버지",
+  "pet": "어르신·가족과 반려동물",
+  "fun": "신나게 사는 어르신(게임, 춤, 취미)",
+  "mother": "엄마와 다 큰 자녀",
+  "daily": "할머니의 하루(화분, 살림)",
+  "couple": "노부부 (쉬는 중)"
+ },
+ "plan": [
+  {
+   "date": "2026-12-29",
+   "theme": "grandchild",
+   "clip": "5960702"
+  },
+  {
+   "date": "2026-12-30",
+   "theme": "pet",
+   "clip": "10117748"
+  },
+  {
+   "date": "2026-12-31",
+   "theme": "grandchild",
+   "clip": "8308892"
+  },
+  {
+   "date": "2027-01-01",
+   "theme": "fun",
+   "clip": "5683875"
+  },
+  {
+   "date": "2027-01-02",
+   "theme": "grandchild",
+   "clip": "8308612"
+  },
+  {
+   "date": "2027-01-03",
+   "theme": "mother",
+   "clip": "5493991"
+  },
+  {
+   "date": "2027-01-04",
+   "theme": "grandchild",
+   "clip": "8308938"
+  },
+  {
+   "date": "2027-01-05",
+   "theme": "pet",
+   "clip": "5961968"
+  },
+  {
+   "date": "2027-01-06",
+   "theme": "fun",
+   "clip": "6829949"
+  }
+ ],
+ "baseline_2026-12-28": {
+  "7Dh9dDr7ODM": 1243,
+  "XBD7JA1t0Yo": 207,
+  "ROzgDU3FbEc": 1157,
+  "dSiLbJVHBUA": 23,
+  "LxhicqA5vt8": 3,
+  "lQ_iufNYmJI": 4,
+  "oKBNszbCZpA": 0
+ },
+ "views": {},
+ "decisions": []
+}
