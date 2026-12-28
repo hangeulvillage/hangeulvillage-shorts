@@ -1,0 +1,202 @@
+{
+ "id": "dementia-treatment-cost-2026",
+ "program": "치매 치료관리비 지원 (보건복지부)",
+ "short_name": "치매 치료관리비",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 53 % 3] = check",
+ "structure": "viral",
+ "style": "paper",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "치매약 드시는 분",
+  "수급자만 받는다?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "만 60세 이상",
+ "audience_sub": "치매 진단·치료약 복용",
+ "audience_noun": "",
+ "amount": "월 최대 3만원",
+ "amount_short": "월 최대 3만원",
+ "pay_note": "약값+처방일 진료비 본인부담금 실비 (연 36만원 한도)",
+ "deadline": null,
+ "deadline_text": "보건소에 상시 신청",
+ "deadline_sub": "치매안심센터",
+ "publish_date": "2026-12-29",
+ "beats": {
+  "hook": [
+   {
+    "say": "치매 약값 지원, 수급자만 받는다고요?",
+    "cap": "치매 약값 지원, 수급자만?"
+   },
+   {
+    "say": "육십 세 이상 치매약 드시면 월 최대 삼만 원 받을 수 있어요.",
+    "cap": "60세↑ 치매약 복용 · 월 최대 3만원"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "수급자만 받는다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "중위소득 140% 이하면 돼요",
+    "sub": "지자체마다 기준이 다를 수 있어요 (권고 기준)",
+    "say": "기준 중위소득 백사십 퍼센트 이하면 돼요. 지역마다 기준이 달라 꼭 확인하세요.",
+    "cap": "중위소득 140% 이하 · 지역별 확인"
+   }
+  ],
+  "check": [
+   {
+    "main": "만 60세 이상 · 치매 진단",
+    "sub": "초로기 치매환자도 가능",
+    "say": "만 육십 세 이상이고 치매 진단을 받으셨으면 돼요.",
+    "cap": "만 60세 이상 · 치매 진단"
+   },
+   {
+    "main": "치매 치료약 처방",
+    "sub": "치매치료제·혈관성치매 성분이 든 약",
+    "say": "치매 치료약을 처방받고 계셔야 해요.",
+    "cap": "치매 치료약 처방받는 분"
+   },
+   {
+    "main": "약값 + 그날 진료비",
+    "sub": "월 3만원·연 36만원 한도 실비 · 비급여 제외",
+    "say": "약값과 그날 진료비를 합쳐 한 달 삼만 원까지예요.",
+    "cap": "약값+처방일 진료비 · 월 3만원"
+   }
+  ],
+  "steps": [
+   {
+    "main": "신청해야 나와요",
+    "sub": "상시 신청 · 다른 지역 주민도 신청 가능",
+    "say": "자동으로 안 나오고, 신청을 해야 받아요.",
+    "cap": "신청해야 받아요 · 상시 신청"
+   },
+   {
+    "main": "보건소 치매안심센터",
+    "sub": "치매환자 등록 후 신청 · 서류는 센터에 확인",
+    "say": "주소지 보건소 치매안심센터에 등록하고 신청하세요.",
+    "cap": "보건소 치매안심센터 등록·신청"
+   }
+  ],
+  "cta": [
+   {
+    "say": "부모님 약값, 오늘 확인해 보세요. 궁금한 건 댓글로요.",
+    "cap": "치매상담콜센터 1899-9988"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "주민등록기준 보건소(치매안심센터)에 치매환자로 등록된 자로서 치매치료관리비 지원을 받고자하는 자",
+  "선정기준": "연령기준, 진단기준, 치료기준, 소득기준을 모두 충족: 만 60세 이상인자(초로기 치매환자도 선정가능), 의료기관에서 치매로 진단 받은 치매환자, 치매치료제 성분이 포함된 약을 처방받은 경우",
+  "소득": "기준 중위소득 140% 이하인 경우(권고). '22년부터 지방이양사업으로 지자체별로 대상자 선정 기준(소득기준 등)이 상이할 수 있으므로 확인 필요",
+  "금액": "치매치료관리비 보험급여분 중 본인부담금에 대해 월 3만원(연36만원) 상한 내 실비 지원 (치매약제비 본인부담금 + 약 처방 당일의 진료비 본인부담금). 비급여항목(상급병실료 등) 제외",
+  "신청": "상시신청. 주민등록주소지 관할 보건소(치매안심센터)에 신청(방문, 우편, 팩스, 전자우편 제출 가능). 타 지역 주민도 신청 가능",
+  "서류": "지원신청서, 본인명의 입금통장사본, 당해년도 발행된 치매치료제가 포함된 약처방전 또는 약품명이 기재된 약국 영수증, 주민등록등본, 건강보험료 납부확인서 및 건강보험증 사본",
+  "문의": "치매상담콜센터 관할 보건소(치매안심센터)(1899-9988)"
+ },
+ "evidence": [
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "(연령기준) 만 60세 이상인자(초로기 치매환자도 선정가능)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "(소득기준) 기준 중위소득 140% 이하인 경우(권고)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "해당 사업은 '22년부터 지방이양사업으로 지자체별로 대상자 선정 기준(소득기준 등)이 상이할 수 있으므로 확인 필요",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "치매치료관리비 보험급여분 중 본인부담금에 대해 월 3만원(연36만원)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "(치매약제비 본인부담금 + 약 처방 당일의 진료비 본인부담금)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "주민등록주소지 관할 보건소(치매안심센터)에 신청(방문, 우편, 팩스, 전자우편 제출 가능)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  },
+  {
+   "url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
+   "quote": "치매상담콜센터 관할 보건소(치매안심센터)(1899-9988)",
+   "snapshot": "radar/evidence/dementia-treatment-cost-2026/1.txt"
+  }
+ ],
+ "source": "정부24 치매 치료관리비 지원 (보건복지부)",
+ "source_urls": [
+  "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125"
+ ],
+ "verified": {
+  "at": "2026-12-28",
+  "official_page_opened": true,
+  "notes": "12/28 18:50 KST Chrome으로 정부24 혜택알리미 '치매 치료관리비 지원' 서비스 상세(소관 보건복지부, 정보 변경 2025-12-31)를 열어 서비스 대상/서비스 상세/신청방법 부분만 사용(제목 아래 요약은 사용 안 함). 만 60세 이상(초로기 가능)·치매 진단·치매치료제 처방·기준 중위소득 140% 이하(권고, 지자체별 상이), 본인부담금 월 3만원(연 36만원) 상한 실비, 비급여 제외, 상시신청, 주소지 보건소(치매안심센터), 타 지역 주민도 신청 가능, 문의 1899-9988. 연말 규칙: 월 3만원은 고정 상한이며 2027 변경 보도 검색(2회) 결과 없음. 이전 카드에 없는 새 사업."
+ },
+ "tags": [
+  "치매치료관리비",
+  "치매약값",
+  "치매안심센터",
+  "보건소",
+  "어르신",
+  "지원금"
+ ],
+ "hashtags": [
+  "#치매치료관리비",
+  "#치매약값",
+  "#치매안심센터",
+  "#어르신",
+  "#지원금",
+  "#정부지원금"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "60세 이상 치매약값 월 최대 3만원, 신청 안 하면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "수급자 아니어도 돼요, 치매 약값 월 최대 3만원 (보건소 신청)"
+  },
+  {
+   "pattern": "question",
+   "title": "치매 약값 지원, 수급자만 받는 줄 아셨어요? 월 최대 3만원"
+  },
+  {
+   "pattern": "countdown",
+   "title": "상시 신청, 치매 약값 월 최대 3만원 (연 36만원)"
+  },
+  {
+   "pattern": "check",
+   "title": "60세 넘고 치매약 드시면, 월 최대 3만원 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "치매 약값 그냥 다 내지 마세요, 월 최대 3만원 (보건소)"
+  }
+ ],
+ "title": "60세 이상 치매약값 월 최대 3만원, 신청 안 하면 못 받아요",
+ "title_pattern": "loss",
+ "hook_line": "치매약값 월 3만원까지",
+ "pill": "보건복지부 · 치매 치료관리비",
+ "intro_s": 1.2,
+ "thumb_sub": "연 36만원 한도 · 실비",
+ "review": {
+  "at": "2026-12-28",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 4 (hook line 2 implied age alone qualifies; 치안센터 registration missing; '조금 달라요' understated local rules; title missing 최대) -> all fixed; viewer hook 4 / clarity 3 / action 4 -> hook and step rewrites applied"
+ },
+ "title_note": "title changed after render (QA review: amount not in first ~20 chars); copy.txt/bundle.json edited to match"
+}
