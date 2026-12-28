@@ -6,7 +6,8 @@ Only footage we are licensed to use (Pexels / our own); never other creators' vi
 
 usage: python3 silver/make.py CARD.json OUT_DIR
 card: {"id", "clip": path, "start": s, "end": s, "title": [line1, line2_accent], "voice": "sohee", "tempo": 1.0,
-       "lines": [{"t": s, "cap": "line a / line b", "say": "spoken text"}], "credit": "Pexels: <author> / video <id>"}
+       "lines": [{"t": s, "cap": "line a / line b", "say": "spoken text"}], "credit": "Pexels: <author> / video <id>",
+       "shift_y": optional px to move the picture down so faces are not under the title}
 """
 import json, os, subprocess, sys
 import numpy as np
@@ -93,7 +94,9 @@ def main():
     if t_prev_end + 0.8 > seg: print(f'WARN: narration {t_prev_end:.1f}s is longer than the clip segment {seg:.1f}s')
     # 2) overlays
     title_layer(*card['title']).save(f'{out}/title.png')
-    filt, inputs = ['[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30[v0]', '[v0][1:v]overlay=0:0:shortest=1[v1]'], ['-loop', '1', '-i', f'{out}/title.png']
+    sy = int(card.get('shift_y', 0))  # optional: move the picture down (black band on top) when faces sit under the title
+    shift = f',pad=1080:{1920 + sy}:0:{sy}:color=black,crop=1080:1920:0:0' if sy else ''
+    filt, inputs = [f'[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920{shift},setsar=1,fps=30[v0]', '[v0][1:v]overlay=0:0:shortest=1[v1]'], ['-loop', '1', '-i', f'{out}/title.png']
     last = 'v1'
     for i, ln in enumerate(card['lines']):
         caption_layer(ln['cap']).save(f'{out}/cap{i}.png'); inputs += ['-loop', '1', '-i', f'{out}/cap{i}.png']
