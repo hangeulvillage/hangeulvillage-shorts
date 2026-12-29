@@ -587,8 +587,17 @@ def build(card, out, voice):
 
 def blog(card, out, yt_id=''):
     """Tistory article from a long card: summary, video, one section per chapter (rows as a table), sources."""
-    import html as H_
+    import html as H_, blog as B
     e = H_.escape; os.makedirs(out, exist_ok=True)
+    lp = os.path.join(B.LONG_DIR, card['id'] + '.json')
+    if os.path.exists(lp):   # hand-written long post (README "Long Tistory posts")
+        post = json.load(open(lp)); n, issues = B.check_long(card, post)
+        title, body = B.long_post(card, post, yt_id)
+        meta = {'title': title, 'labels': [t.lstrip('#') for t in card.get('hashtags', [])][:6],
+                'category': card.get('blog_category', '생활·복지'), 'qa': {'pass': not issues, 'issues': issues, 'chars': n}}
+        open(f'{out}/post.html', 'w').write(f'<div style="font-size:16px;max-width:720px">{body}</div>')
+        json.dump(meta, open(f'{out}/post.json', 'w'), ensure_ascii=False, indent=1)
+        return meta
     P = 'style="line-height:1.8;color:#1f2937;margin:8px 0"'
     H2 = 'style="font-size:1.3em;color:#1f2937;border-left:5px solid #c2410c;padding-left:10px;margin:32px 0 12px"'
     TH = 'style="text-align:left;white-space:nowrap;padding:10px 14px;background:#fff7ed;color:#c2410c;border-bottom:1px solid #fed7aa;width:26%"'

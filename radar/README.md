@@ -11,6 +11,7 @@ Separate brand from Hangeul Village; it only shares this repository.
    (first frame, end of every scene, thumbnail) and `manifest.json` (`qa.pass`, `qa.issues`, voice check).
 
 ## Run (since 2026-11-16: use the runner, not make.py directly)
+**Blog (2026-12-29):** every run also follows "Long Tistory posts" below (long post JSON before 5d, step 5g: 2 rewrites).
 **Precedence:** where a scheduled-task prompt still says `python3 radar/make.py CARD OUT …` or `python3 radar/blog.py …`,
 run the matching `run.py` command instead (same output files, plus validation and bundle.json). For the phone kit captions
 use `python3 radar/run.py kit radar/videos/<date>_<slug>.txt`. If `yt_readback.js` says ok:false but the fields look right
@@ -203,6 +204,34 @@ Also request up to 3 older posts a day from 페이지 → "발견됨 - 현재 �
 Requested on 2026-12-15: /21 /23 /24 /26 /28. Normal, ignore: "/m/N 대체 페이지(표준 태그)" (mobile copies), "/search" robots block,
 "/category/…" pages.
 Backfill (5d) may now take **up to 3** older videos per run until every qa_pass video has a blog post.
+
+## Long Tistory posts (since 2026-12-29, owner: "그렇게 바꿔줘")
+Why: on 2026-12-24 AdSense refused the blog ("가치가 별로 없는 콘텐츠"). Posts were ~1,100 characters from one template with the same
+headings and the same footer. **This section wins over the 5d text in the daily prompt.**
+**Every new post (5d and long-form):** before `run.py blog`, write `radar/blog_long/<card id>.json` by hand (examples:
+`senior-denture-2026`, `dementia-treatment-cost-2026`, `lf-2027-lowincome`). Without it the build fails on purpose.
+- Fields: `title`, `lead` (2 paragraphs), `sections` [{`kind`, `h`, `blocks`}], optional `also_cards` (cards whose evidence is also
+  used), `assumed` (only the made-up numbers of the example: age, a round price), `source`, `source_urls`, `checked`.
+  Blocks: text (`**bold**`), `{"ul"|"ol": []}`, `{"table": [[k, v]]}`, `{"qa": [[q, a]]}`, `{"links": [[title, url]]}`, `"@video"`.
+- Four kinds are required: `example` (one person in a real situation, worked through to what they get), `mistakes`, `compare` (a similar
+  program and how to choose), `qa`. Add what the reader needs that day: documents and where to get them, what to say on the phone.
+- 2,000+ characters, usually 2,500–3,000. Write for someone's mother or father, plainly. Never pad.
+- Change the order, the headings and the opening every time; do not reuse sentences. `check_long` stops a heading used before,
+  more than 8% shared wording, and any number that is in neither the card nor a saved page. Fix the text; never list a real figure in `assumed`.
+- Facts only from the card and saved official pages. New facts about a compared program need an official page saved in
+  `radar/evidence/`. If the page does not say it, tell the reader what to ask and whom.
+- Link 2–3 related public posts, never one listed as hidden in `blog_rewrite.json`.
+- The Naver variant keeps the short template (so the two blogs are not copies).
+- Posting: 5d as before, or `tools/browser/tistory_edit.js` (uploads the file into the editor; also for edits of old posts).
+**Step 5g, every daily run after 5d–5f: rewrite 2 old posts** from `radar/blog_rewrite.json` `todo`, top to bottom (skip "after 1/1" rows
+before 2027-01-01, and closed programs). For each: open the official page again today, save it as new evidence, correct the card facts if
+they changed, write the long JSON (`checked` = today), build with `--yt`, replace the body and title at
+`manage/newpost/<N>?type=post` (URL and date stay), read the public page back, set `done`, ask Search Console to index it, commit.
+If Tistory is logged out or it is past 20:50 KST, leave them for the next day and say so. Report "블로그 고쳐쓴 글 N/22".
+**Step 5f change:** do not add a new roundup post each Thursday; replace the body and title of post **/56**.
+**No near copies:** a reminder or remake of a program that already has a post updates that post; it does not add one. A copy found later is
+set to 비공개, never deleted without the owner's yes.
+AdSense: ask for a new review around 2027-01-29, only when the list is done. The owner presses the button.
 
 ## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
 **Since 2026-12-25: once a week (Tuesday 10:41), owner approved** ("제안한거 그대로 실행해줘") after the long-form mains got

@@ -3,8 +3,12 @@
 Usage: python3 radar/blog.py CARD.json OUT_DIR [--yt VIDEO_ID]
 Inline styles only (Blogger keeps them; <style> blocks can be stripped). Every fact comes from the card,
 which already passed the fact gate; nothing here adds numbers.
+
+Long posts (owner 2026-12-29, after AdSense said "가치가 별로 없는 콘텐츠"): the Tistory post is written by hand in
+radar/blog_long/<card id>.json and checked by check_long(). Format and rules: radar/README.md "Long Tistory posts".
+The short template below stays for the Naver variant and ranking posts.
 """
-import argparse, datetime as dt, html, json, os, re
+import argparse, datetime as dt, glob, html, json, os, re
 
 E = html.escape
 ACC = '#c2410c'; INK = '#1f2937'; SUB = '#6b7280'; BG = '#fff7ed'; LINE = '#fed7aa'
@@ -29,7 +33,7 @@ def h2(t):
     return f'<h2 style="font-size:1.3em;color:{INK};border-left:5px solid {ACC};padding-left:10px;margin:32px 0 12px">{E(t)}</h2>'
 
 def p(t, color=INK):
-    return f'<p style="line-height:1.8;color:{color};margin:8px 0">{t}</p>'
+    return f'<p style="line-height:1.8;color:{color};margin:0;padding:8px 0">{t}</p>'
 
 NAVER = False
 def video(yt):
@@ -79,6 +83,80 @@ def single(card, yt):
     title = (f'{prog} 받는 법, 대상·금액·마감 한 번에 확인{dl}' if NAVER else card.get('blog_title') or f'{prog} 신청 방법·대상·금액 총정리{dl}')
     return title, ''.join(out)
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+LONG_DIR = os.path.join(HERE, 'blog_long')
+LONG_FROM = '2026-12-29'   # cards published from this day need a long post
+KINDS = ('example', 'mistakes', 'qa', 'compare')
+
+def rich(t):
+    return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(t))
+
+def block(b, yt):
+    if b == '@video': return video(yt)
+    if isinstance(b, str): return p(rich(b))
+    (k, v), = b.items()
+    if k in ('ul', 'ol'):
+        return f'<{k} style="line-height:1.8;padding-left:22px;color:{INK}">' + ''.join(f'<li style="margin:6px 0">{rich(x)}</li>' for x in v) + f'</{k}>'
+    if k == 'table': return table([(a, rich(c)) for a, c in v])
+    if k == 'qa':
+        return ''.join(f'<h3 style="font-size:1.08em;color:{INK};margin:20px 0 4px">Q. {E(q)}</h3>' + p(rich(a)) for q, a in v)
+    if k == 'links':
+        return '<ul style="line-height:1.8;padding-left:22px">' + ''.join(f'<li><a href="{E(u)}">{E(t)}</a></li>' for t, u in v) + '</ul>'
+    raise SystemExit(f'unknown block {k}')
+
+def long_text(post):
+    """All the reader's words of a long post, one line per block."""
+    out = list(post['lead'])
+    for s in post['sections']:
+        out.append(s['h'])
+        for b in s['blocks']:
+            if b == '@video': continue
+            if isinstance(b, str): out.append(b); continue
+            (k, v), = b.items()
+            out += [x if isinstance(x, str) else x[0] if k == 'links' else ' '.join(x) for x in v]
+    return '\n'.join(out).replace('**', '')
+
+def shingles(t, n=4):
+    w = re.findall(r'[가-힣A-Za-z0-9]+', t)
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+def numbers(t):
+    return {re.sub(r'\.0+$', '', x.replace(',', '')) for x in re.findall(r'\d[\d,]*(?:\.\d+)?', t)}
+
+def check_long(card, post):
+    issues, t = [], long_text(post)
+    n = len(re.sub(r'\s+', ' ', t))
+    if n < 2000: issues.append(f'only {n} chars (need 2000)')
+    kinds = [s.get('kind') for s in post['sections']]
+    issues += [f'missing section kind: {k}' for k in KINDS if k not in kinds]
+    # every number is in the card or in a saved official page; made-up example values are listed in "assumed"
+    src = json.dumps(card, ensure_ascii=False)
+    for cid in [card['id']] + post.get('also_cards', []):
+        for f in glob.glob(os.path.join(HERE, 'evidence', cid, '*.txt')): src += open(f).read()
+        for f in glob.glob(os.path.join(HERE, 'cards', f'*_{cid}.json')): src += open(f).read()
+    bad = numbers(t + ' ' + post['title']) - numbers(src) - set(map(str, post.get('assumed', [])))
+    if bad: issues.append(f'numbers without a source: {sorted(bad)}')
+    mine, heads = shingles(t), {s['h'] for s in post['sections']}
+    for f in glob.glob(os.path.join(LONG_DIR, '*.json')):
+        if os.path.basename(f) == card['id'] + '.json': continue
+        o = json.load(open(f)); sim = len(mine & shingles(long_text(o))) / max(1, len(mine))
+        if sim > 0.08: issues.append(f'{sim:.0%} of the wording is in {os.path.basename(f)} (max 8%)')
+        same = heads & {s['h'] for s in o['sections']}
+        if same: issues.append(f'same headings as {os.path.basename(f)}: {sorted(same)}')
+    return n, issues
+
+def long_post(card, post, yt):
+    out = [p(rich(x)) for x in post['lead']]
+    for s in post['sections']:
+        out.append(h2(s['h'])); out += [block(b, yt) for b in s['blocks']]
+    v = card.get('verified', {})
+    urls = '<br>'.join(f'<a href="{E(u)}" rel="nofollow noopener" target="_blank">{E(u)}</a>' for u in post.get('source_urls') or card.get('source_urls', []))
+    out.append(f'<div style="margin-top:32px;padding:14px 16px;background:#f9fafb;border-radius:10px;color:{SUB};font-size:.92em;line-height:1.7;word-break:break-all">'
+               f'확인한 자료: {E(post.get("source") or card["source"])}' + (f' ({E(post.get("checked") or v["at"])} 확인)' if v.get('at') or post.get('checked') else '') + f'<br>{urls}</div>')
+    body = ''.join(out)
+    if 'chapters' in card: body = body.replace('width="315" height="560"', 'width="640" height="360"').replace('30초 요약 영상', '영상으로 보기')
+    return post['title'], body
+
 def ranking(card, yt):
     out = [p(f'{E(card["rank_by"])}으로 정리한 <b>{E(card["program"])}</b>입니다. 모두 공식 공고 기준으로 확인했어요.'), video(yt)]
     for it in sorted(card['items'], key=lambda x: x['rank']):
@@ -96,11 +174,18 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('card'); ap.add_argument('out'); ap.add_argument('--yt', default=None)
     ap.add_argument('--naver', action='store_true', help='variant for the Naver paste kit: different title/intro, video as a link')
     a = ap.parse_args(); NAVER = a.naver; card = json.load(open(a.card)); os.makedirs(a.out, exist_ok=True)
-    title, body = (ranking if card.get('format') == 'ranking' else single)(card, a.yt or card.get('yt_id'))
+    yt, issues, chars = a.yt or card.get('yt_id'), [], None
+    lp = os.path.join(LONG_DIR, card['id'] + '.json')
+    if not NAVER and os.path.exists(lp):
+        post = json.load(open(lp)); chars, issues = check_long(card, post)
+        title, body = long_post(card, post, yt)
+    else:
+        title, body = (ranking if card.get('format') == 'ranking' else single)(card, yt)
+        if not NAVER and card.get('format') != 'ranking' and card.get('publish_date', '') >= LONG_FROM:
+            issues.append(f'no long post: write radar/blog_long/{card["id"]}.json first')
     body = f'<div style="font-size:16px;max-width:720px">{body}</div>'
     labels = list(dict.fromkeys(card.get('tags', [])[:5] + ['지원금', '정부지원금']))
     desc = re.sub(r'\s+', ' ', f'{card["program"]}: ' + ' / '.join(f'{k} {v}' for k, v in list(card['facts'].items())[:2]))[:150]
-    issues = []
     if len(title) > 70: issues.append(f'title {len(title)} chars')
     for bad in ('누구나', '무조건', '100%', '전원 지급'):
         # '기준중위소득 100% 이하' / '소득기준 100% 이하' are official income thresholds, not exaggerations
@@ -116,7 +201,7 @@ def main():
         f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>{E(title)}</title><body style="margin:0;background:#fff;font-family:system-ui,\'Noto Sans KR\',sans-serif">'
         f'<div style="max-width:760px;margin:0 auto;padding:24px 16px"><h1 style="font-size:1.6em;color:{INK};line-height:1.4">{E(title)}</h1>{body}</div>')
-    print(json.dumps({'title': title, 'labels': labels, 'qa_pass': not issues, 'issues': issues}, ensure_ascii=False))
+    print(json.dumps({'title': title, 'labels': labels, 'qa_pass': not issues, 'issues': issues, 'chars': chars}, ensure_ascii=False))
 
 if __name__ == '__main__':
     main()

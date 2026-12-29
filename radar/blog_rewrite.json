@@ -1,0 +1,31 @@
+{
+ "note": "Rewrite list for README 'Long Tistory posts'. Order = priority. Tistory visits are ~0, so the order uses YouTube views, open deadlines first. Skip a row whose program has closed. After a rewrite set done to the date.",
+ "todo": [
+  {"post": 60, "card": "senior-dental-implant-2026", "why": "2027-01-01 rule change for people with no teeth: open the NHIS page again", "done": null},
+  {"post": 12, "card": "national-scholarship-2027-1", "why": "closes 1/7", "done": null},
+  {"post": 55, "card": "forest-welfare-voucher-2027h1", "why": "closes 1/7", "done": null},
+  {"post": 17, "card": "livelihood-benefit-2027", "why": "2027 amounts already final", "done": null},
+  {"post": 27, "card": "housing-benefit-2027", "why": "2027 amounts already final", "done": null},
+  {"post": 43, "card": "basic-pension-1215", "why": "after 1/1 only: 2027 amount; absorbs the hidden post 1", "done": null},
+  {"post": 44, "card": "medical-aid-2026", "why": "after 1/1: 2027 standard", "done": null},
+  {"post": 21, "card": "single-parent-childcare-2026", "why": "after 1/1: 2027 amounts", "done": null},
+  {"post": 58, "card": "disability-allowance-2026", "why": "after 1/1", "done": null},
+  {"post": 40, "card": "telecom-discount-2026", "why": "", "done": null},
+  {"post": 22, "card": "k-pass-youth-2026", "why": "after 1/1", "done": null},
+  {"post": 11, "card": "naeil-card-2026", "why": "", "done": null},
+  {"post": 45, "card": "unemployment-benefit-2026", "why": "after 1/1: daily cap", "done": null},
+  {"post": 49, "card": "disability-pension-2026", "why": "after 1/1", "done": null},
+  {"post": 5, "card": "parent-pay-2026", "why": "after 1/1", "done": null},
+  {"post": 4, "card": "first-meeting-voucher-2026", "why": "after 1/1", "done": null},
+  {"post": 25, "card": "emergency-livelihood-2026", "why": "after 1/1", "done": null},
+  {"post": 30, "card": "pregnancy-care-voucher-2026", "why": "", "done": null},
+  {"post": 57, "card": "child-support-advance-2026", "why": "", "done": null},
+  {"post": 20, "card": "kua-job-allowance-2026", "why": "after 1/1", "done": null}
+ ],
+ "rewritten": [
+  {"post": 59, "card": "senior-denture-2026", "done": "2026-12-29"},
+  {"post": 61, "card": "dementia-treatment-cost-2026", "done": "2026-12-29"}
+ ],
+ "hidden_2026_12_29": {"posts": [1, 3, 10, 13, 15, 19, 23, 28, 33, 36, 39, 42, 46],
+  "why": "near copies set to 비공개 (not deleted): 1->43, 15->34, 19 and 36->37, old roundups 10 28 39 46->56, expired TOP 5 lists 3 13 23 33 42"}
+}
