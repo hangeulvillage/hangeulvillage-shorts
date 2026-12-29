@@ -1,0 +1,205 @@
+{
+ "id": "emergency-safety-service-2026",
+ "program": "독거노인·장애인 응급안전안심서비스 (보건복지부)",
+ "short_name": "응급안전안심서비스",
+ "region": "전국 (서울은 장애인 가구만)",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 54 % 3] = target",
+ "structure": "viral",
+ "style": "navy",
+ "format_v": 2,
+ "length_variant": "short",
+ "headline": [
+  "혼자 사는 부모님",
+  "수급자만 된다?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "만 65세 이상",
+ "audience_sub": "혼자 사는 어르신 · 소득 무관",
+ "audience_noun": "",
+ "amount": "응급 센서 설치",
+ "amount_short": "센서 설치",
+ "pay_note": "화재·활동감지 센서, 응급호출 버튼",
+ "deadline": null,
+ "deadline_text": "주민센터에 신청",
+ "deadline_sub": "읍면동 행정복지센터",
+ "publish_date": "2026-12-30",
+ "beats": {
+  "hook": [
+   {
+    "say": "혼자 사시는 부모님, 쓰러지시면 누가 알까요?",
+    "cap": "혼자 사는 부모님, 쓰러지면?"
+   },
+   {
+    "say": "집에 응급 센서를 달아 주는 나라 서비스가 있어요.",
+    "cap": "응급안전안심서비스 · 센서 설치"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "수급자만 신청된다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "혼자 사시면 소득 상관없어요",
+    "sub": "실제로 혼자 사는 만 65세 이상 · 소득 기준 없음",
+    "say": "혼자 사시는 만 육십오 세 이상이면 소득은 안 봐요.",
+    "cap": "만 65세 이상 독거 · 소득 무관"
+   }
+  ],
+  "check": [
+   {
+    "main": "실제로 혼자 살면 돼요",
+    "sub": "주민등록상 동거자가 있어도 실제 독거면 가능",
+    "say": "주민등록과 달라도 실제로 혼자 사시면 돼요.",
+    "cap": "주민등록 달라도 실제 독거면 OK"
+   },
+   {
+    "main": "서울은 장애인 가구만",
+    "sub": "정부24 안내: 서울시는 장애인가구에 한해 제공",
+    "say": "다만 서울은 장애인 가구만 해당돼요.",
+    "cap": "※ 서울은 장애인 가구만"
+   }
+  ],
+  "steps": [
+   {
+    "main": "주민센터에 신청",
+    "sub": "본인이나 가족 · 신청서 제출",
+    "say": "가족이 대신 신청해도 돼요.",
+    "cap": "주민센터 · 가족 대신 신청 가능"
+   }
+  ],
+  "cta": [
+   {
+    "say": "부모님 댁 주민센터에 오늘 전화해 보세요.",
+    "cap": "문의 보건복지상담센터 129"
+   }
+  ]
+ },
+ "facts": {
+  "대상(독거노인)": "주민등록상 거주지와 동거자 유무, 소득과 관계없이 실제로 혼자 살고있는 65세이상의 노인",
+  "노인2인가구": "노인(65세이상)2인으로 구성되며, 기초생활수급자, 차상위 또는 기초연금수급자인 가구 중 한 명이 질환을 앓고 있거나 거동이 불편한 경우 또는 모두 75세 이상인 경우",
+  "조손가구": "노인(65세이상)과 손자녀(24세이하)로만 구성된 가구 (독거노인·노인2인가구 기준과 동일)",
+  "장애인": "장애인활동지원 수급자이면서 독거 또는 취약가구에 해당하는 장애인 등",
+  "장비": "댁내 장비(화재, 활동감지 센서 및 응급호출 버튼 등)를 설치하여 응급상황 발생 시 신속한 대처",
+  "서울": "서울시는 장애인가구에 한하여 서비스 제공",
+  "신청": "읍면동 행정복지센터, 응급안전안심서비스 수행기관(지역센터)로 신청. 본인 또는 가족이 방문 또는 전화로 신청 가능. 서류: 응급안전안심서비스 신청서",
+  "문의": "보건복지상담센터 129"
+ },
+ "evidence": [
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "주민등록상 거주지와 동거자 유무, 소득과 관계없이 실제로 혼자 살고있는 65세이상의 노인",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "노인2인가구 : 노인(65세이상)2인으로 구성되며, 기초생활수급자, 차상위 또는 기초연금수급자인 가구 중",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "모두 75세 이상인 경우",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "조손가구 : 노인(65세이상)과 손자녀(24세이하)로만 구성된 가구 중",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "댁내 장비(화재, 활동감지 센서 및 응급호출 버튼 등)를 설치하여 응급상황 발생 시 신속한 대처",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "※ 단, 서울시는 장애인가구에 한하여 서비스 제공",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "방문 신청 : 읍면동 행정복지센터,응급안전안심서비스 수행기관(지역센터)로 신청",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+   "quote": "응급안전안심서비스 신청서\n문의처 보건복지상담센터 / 연락처 129",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/1.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1480948&tag=&nPage=1",
+   "quote": "독거노인은 소득 기준을 폐지하고 누구나 신청이 가능하도록 지침을 개정하였다.",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/2.txt"
+  },
+  {
+   "url": "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1480948&tag=&nPage=1",
+   "quote": "신청은 가까운 읍·면·동 행정복지센터나 노인복지관 등에 본인 또는 가족이 방문 또는 전화로 할 수 있다.",
+   "snapshot": "radar/evidence/emergency-safety-service-2026/2.txt"
+  }
+ ],
+ "source": "정부24 응급안전안심서비스 (보건복지부)",
+ "source_urls": [
+  "https://www.gov.kr/portal/service/serviceInfo/WII000000320",
+  "https://www.mohw.go.kr/board.es?mid=a10503010100&bid=0027&act=view&list_no=1480948&tag=&nPage=1"
+ ],
+ "verified": {
+  "at": "2026-12-29",
+  "official_page_opened": true,
+  "notes": "12/29 18:50 KST Chrome으로 정부24 '독거노인·장애인 응급안전안심서비스'(소관 보건복지부 노인정책과, 최종수정 2026.09.16) 선정기준·지원대상·절차 확인, 복지로 상세(기준연도 2026, 지원주기 수시, 현물지급)도 열어 대상 동일 확인. 독거노인 소득기준 폐지는 보건복지부 보도자료(2024-04-04)와 정부24 '소득과 관계없이' 문구가 일치. 무료/본인부담 여부는 공식 문구가 없어 화면·자막에 쓰지 않음. 서울시는 장애인가구만 제공(정부24 문구). 2027 변경 검색: 확정된 변경 없음."
+ },
+ "tags": [
+  "응급안전안심서비스",
+  "독거노인",
+  "혼자사는부모님",
+  "어르신",
+  "주민센터",
+  "복지"
+ ],
+ "hashtags": [
+  "#응급안전안심서비스",
+  "#독거노인",
+  "#혼자사는부모님",
+  "#어르신",
+  "#정부지원"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "혼자 사는 65세 이상 부모님, 신청 안 하면 응급 센서 못 달아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "65세 이상 혼자 사는 부모님 응급 센서, 소득 안 봐요 (서울 제외)"
+  },
+  {
+   "pattern": "question",
+   "title": "혼자 사는 65세 이상 부모님, 응급 센서 신청하셨어요? (소득 무관·서울 제외)"
+  },
+  {
+   "pattern": "countdown",
+   "title": "수시 신청, 혼자 사는 65세 이상 응급안전 센서 (주민센터)"
+  },
+  {
+   "pattern": "check",
+   "title": "혼자 사는 65세 이상이면 나와요, 화재·응급 센서 (소득 무관)"
+  },
+  {
+   "pattern": "warning",
+   "title": "혼자 사는 부모님 그냥 두지 마세요, 65세 이상 응급 센서 (소득 무관)"
+  }
+ ],
+ "title": "65세 이상 혼자 사는 부모님 응급 센서, 소득 안 봐요 (서울 제외)",
+ "title_pattern": "surprise",
+ "hook_line": "혼자 사는 부모님 센서",
+ "pill": "보건복지부 · 응급안전안심서비스",
+ "intro_s": 1.2,
+ "thumb_sub": "화재·활동 감지 · 응급호출",
+ "review": {
+  "at": "2026-12-29",
+  "checker": "1 agent (fact+viewer)",
+  "result": "FAIL 5 -> fixed: phone claim dropped (family may apply, press 2024), '1장' and '수시' removed, title adds 서울 제외, no 무료 wording; viewer hook 4 / clarity 3 / action 4"
+ }
+}
