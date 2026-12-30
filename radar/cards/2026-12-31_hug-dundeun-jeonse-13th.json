@@ -1,0 +1,222 @@
+{
+ "id": "hug-dundeun-jeonse-13th",
+ "program": "든든전세주택 제13차 입주자 모집 (국토교통부·주택도시보증공사)",
+ "short_name": "든든전세주택",
+ "region": "서울·경기·인천·부산",
+ "hook": "deadline",
+ "hook_note": "hooks_rotation[hook_next 55 % 3] = deadline (deadline 2027-01-08)",
+ "structure": "viral",
+ "style": "ember",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "집 없는 우리 가족",
+  "소득 많으면 안 된다?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "무주택 가구",
+ "audience_sub": "세대원 모두 무주택",
+ "audience_noun": "",
+ "amount": "시세 90% 전세",
+ "amount_short": "시세 90%",
+ "pay_note": "전세보증금이 주변 시세의 90% 수준 · 최대 8년 거주",
+ "deadline": "2027-01-08",
+ "deadline_text": "1월 8일 마감",
+ "deadline_sub": "안심전세포털 공고 확인",
+ "check_title": "이런 분이 신청해요",
+ "publish_date": "2026-12-31",
+ "beats": {
+  "hook": [
+   {
+    "say": "소득이 많으면 공공 전세는 못 들어간다고요?",
+    "cap": "소득 많으면 공공 전세 못 간다?"
+   },
+   {
+    "say": "당첨되면 시세 구십 퍼센트 수준 전세에 최대 팔 년 살아요.",
+    "cap": "당첨되면 시세 90% 전세 · 최대 8년"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "소득 낮아야 신청된다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "나이·소득·자산 안 봐요",
+    "sub": "세대구성원 모두 무주택이면 신청 가능",
+    "say": "세대원 모두 집이 없으면 나이도 소득도 안 봐요.",
+    "cap": "세대원 모두 무주택 · 소득 무관"
+   }
+  ],
+  "check": [
+   {
+    "main": "다세대·오피스텔이 대부분",
+    "sub": "다세대 450 · 오피스텔 395 · 아파트 35 · 연립 20",
+    "say": "집은 대부분 다세대나 오피스텔이에요.",
+    "cap": "다세대·오피스텔이 대부분"
+   },
+   {
+    "main": "서울·경기·인천·부산",
+    "sub": "900가구 · 서울 446 · 인천 311 · 경기 142 · 부산 1",
+    "say": "집은 거의 수도권이고, 부산은 한 가구예요.",
+    "cap": "900가구 · 대부분 수도권 · 부산 1"
+   },
+   {
+    "main": "추첨으로 뽑아요",
+    "sub": "최종 당첨자 발표 2027년 3월 24일",
+    "say": "추첨으로 뽑고, 삼월 이십사 일에 발표 예정이에요.",
+    "cap": "추첨 선정 · 3월 24일 발표 예정"
+   }
+  ],
+  "steps": [
+   {
+    "main": "1월 8일 마감",
+    "sub": "12월 30일부터 신청 접수",
+    "say": "신청은 내년 일월 팔 일까지예요.",
+    "cap": "2027년 1월 8일까지 신청"
+   },
+   {
+    "main": "안심전세포털 공고 확인",
+    "sub": "제13차 입주자 모집 공고 · 주택별 위치·보증금",
+    "say": "안심전세포털 공고에서 집과 보증금을 먼저 보세요.",
+    "cap": "안심전세포털 제13차 공고"
+   }
+  ],
+  "cta": [
+   {
+    "say": "집 없는 가족이라면 오늘 공고부터 확인하세요.",
+    "cap": "문의 051-955-5831"
+   }
+  ]
+ },
+ "hook_beats": {
+  "deadline": [
+   {
+    "say": "마감 팔 일 전, 소득 많으면 공공 전세 못 간다고요?",
+    "cap": "D-8 · 소득 많으면 못 간다?",
+    "expect": [
+     "8"
+    ]
+   },
+   {
+    "say": "당첨되면 시세 구십 퍼센트 수준 전세에 최대 팔 년 살아요.",
+    "cap": "당첨되면 시세 90% 전세 · 최대 8년"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "세대구성원 모두가 무주택이면 나이·소득·자산에 관계없이 신청",
+  "주택": "서울·경기·인천·부산 든든전세주택 900가구 (서울 446, 경기 142, 인천 311, 부산 1)",
+  "유형": "아파트 35가구, 오피스텔 395가구, 다세대주택 450가구, 연립주택 20가구",
+  "보증금": "전세보증금이 주변 시세의 90% 수준",
+  "거주": "추첨으로 당첨되면 최대 8년간 거주",
+  "신청": "2026년 12월 30일부터 2027년 1월 8일까지. 주택별 위치와 전세보증금, 신청 방법은 안심전세포털(khug.or.kr/jeonse) 제13차 입주자 모집 공고에서 확인",
+  "발표": "2027년 3월 24일 최종 당첨자 발표 예정",
+  "문의": "주택도시보증공사 든든전세기획처(051-955-5831)"
+ },
+ "evidence": [
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "무주택 가구는 30일부터 서울·경기·인천·부산에서 전세보증금이 주변 시세의 90% 수준인 든든전세주택 900가구에 입주 신청을 할 수 있다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "국토교통부와 주택도시보증공사는 세대구성원 모두가 무주택이면 나이·소득·자산에 관계없이 신청할 수 있다고 30일 밝혔다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "신청은 30일부터 내년 1월 8일까지 받으며, 주택별 위치와 전세보증금, 신청 방법은 안심전세포털(khug.or.kr/jeonse)의 제13차 입주자 모집 공고에서 확인할 수 있다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "주택도시보증공사는 무주택 여부 등 입주 자격을 확인해 내년 3월 24일 최종 당첨자를 발표할 예정이며, 추첨으로 당첨되면 최대 8년간 거주할 수 있다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "지역별 물량은 ▲서울 446가구 ▲경기 142가구 ▲인천 311가구 ▲부산 1가구로 대부분 수도권에 있다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "주택 유형별로는 ▲아파트 35가구 ▲오피스텔 395가구 ▲다세대주택 450가구 ▲연립주택 20가구다.",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "주택도시보증공사 든든전세기획처(051-955-5831)",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  },
+  {
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148979033",
+   "quote": "2026.12.30 국토교통부",
+   "snapshot": "radar/evidence/hug-dundeun-jeonse-13th/1.txt"
+  }
+ ],
+ "source": "국토교통부 보도 (2026.12.30)",
+ "source_urls": [
+  "https://www.korea.kr/news/policyNewsView.do?newsId=148979033"
+ ],
+ "verified": {
+  "at": "2026-12-30",
+  "official_page_opened": true,
+  "notes": "12/30 19:00 KST Chrome으로 대한민국 정책브리핑 국토교통부 보도자료 '시세 90%에 최대 8년 거주…든든전세주택 900가구 입주자 모집'(2026.12.30) 원문 확인: 세대원 모두 무주택이면 나이·소득·자산 무관, 시세 90% 수준 전세, 900가구(서울 446·경기 142·인천 311·부산 1), 신청 12/30~2027-01-08, 추첨·최대 8년, 3/24 발표, 공고는 안심전세포털 제13차. 안심전세포털 공고 상세(접수 시각·온라인 여부)는 이번 실행에서 열지 못해 화면에 시각·방법을 쓰지 않음(공고 확인으로 안내). 이전 카드에 없는 새 사업(장기안심주택·전세사기 최소보장제와 다름). 마감 1/8은 게시일(12/31)+8일."
+ },
+ "tags": [
+  "든든전세주택",
+  "무주택",
+  "공공전세",
+  "전세",
+  "주택도시보증공사",
+  "안심전세포털"
+ ],
+ "hashtags": [
+  "#든든전세주택",
+  "#무주택",
+  "#공공전세",
+  "#전세",
+  "#공공임대"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "무주택 가구 시세 90% 전세, 1/8 지나면 이번 모집 끝나요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "무주택이면 소득 안 봐요, 시세 90% 전세 최대 8년 (1/8 마감)"
+  },
+  {
+   "pattern": "question",
+   "title": "무주택 가구, 시세 90% 전세 신청하셨어요? (소득 무관·1/8 마감)"
+  },
+  {
+   "pattern": "countdown",
+   "title": "무주택 가구 시세 90% 전세 최대 8년, 1/8 마감 (소득 무관)"
+  },
+  {
+   "pattern": "check",
+   "title": "세대원 모두 무주택이면 나와요, 시세 90% 전세 (1/8 마감)"
+  },
+  {
+   "pattern": "warning",
+   "title": "전셋집 그냥 구하지 마세요, 무주택이면 시세 90% (1/8 마감)"
+  }
+ ],
+ "title": "무주택 가구 시세 90% 전세 최대 8년, 1/8 마감 (소득 무관)",
+ "title_pattern": "countdown",
+ "hook_line": "시세 90% 전세 8년",
+ "pill": "국토교통부 · 든든전세주택",
+ "intro_s": 1.2,
+ "thumb_sub": "최대 8년 거주 · 추첨",
+ "review": {
+  "at": "2026-12-30",
+  "checker": "1 agent (fact+viewer)",
+  "result": "FAIL 3 -> fixed: 부산 1가구 shown, hook says 공공 전세, '당첨되면' added; optional applied: house types check, 발표 예정, phone in cta, #공공임대"
+ }
+}
