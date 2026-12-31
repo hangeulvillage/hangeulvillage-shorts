@@ -1,0 +1,217 @@
+{
+ "id": "youth-first-pension-premium-2027",
+ "program": "청년 생애 첫 연금보험료 지원 (국민연금공단)",
+ "short_name": "생애 첫 연금보험료",
+ "region": "전국",
+ "hook": "check",
+ "hook_note": "hooks_rotation[hook_next 56 % 3] = check",
+ "structure": "viral",
+ "style": "ember",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "2009년생 있는 집",
+  "부모는 신청 못 한다?"
+ ],
+ "headline_type": "question",
+ "myth_title": "이거 오해예요",
+ "audience": "2009년생 청년",
+ "audience_sub": "2027년에 18세",
+ "audience_noun": "",
+ "amount": "보험료 1개월분",
+ "amount_short": "보험료 1개월분",
+ "pay_note": "국민연금 첫 보험료 1개월분을 국가가 전액 지원",
+ "deadline": null,
+ "deadline_text": "18세 이후에도 신청 가능",
+ "deadline_sub": "국민연금 1355",
+ "publish_date": "2027-01-01",
+ "beats": {
+  "hook": [
+   {
+    "say": "이천구 년생 국민연금, 부모는 신청 못 한다고요?",
+    "cap": "부모는 신청 못 한다?"
+   },
+   {
+    "say": "오늘 시행, 첫 보험료 한 달 치를 나라가 내줘요.",
+    "cap": "1/1 시행 · 첫 보험료 1개월분 국가가"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "부모는 대신 못 한다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "부모 대리 신청 돼요",
+    "sub": "미성년자 본인도 직접 신청 가능",
+    "say": "부모님이 대신 신청할 수 있고, 자녀 본인도 직접 돼요.",
+    "cap": "부모 대리 신청 · 본인도 가능"
+   }
+  ],
+  "check": [
+   {
+    "main": "2009년생부터",
+    "sub": "2027년 1월 1일 시행 · 18세가 되는 청년",
+    "say": "이천구 년생 청년부터 받을 수 있어요.",
+    "cap": "2009년생부터 · 18세 청년"
+   },
+   {
+    "main": "외국인 · 다른 공적연금 제외",
+    "sub": "국내에 살지 않는 27세 미만 재외국민도 제외",
+    "say": "외국인이나 다른 공적연금 가입자는 빠져요.",
+    "cap": "외국인·타공적연금 가입자 제외"
+   },
+   {
+    "main": "다른 지원과 중복 OK",
+    "sub": "결정 뒤 변심 취소는 안 돼요",
+    "say": "다른 지원을 받고 있어도 함께 받을 수 있어요.",
+    "cap": "다른 지원과 중복 가능"
+   }
+  ],
+  "steps": [
+   {
+    "main": "신청해야 나와요",
+    "sub": "사전신청하면 2027년 생일 달에 지원",
+    "say": "신청해야 받아요. 미리 하면 생일 달에 지원돼요.",
+    "cap": "신청해야 받아요 · 사전신청 시 생일 달"
+   },
+   {
+    "main": "앱 '내 곁에 국민연금'",
+    "sub": "홈페이지·전화·우편·팩스·방문도 가능",
+    "say": "국민연금 앱이나 홈페이지에서 바로 신청하세요.",
+    "cap": "국민연금 앱·홈페이지 신청"
+   }
+  ],
+  "cta": [
+   {
+    "say": "이천구 년생 자녀 있으면 오늘 챙겨 주세요. 궁금한 건 댓글로요.",
+    "cap": "국민연금 고객센터 1355"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "2027. 1. 1. 법 시행 이후 18세가 되는 2009년생 청년부터 지원 신청 대상",
+  "제외": "국내에 거주하지 않는 27세 미만 재외국민, 타공적연금가입자, 외국인은 지원 대상에서 제외",
+  "지원": "생애 첫 연금보험료 1개월분 지원: 18세가 된 때(사전 신청 시) 또는 지원신청일(18세 이후 신청 시) 당시 적용 중인 기준소득월액 하한액에 해당하는 1개월의 연금보험료",
+  "지원 시기": "사전신청자의 경우 2027년 생일이 속한 달",
+  "신청": "홈페이지(모바일 앱), 전화, 우편, 팩스, 방문. 미성년자도 본인 인증을 통해 모바일, 홈페이지에서 직접 신청 가능. 부모(법정대리인)의 대리 신청 가능",
+  "중복": "다른 지원 제도의 지원 여부와 관계 없이 중복하여 지원받을 수 있음. 지원이 결정된 이후에는 신청인의 변심에 따른 취소가 불가",
+  "문의": "국민연금 고객센터 (1355)"
+ },
+ "evidence": [
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "2027. 1. 1. 법 시행 이후 18세가 되는 2009년생 청년부터 지원 신청 대상입니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "국내에 거주하지 않는 27세 미만 재외국민, 타공적연금가입자, 외국인은 지원 대상에서 제외됩니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "18세가 된 때(사전 신청 시) 또는 지원신청일(18세 이후 신청 시) 당시 적용 중인 기준소득월액 하한액에 해당하는 1개월의 연금보험료를 지원합니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "생애 첫 연금보험료 1개월분을 지원하는 제도",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "미성년자도 본인 인증을 통해 모바일, 홈페이지에서 직접 신청할 수 있습니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "다른 지원 제도의 지원 여부와 관계 없이 중복하여 지원받을 수 있습니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+   "quote": "국민연금 고객센터 (1355)",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/1.txt"
+  },
+  {
+   "url": "https://www.npsonair.kr/advantages/4049",
+   "quote": "지원 시기: 사전신청자의 경우 2027년 생일이 속한 달",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/2.txt"
+  },
+  {
+   "url": "https://www.npsonair.kr/advantages/4049",
+   "quote": "2027년 1월 1일부터 시행되는 제도로,",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/2.txt"
+  },
+  {
+   "url": "https://www.npsonair.kr/advantages/4049",
+   "quote": "18세 청년의 첫 국민연금 보험료 1개월분을 국가가 전액 지원하는 제도입니다.",
+   "snapshot": "radar/evidence/youth-first-pension-premium-2027/2.txt"
+  }
+ ],
+ "source": "국민연금공단 생애 첫 연금보험료",
+ "source_urls": [
+  "https://www.nps.or.kr/elctcvlcpt/comm/getOHAC0000M5.do?menuId=MN26000010",
+  "https://www.npsonair.kr/advantages/4049"
+ ],
+ "verified": {
+  "at": "2026-12-31",
+  "official_page_opened": true,
+  "notes": "12/31 18:45 KST Chrome으로 국민연금공단 전자민원 '청년 생애 첫 연금보험료 지원' 상세(신청자격·서비스 상세·유의사항)와 공단 공식 채널 국민연금 온에어(2026-12-14 글: 2027년 1월 1일 시행, 18세 청년(2009년생) 보험료 1개월분 국가 전액 지원, 사전신청자는 2027년 생일 달 지원, 부모 대리신청)를 확인. 금액(원)은 보도마다 다름(SBS 2026-10-01 4만1천원, 서울신문 2026-04-23 약 4만2000원)이고 공식 페이지는 '기준소득월액 하한액 보험료 1개월분'으로만 적어 금액 숫자는 쓰지 않음. 마감: 공식 페이지에 '18세 이후 신청 시' 기준이 있어 18세 이후 신청 가능으로 표시(상시라는 말은 쓰지 않음). 1월 1일 시행이라 게시일 당일 시행. radar/cards에 없는 새 사업."
+ },
+ "tags": [
+  "생애첫연금보험료",
+  "국민연금",
+  "2009년생",
+  "청년",
+  "18세",
+  "지원금"
+ ],
+ "hashtags": [
+  "#국민연금",
+  "#2009년생",
+  "#생애첫연금보험료",
+  "#청년",
+  "#지원금",
+  "#정부지원금"
+ ],
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "2009년생 첫 국민연금 보험료 1개월분, 신청 안 하면 못 받아요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "2009년생 첫 국민연금 보험료 1개월분 나라가 전액, 부모가 대신 신청돼요"
+  },
+  {
+   "pattern": "question",
+   "title": "2009년생 국민연금 보험료 1개월분, 나라가 내주는 거 아세요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "오늘부터 시행, 2009년생 첫 국민연금 보험료 1개월분 지원"
+  },
+  {
+   "pattern": "check",
+   "title": "올해 18세 되는 2009년생이면, 첫 국민연금 1개월분 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "2009년생 국민연금, 그냥 두면 1개월분 지원 놓쳐요 (부모 대리신청)"
+  }
+ ],
+ "title": "2009년생 국민연금 보험료 1개월분, 나라가 내주는 거 아세요?",
+ "title_pattern": "question",
+ "hook_line": "첫 보험료 나라가 내줘요",
+ "pill": "국민연금공단 · 생애 첫 보험료",
+ "intro_s": 1.2,
+ "thumb_sub": "1월 1일 시행 · 신청해야 지원",
+ "review": {
+  "at": "2026-12-31",
+  "checker": "1 agent (fact+viewer)",
+  "result": "facts FAIL 2 (생일 달 needs 사전신청 condition; 취소 불가 overstated) + 2 minor ('오늘부터' read as paid today; title 1개월분 ambiguous) -> all fixed; viewer hook 3 / clarity 4 / action 4"
+ }
+}
