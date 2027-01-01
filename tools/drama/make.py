@@ -41,13 +41,16 @@ def wrap(d, t, f, w):
         n = (cur + ' ' + x).strip()
         if d.textlength(n, font=f) > w and cur: out.append(cur); cur = x
         else: cur = n
-    return out + [cur]
+    out.append(cur)
+    if len(out) == 2:   # two even lines, never one word alone
+        ws = t.split(' '); out = min(([' '.join(ws[:i]), ' '.join(ws[i:])] for i in range(1, len(ws))), key=lambda p: abs(d.textlength(p[0], font=f) - d.textlength(p[1], font=f)) + (0 if p[0][-1] in ',.?!' else 120))
+    return out
 
 
-def caption(b):
+def caption(b, text):
     col = {'narr': (255, 255, 255), 'talk': (255, 255, 255), 'elder': (255, 221, 150)}[b['who']]
     def go(im, d):
-        f = F(60, b['who'] == 'narr'); ls = wrap(d, b['cap'], f, 860); y = 1420 - (len(ls) - 1) * 42
+        f = F(60, b['who'] == 'narr'); ls = wrap(d, text, f, 860); y = 1420 - (len(ls) - 1) * 42
         for i, l in enumerate(ls): d.text((W / 2, y + i * 86), l, font=f, fill=col, anchor='mm', stroke_width=7, stroke_fill=(12, 10, 14))
     return layer(go)
 
@@ -67,7 +70,7 @@ def fact(b):
     def go(im, d):
         big, small = b['fact']; fb = F(78); s = 78
         while d.textlength(big, font=fb) > 820: s -= 2; fb = F(s)
-        fs = F(46); ls = wrap(d, small, fs, 820); h = 190 + 62 * len(ls); y = 330
+        fs = F(46); ls = wrap(d, small, fs, 820); h = 190 + 62 * len(ls); y = b.get('fact_y', 330)
         d.rounded_rectangle([90, y + 10, W - 90, y + h + 10], 40, fill=(0, 0, 0, 90)); d.rounded_rectangle([90, y, W - 90, y + h], 40, fill=(255, 250, 238, 245)); d.rounded_rectangle([90, y, 112, y + h], 11, fill=(214, 74, 46))
         d.text((W / 2, y + 88), big, font=fb, fill=(190, 52, 30), anchor='mm')
         for i, l in enumerate(ls): d.text((W / 2, y + 182 + 62 * i), l, font=fs, fill=(46, 40, 38), anchor='mm')
@@ -109,7 +112,7 @@ def sound(card, tl, dur, out):
         if b.get('fact'): u = np.arange(int(.9 * SR)) / SR; put(fx, (np.sin(2 * np.pi * 784 * u) + .5 * np.sin(2 * np.pi * 1175 * u)) * np.exp(-u * 5.5), b['at'], .05)
     sf.write(f'{out}/vo.wav', vo, SR); sf.write(f'{out}/bed.wav', fx + mus, SR)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/vo.wav', '-i', f'{out}/bed.wav', '-filter_complex',
-                    '[0]aecho=0.9:0.5:23|41:0.10|0.06[v];[v]asplit[a][k];[1][k]sidechaincompress=threshold=0.03:ratio=2.5:attack=80:release=900[d];[a][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[o]', '-map', '[o]', f'{out}/mix.wav'], check=True)
+                    '[0]aecho=0.9:0.5:23|41:0.10|0.06[v];[v]asplit[a][k];[1]volume=0.42[b];[b][k]sidechaincompress=threshold=0.03:ratio=2.5:attack=80:release=900[d];[a][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1:LRA=11,aresample=48000[o]', '-map', '[o]', f'{out}/mix.wav'], check=True)
 
 
 def main():
@@ -120,9 +123,9 @@ def main():
     for k, s in enumerate(S): s['t0'] = 0 if k == 0 else min(b['at'] for b in B if b['scene'] == k) - s.get('early', .25)
     for k, s in enumerate(S): s['t1'] = S[k + 1]['t0'] if k + 1 < len(S) else dur
     sound(card, tl, dur, out)
-    art = [cv2.imread(os.path.join(ROOT, s['art'])) for s in S]; caps = {i: caption(b) for i, b in enumerate(B) if b.get('cap')}; facts = {i: fact(b) for i, b in enumerate(B) if b.get('fact')}
+    art = [cv2.imread(os.path.join(ROOT, s['art'])) for s in S]; caps = {i: [(caption(b, x), len(x)) for x in b['cap'].split(' | ')] for i, b in enumerate(B) if b.get('cap')}; facts = {i: fact(b) for i, b in enumerate(B) if b.get('fact')}
     tb, ts = title(card, True), title(card, False); rng = np.random.default_rng(3); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    vig = (1 - .42 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / H - .5) ** 2 * 1.5), 0, 1))[..., None]; grain = [rng.normal(0, 3.2, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
+    vig = (1 - .42 * np.clip(((xx / W - .5) ** 2 * 1.6 + (yy / H - .5) ** 2 * 1.5), 0, 1))[..., None]; grain = [rng.normal(0, 2.0, (H // 2, W // 2)).astype(np.float32) for _ in range(6)]
     streaks = [(rng.random() * W, rng.random() * H, .7 + rng.random() * .6) for _ in range(70)]; motes = [(rng.random() * W, rng.random() * H, rng.random() * 6, 2 + rng.random() * 4) for _ in range(38)]
     def shot(k, t):
         s = S[k]; A = art[k]; ah, aw = A.shape[:2]; seg = [b for b in B if b['scene'] == k and b.get('cam')]; cams, a, z = s['cam'], s['t0'], s['t1']
@@ -154,7 +157,7 @@ def main():
         if dy: c, al = np.roll(c, dy, 0), np.roll(al, dy, 0).reshape(H, W, 1)
         return im * (1 - al * a) + c * al * a
     N = int(dur * FPS); marks = {min(N - 1, int((b['at'] + min(1, (b['end'] - b['at']) * .6)) * FPS)) for b in B} | {0}; shots = []; T_END = S[1]['t0'] - .1
-    ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '9000k', '-bufsize', '12000k',
+    ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '5200k', '-bufsize', '8000k',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], stdin=subprocess.PIPE)
     for f in range(N):
         t = f / FPS; k = max(i for i, s in enumerate(S) if t >= s['t0']); im = shot(k, t); q = (t - S[k]['t0']) / S[k].get('fade', .35)
@@ -164,8 +167,12 @@ def main():
         for i, b in enumerate(B):
             e = b['end'] + min(.35, b.get('gap', .35))
             if i in facts and b['at'] - .1 <= t < b.get('fact_end', e): u = (t - b['at'] + .1) / .3; im = over(im, facts[i], ease(u), int(-50 * (1 - ease(u))))
-            if i in caps and b['at'] - .08 <= t < e: im = over(im, caps[i], ease((t - b['at'] + .08) / .16))
-        if t < .25: im *= .55 + .45 * t / .25
+            if i in caps and b['at'] - .08 <= t < e:
+                a = b['at']; tot = sum(n for _, n in caps[i])
+                for j, (l, n) in enumerate(caps[i]):
+                    z = a + (b['end'] - b['at']) * n / tot
+                    if a - .08 <= t and (t < z - .08 or j == len(caps[i]) - 1): im = over(im, l, ease((t - a + .08) / .16)); break
+                    a = z
         if t > dur - .5: im *= max(0, (dur - t) / .5)
         u8 = np.clip(im, 0, 255).astype(np.uint8); ff.stdin.write(u8.tobytes())
         if f in marks: shots.append(cv2.resize(u8, (270, 480), interpolation=cv2.INTER_AREA))
