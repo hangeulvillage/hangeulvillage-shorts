@@ -1,0 +1,38 @@
+# 은빛이야기: top up candidate clips from the Pixabay API (owner 2027-01-01). Needs the repository secret PIXABAY_API_KEY.
+name: silver-restock
+on:
+  schedule:
+    - cron: '23 3 * * *'   # 12:23 KST, before the 15:17 daily run
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['silver/stock/request.json']   # {"count": 1, "theme": "pet"}
+permissions:
+  contents: write
+concurrency: silver-restock
+jobs:
+  restock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - name: Fetch candidates
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            python3 silver/restock.py --count "$(jq -r '.count // 1 | tonumber' silver/stock/request.json)" --theme "$(jq -r '.theme // ""' silver/stock/request.json)"
+          else
+            python3 silver/restock.py
+          fi
+      - name: Save
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add silver/stock
+          git diff --cached --quiet && exit 0
+          git commit -qm 'silver: new candidate clips from Pixabay'
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
