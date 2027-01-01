@@ -47,7 +47,11 @@ youtube.com/channel_switcher does NOT change the channel Studio uses (Studio kee
 
 ### 2c. TikTok
 - Chrome's TikTok = 지원금 레이더. Check https://www.tiktok.com/profile redirects to /@jiwongeumradar. Never read or post HV TikTok in Chrome.
-- HV TikTok = built-in browser, account killpoint35 (check https://www.tiktok.com/profile there). HV TikTok uploads are done by the user from his phone.
+- HV TikTok = built-in browser, account killpoint35 (check https://www.tiktok.com/profile there). HV TikTok uploads: see the next item.
+- **HV TikTok is posted automatically since 2027-01-01** (owner connected killpoint35 to Windsor and asked for the phone uploads to be automated). The scheduled task "한글빌리지 틱톡 자동 업로드" (20:11 KST) posts the phone kit video of that day, one a day, through Windsor (tiktok_organic), with TikTok's AI label on. No other task may post to TikTok, and no browser upload.
+  - HV daily step 6 still makes the kit exactly as before (asset, kits/<D>, phone_kits/<D>): it is the input of that task. The mp4 must be pushed to videos/ (step 4), because TikTok fetches it from the public GitHub address. This replaces step 6d and "posted by the user from his phone" in the daily prompt: do NOT ask the owner to post; write one line instead: "틱톡: 내일 저녁 8시쯤 자동으로 올라가요." If the push failed, say that TikTok will be skipped and send the mp4 as before.
+  - kits/<D>.auto = {status: "posting" | "posted" | "failed" | "skipped", at, note}. Never post a kit that already has auto.
+- 지원금 레이더 TikTok is NOT connected and stays as it was.
 - Never log in or out anywhere. A login page = skip that platform and say so.
 
 ### 2d. Tistory
