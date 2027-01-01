@@ -43,7 +43,8 @@ youtube.com/channel_switcher does NOT change the channel Studio uses (Studio kee
 - Profile switch: avatar (top right, ≈1526,24) → pick the page profile ("지원금 레이더" or "Hangeul Village"); verify the avatar menu shows it as current.
 - HV check: www.facebook.com/hangeulvillage/reels/ shows the "릴스 만들기" button only when Facebook acts as Hangeul Village.
 - business.facebook.com: choose the page in the top-left asset switcher; set it back to Hangeul Village before leaving.
-- If the reactions dialog shows "요청"/"친구 추가" instead of "초대", Facebook is acting as the personal profile: click nothing, stop, tell the user.
+- **Page follow invites are paused since 2027-01-01** (config.fb_invite_control.enabled = false): skip the invite step, open no reactions list, and do not report it daily. Checked that day while acting as Hangeul Village: the "좋아요: N명" list on the timeline offers only "요청"/"팔로잉", and 크리에이터 대시보드 → 모든 도구 has no invite tool. The profile switch is NOT the cause, so do not ask the owner to switch. Never press "요청".
+- In the reel viewer (facebook.com/reel/…) the number under the thumb is part of the like button: clicking it likes the reel. Never click it.
 
 ### 2c. TikTok
 - Chrome's TikTok = 지원금 레이더. Check https://www.tiktok.com/profile redirects to /@jiwongeumradar. Never read or post HV TikTok in Chrome.
