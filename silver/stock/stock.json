@@ -49,5 +49,11 @@
    "status": "pending",
    "senior_tag": true
   }
- ]
+ ],
+ "supply": {
+  "grandchild": {
+   "left": 0,
+   "portrait": 0
+  }
+ }
 }
