@@ -18,6 +18,8 @@ QUERIES = {
     'daily': ['elderly woman cooking', 'senior gardening', 'grandmother'],
     'couple': ['elderly couple', 'senior couple', 'old couple walking'],
 }
+SENIOR = ('grandm', 'grandp', 'grandf', 'elder', 'senior', 'old-man', 'old man', 'old-woman', 'old woman', 'old-couple', 'old couple', 'pension', 'retire')
+NO_SENIOR_NEEDED = ('pet', 'mother')   # elsewhere a clip without a senior tag is skipped
 MIN_PER_THEME, MAX_PENDING = 3, 8
 MIN_S, MAX_S, KEEP_S = 12, 90, 30
 
@@ -36,6 +38,10 @@ def best_file(hit):
     """Smallest file that still fills 1080x1920 after the centre crop, or None."""
     ok = [v for v in hit['videos'].values() if v.get('url') and v['height'] and min(v['width'] / 1080, v['height'] / 1920) >= 0.66]
     return min(ok, key=lambda v: v['width'] * v['height']) if ok else None
+
+
+def senior(hit):
+    return any(w in hit['tags'].lower() for w in SENIOR)
 
 
 def fetch(hit, v, theme):
@@ -59,7 +65,7 @@ def fetch(hit, v, theme):
     finally:
         raw.unlink(missing_ok=True)
     return dict(id=pid, theme=theme, len=min(hit['duration'], KEEP_S), tags=hit['tags'], author=hit['user'], page=hit['pageURL'],
-                portrait=v['height'] > v['width'], source='pixabay', status='pending')
+                portrait=v['height'] > v['width'], source='pixabay', status='pending', senior_tag=senior(hit))
 
 
 def main():
@@ -86,9 +92,10 @@ def main():
         for q in QUERIES[theme]:
             for h in api(q, key):
                 v = best_file(h)
-                if v and MIN_S <= h['duration'] <= MAX_S and f"px{h['id']}" not in seen and not h.get('isAiGenerated'):
+                if v and MIN_S <= h['duration'] <= MAX_S and f"px{h['id']}" not in seen and not h.get('isAiGenerated') \
+                        and (senior(h) or theme in NO_SENIOR_NEEDED):
                     pool.setdefault(h['id'], (h, v))
-        ranked = sorted(pool.values(), key=lambda x: (x[1]['height'] <= x[1]['width'], -x[0]['likes']))
+        ranked = sorted(pool.values(), key=lambda x: (not senior(x[0]), x[1]['height'] <= x[1]['width'], -x[0]['likes']))
         print(f'{theme}: {len(ranked)} candidates, {sum(x[1]["height"] > x[1]["width"] for x in ranked)} portrait')
         for h, v in ranked[:need + 3]:
             if not need:
