@@ -153,7 +153,12 @@ def lines_in_one_take(lines, tone, tries=4):
     (2027-01-01, owner: lines made one by one jumped 225 -> 310 Hz in a quiet letter, and a dialogue sounded chopped.)
     tone: a key of tools/voices/tones.json, or 'sohee'. -> (clips at SR, score 0-1, what the ear model heard)."""
     import json, librosa, soundfile as sf
-    sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'radar')); from make import hangulize, lcs_ratio
+    # load radar/make.py under its own name: tools/worlds/make.py may already be the module called 'make' (2027-01-01 ImportError)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('radar_make', os.path.join(os.path.dirname(HERE), 'radar', 'make.py'))
+    rm = sys.modules.get('radar_make') or importlib.util.module_from_spec(spec)
+    if 'radar_make' not in sys.modules: sys.modules['radar_make'] = rm; spec.loader.exec_module(rm)
+    hangulize, lcs_ratio = rm.hangulize, rm.lcs_ratio
     from faster_whisper import WhisperModel
     key = 'tone-' + tone; m = _model('custom' if tone == 'sohee' else 'base')
     t = None if tone == 'sohee' else json.load(open(TONES, encoding='utf-8'))[tone]
