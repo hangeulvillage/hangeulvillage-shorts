@@ -254,6 +254,19 @@ If Tistory is logged out or it is past 20:50 KST, leave them for the next day an
 set to 비공개, never deleted without the owner's yes.
 AdSense: ask for a new review around 2027-01-29, only when the list is done. The owner presses the button.
 
+## Naver paste kit: two picks a week (since 2027-01-01, owner: "그렇게 해줘")
+**This section wins over step 5e, 7e, 8 and the roundup step 3 wherever they say a Naver kit is made for every video.** Naver has no
+official way to post by program, so the owner pastes by hand; he gets **two posts a week, not one a day**.
+- **Tuesday and Friday (KST) runs only:** choose ONE program. On every other day make no Naver kit, send no Naver alert and say nothing about it.
+- Choose from our programs whose Tistory post is public and which are open now (deadline at least 3 days away, or 상시), never one that already
+  has `pick: true`. Prefer, in this order: a deadline within 14 days, then the most YouTube views, then the widest audience. No roundups, no TOP 5.
+- Build it fresh that day with `run.py blog` (naver variant; qa.pass), read it in full, and check that the year and the amounts are still right
+  (2026 amounts are not posted in 2027 when the 2027 amount is out). Write kits/<publish_date>_<slug> as in 5e plus `pick: true` and
+  `picked_at: <ISO time>`. If the doc exists with done false, replace it against its version; never touch one with done true.
+- The page shows only `pick: true`. The 35 older unpicked kits are left as they are: never count them as waiting, never ask the owner to post them.
+- If the previous pick is still not done, still offer the new one, but do not nag. The push alert on those two days: "네이버에 올릴 글을 골라 뒀어요: <title>".
+- If nothing fits, pick nothing and say so in one line.
+
 ## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
 **Since 2026-12-25: once a week (Tuesday 10:41), owner approved** ("제안한거 그대로 실행해줘") after the long-form mains got
 3–12 views while the recut preview shorts got 495–1,000. Keep making the recut previews; they carry the views.

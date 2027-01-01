@@ -76,7 +76,7 @@ Belongs to 지원금 레이더 only; no switch needed. Never change its settings
 ## 4. Database (Shorts Studio artifact)
 - ArtifactData with url https://claude.ai/artifact/3Bc5bsm1xEq1EDkFwGFba6. Pin every write to the version you read (if_version); on version_mismatch re-read and redo.
 - HV tasks use HV collections (config/main, shorts, requests, replies, snapshots, post_queue, phone_kits, benchmarks, fb_invites, lessons, runs). Radar tasks use radar_* only (radar_config, radar_videos, radar_topics, radar_replies, radar_snapshots, radar_lessons, radar_runs).
-- Other pages: TikTok phone kit https://claude.ai/artifact/VRbfdQYCRusnVCyJg54kvx (collection kits), HV video handoff https://claude.ai/artifact/8LMvKRRd7hp3679c11eo9K (assets), Naver paste kit https://claude.ai/artifact/UhV5VQZSANUvcAXb2w4vSg (collection kits).
+- Other pages: TikTok phone kit https://claude.ai/artifact/VRbfdQYCRusnVCyJg54kvx (collection kits), HV video handoff https://claude.ai/artifact/8LMvKRRd7hp3679c11eo9K (assets), Naver paste kit https://claude.ai/artifact/UhV5VQZSANUvcAXb2w4vSg (collection kits); since 2027-01-01 only docs with pick:true count, two a week, see radar/README "Naver paste kit").
 
 ## 5. Lessons loop ("when something goes wrong, fix the manual, not the chat")
 Lessons live in the database so they work at once, even when git push is refused:
