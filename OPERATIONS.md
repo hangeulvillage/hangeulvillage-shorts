@@ -193,3 +193,10 @@ Main gate is "계속 시청함": HV 32 % now → 50 % → 70 %. A look under 40 
 work per video: at most one a week, made in a live session or the Monday loop, not in the daily runs. About 5 AI pictures (~55 won each, the
 owner's prepaid Gemini credit; the first picture goes in as `files` for the next ones so the people stay the same). Crop the white frame Gemini adds.
 The title asks a question, the middle answers it, the facts come after the answer. Label it "재구성한 이야기 · AI 그림과 음성".
+**Acted voices (owner 2027-01-01: the Qwen voices still "sound like AI"; he wants people talking).** Stories, dialogues and letters use Gemini TTS
+(Zapier, Google AI Studio, action `generate_audio`, model `gemini-3.8-flash-tts`, connection as for the pictures). Cast so far: `Vindemiatrix` = woman ~42
+(daughter, letters), `Algenib` = father ~76; Umbriel failed as the father. Write the line as people say it: unfinished sentences, 아/어/에이, "…",
+`<heavy breath>`, `<sigh>`, `<long pause>` between lines; one call per speaker per scene, then cut at the pauses. 3.8 reads the text word for word, so never put
+stage directions in it. Check: Whisper for the words, then `audio_understanding` (gemini-3.5-flash-lite) as a strict casting director; recast under 9.
+Download the wav through Chrome, stage it, put the cut clips in the card as `take` (tools/drama) or as line{i}.wav + .txt (silver).
+It costs prepaid credit: live sessions only until the owner approves it for the daily runs.

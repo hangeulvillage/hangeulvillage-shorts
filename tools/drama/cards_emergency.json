@@ -5,7 +5,7 @@
   "안 받은 이유"
  ],
  "foot": "출처: 보건복지부 · 정부24 | 재구성한 이야기 · AI 그림과 음성",
- "lead": 0.7,
+ "lead": 0.5,
  "tail": 1.3,
  "scenes": [
   {
@@ -103,35 +103,31 @@
  "beats": [
   {
    "scene": 0,
-   "voice": "daughter",
    "who": "narr",
-   "say": "아버지가, 전화를 안 받으셨어요. 벌써 세 번째였어요.",
-   "cap": "아버지가 전화를 안 받으셨어요. | 벌써 세 번째였어요.",
-   "gap": 0.45
+   "take": "tools/drama/voice/emergency_N1.wav",
+   "cap": "아버지가… 전화를 안 받으시는 거예요. | 세 번을 했는데.",
+   "gap": 0.5
   },
   {
    "scene": 1,
-   "voice": "daughter",
    "who": "narr",
-   "say": "택시 안에서, 별생각이 다 들더라고요.",
-   "cap": "택시 안에서, 별생각이 다 들더라고요.",
+   "take": "tools/drama/voice/emergency_N2.wav",
+   "cap": "택시 타고 가는데… | 아, 별생각이 다 들더라고요.",
    "gap": 0.7
   },
   {
    "scene": 2,
-   "voice": "daughter",
    "who": "talk",
-   "say": "아버지! 괜찮으세요?",
-   "cap": "아버지! 괜찮으세요?",
-   "gap": 0.55
+   "take": "tools/drama/voice/emergency_D1.wav",
+   "cap": "아버지! | 하… 괜찮으세요?",
+   "gap": 0.12
   },
   {
    "scene": 2,
-   "voice": "elder",
    "who": "elder",
-   "say": "왜, 무슨 일이냐. 전화기를, 부엌에 두고 잤나 보다.",
-   "cap": "왜, 무슨 일이냐. | 전화기를 부엌에 두고 잤나 보다.",
-   "gap": 0.8,
+   "take": "tools/drama/voice/emergency_E1.wav",
+   "cap": "어? 니가 이 시간에 웬일이냐.",
+   "gap": 0.2,
    "cam": [
     [
      0.2,
@@ -146,20 +142,56 @@
    ]
   },
   {
-   "scene": 3,
-   "voice": "daughter",
+   "scene": 2,
    "who": "talk",
-   "say": "아버지, 집에 응급 센서 하나 달아요.",
-   "cap": "아버지, 집에 응급 센서 하나 달아요.",
-   "gap": 0.45
+   "take": "tools/drama/voice/emergency_D2.wav",
+   "cap": "아니, 전화를 왜 안 받으세요…",
+   "gap": 0.15,
+   "cam": [
+    [
+     0.86,
+     0.4,
+     1.2
+    ],
+    [
+     0.85,
+     0.36,
+     1.36
+    ]
+   ]
+  },
+  {
+   "scene": 2,
+   "who": "elder",
+   "take": "tools/drama/voice/emergency_E2.wav",
+   "cap": "전화? | 아… 부엌에 뒀나 보다.",
+   "gap": 0.8,
+   "cam": [
+    [
+     0.2,
+     0.5,
+     1.2
+    ],
+    [
+     0.2,
+     0.46,
+     1.36
+    ]
+   ]
   },
   {
    "scene": 3,
-   "voice": "elder",
+   "who": "talk",
+   "take": "tools/drama/voice/emergency_D3.wav",
+   "cap": "아버지, 집에 응급 센서 하나 달아요, 우리.",
+   "gap": 0.3
+  },
+  {
+   "scene": 3,
    "who": "elder",
-   "say": "그거, 형편 어려운 사람만 되는 거 아니냐?",
-   "cap": "그거, 형편 어려운 사람만 되는 거 아니냐?",
-   "gap": 0.4,
+   "take": "tools/drama/voice/emergency_E3.wav",
+   "cap": "에이, 그런 건 형편 어려운 사람들이나 | 해 주는 거 아니냐.",
+   "gap": 0.2,
    "cam": [
     [
      0.3,
@@ -175,11 +207,10 @@
   },
   {
    "scene": 3,
-   "voice": "daughter",
    "who": "talk",
-   "say": "아니에요. 혼자 사시는 예순다섯 살 이상이면, 소득은 안 봐요.",
-   "cap": "아니에요. 혼자 사시는 65세 이상이면, | 소득은 안 봐요.",
-   "gap": 0.45,
+   "take": "tools/drama/voice/emergency_D4.wav",
+   "cap": "아니에요. 혼자 사시면 소득은 안 본대요. | 예순다섯만 넘으시면요.",
+   "gap": 0.4,
    "cam": [
     [
      0.62,
@@ -199,11 +230,10 @@
   },
   {
    "scene": 3,
-   "voice": "daughter",
-   "who": "narr",
-   "say": "불이 나거나, 오래 쓰러져 계시면, 센서가 알아채고 신고해 줘요.",
-   "cap": "불이 나거나 오래 쓰러져 계시면, | 센서가 알아채고 신고해 줘요.",
-   "gap": 0.6,
+   "who": "talk",
+   "take": "tools/drama/voice/emergency_D5.wav",
+   "cap": "불나거나… 오래 쓰러져 계시거나 하면, | 센서가 알아서 신고해 준대요.",
+   "gap": 0.45,
    "cam": [
     [
      0.46,
@@ -224,11 +254,10 @@
   },
   {
    "scene": 3,
-   "voice": "elder",
    "who": "elder",
-   "say": "그럼, 하나 달아 보자.",
-   "cap": "그럼, 하나 달아 보자.",
-   "gap": 0.6,
+   "take": "tools/drama/voice/emergency_E4.wav",
+   "cap": "그래? | 그럼 뭐… 하나 달아 보든가.",
+   "gap": 0.7,
    "cam": [
     [
      0.28,
@@ -244,11 +273,10 @@
   },
   {
    "scene": 4,
-   "voice": "daughter",
    "who": "narr",
-   "say": "주민센터에, 가족이 대신 신청하면 돼요. 다만 서울은, 장애인 가구만 되고요.",
-   "cap": "주민센터에 가족이 대신 신청하면 돼요. | 다만 서울은, 장애인 가구만 되고요.",
-   "gap": 0.6,
+   "take": "tools/drama/voice/emergency_Z1.wav",
+   "cap": "주민센터에 제가 대신 신청했어요. | 가족이 해도 되더라고요.",
+   "gap": 0.3,
    "fact": [
     "주민센터에 신청",
     "가족이 대신 가능 · 서울은 장애인 가구만"
@@ -257,10 +285,16 @@
   },
   {
    "scene": 4,
-   "voice": "daughter",
    "who": "narr",
-   "say": "오늘, 부모님께 전화 한 통 드려 보세요.",
-   "cap": "오늘, 부모님께 전화 한 통 드려 보세요.",
+   "take": "tools/drama/voice/emergency_Z2.wav",
+   "cap": "아, 근데 서울은 장애인 가구만 된대요.",
+   "gap": 0.7
+  },
+  {
+   "scene": 4,
+   "who": "narr",
+   "take": "tools/drama/voice/emergency_Z3.wav",
+   "cap": "오늘… 부모님께 전화 한 통 드려 보세요.",
    "gap": 0.3
   }
  ]

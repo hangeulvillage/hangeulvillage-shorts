@@ -129,7 +129,7 @@ def main():
     n = int(dur * SR); voice = np.zeros(n, np.float32)
     for t0, w in takes:
         i = int(t0 * SR); j = min(n, i + len(w)); voice[i:j] += w[:j - i]
-    mix = voice * 1.0 + music(dur) * (0.34 if tone else 0.55)
+    mix = voice * 1.0 + music(dur) * card.get('music', 0.34 if tone else 0.55)
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     sf.write(f'{out}/mix.wav', mix, SR)
     loop = [] if seg >= dur else ['-stream_loop', '-1']

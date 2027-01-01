@@ -19,8 +19,10 @@ def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 def voices(card, out):
     import qwen_voice as q
     rep = []
-    for who in dict.fromkeys(b['voice'] for b in card['beats'] if b.get('say')):
-        idx = [i for i, b in enumerate(card['beats']) if b.get('say') and b['voice'] == who]; tag = '|'.join(card['beats'][i]['say'] for i in idx); key = f'{out}/{who}.json'
+    for b in card['beats']:
+        if b.get('take'): b['wav'] = os.path.join(ROOT, b['take'])   # an acted take (Gemini TTS), already cut
+    for who in dict.fromkeys(b['voice'] for b in card['beats'] if b.get('say') and not b.get('take')):
+        idx = [i for i, b in enumerate(card['beats']) if b.get('say') and not b.get('take') and b['voice'] == who]; tag = '|'.join(card['beats'][i]['say'] for i in idx); key = f'{out}/{who}.json'
         if os.path.exists(key) and json.load(open(key))['tag'] == tag: score, heard = json.load(open(key))['res']
         else:
             clips, score, heard = q.lines_in_one_take([card['beats'][i]['say'] for i in idx], who)
