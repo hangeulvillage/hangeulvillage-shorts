@@ -48,11 +48,39 @@
    "source": "pixabay",
    "status": "approved",
    "senior_tag": true
+  },
+  {
+   "id": "px44096",
+   "theme": "couple",
+   "len": 12,
+   "tags": "senior, older adult, woman, group, exercise, fitness, gymnastics, ball, exercise ball, colorful ball, stretching, arm stretch, outdoor, park, wellness, recreation, physical activity, senior fitness, group exercise, training, summer",
+   "author": "AlexKopeykin",
+   "page": "https://pixabay.com/videos/id-44096/",
+   "portrait": false,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": true
+  },
+  {
+   "id": "px143440",
+   "theme": "couple",
+   "len": 15,
+   "tags": "senior, yoga, exercise, stretching, group, instructor, fitness, flexibility, balance, wellness, chair-yoga, side-stretch, arm-raise, standing, older-adult, class, studio, exercise-mat, mobility, healthy-aging",
+   "author": "32141219",
+   "page": "https://pixabay.com/videos/id-143440/",
+   "portrait": false,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": true
   }
  ],
  "supply": {
   "grandchild": {
    "left": 0,
+   "portrait": 0
+  },
+  "couple": {
+   "left": 2,
    "portrait": 0
   }
  },
