@@ -8,6 +8,8 @@ if [ ! -d asr/sherpa-onnx-zipformer-korean-2024-06-24 ]; then
   curl -sSL -o asr/m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-zipformer-korean-2024-06-24.tar.bz2
   (cd asr && tar xjf m.tar.bz2 && rm m.tar.bz2)
 fi
+# tools/worlds speaks with the Hangeul Village voice code, which looks for the same checker under pipeline/asr
+[ -e ../pipeline/asr/sherpa-onnx-zipformer-korean-2024-06-24 ] || ln -s "$PWD/asr/sherpa-onnx-zipformer-korean-2024-06-24" ../pipeline/asr/
 if [ ! -f /usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc ]; then
   mkdir -p fonts
   for w in Black Bold Regular; do

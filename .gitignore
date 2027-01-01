@@ -9,3 +9,4 @@ pipeline/asr/sherpa-onnx-*/
 radar/fonts/
 orders/
 promo/listing/out/
+pipeline/asr/sherpa-onnx-*
