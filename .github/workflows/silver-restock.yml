@@ -22,7 +22,9 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           EVENT: ${{ github.event_name }}
         run: |
-          if [ "$EVENT" = push ]; then
+          if [ "$EVENT" = push ] && [ "$(jq -r '.survey // false' silver/stock/request.json)" = true ]; then
+            python3 silver/restock.py --survey
+          elif [ "$EVENT" = push ]; then
             python3 silver/restock.py --count "$(jq -r '.count // 1 | tonumber' silver/stock/request.json)" --theme "$(jq -r '.theme // ""' silver/stock/request.json)"
           else
             python3 silver/restock.py

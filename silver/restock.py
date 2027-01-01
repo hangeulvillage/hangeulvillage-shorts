@@ -11,11 +11,11 @@ ROOT = pathlib.Path(__file__).resolve().parent
 STOCK, CLIPS = ROOT / 'stock', ROOT / 'clips' / 'clips.json'
 INDEX = STOCK / 'stock.json'
 QUERIES = {
-    'grandchild': ['grandmother grandchild', 'grandfather child', 'grandparents'],
+    'grandchild': ['grandmother', 'grandfather', 'grandparents', 'grandson', 'granddaughter', 'grandma', 'elderly child'],
     'pet': ['senior dog owner', 'elderly woman dog', 'old man dog', 'elderly cat'],
-    'fun': ['senior dancing', 'elderly playing', 'happy senior'],
+    'fun': ['senior dancing', 'elderly playing', 'happy senior', 'old man', 'elderly man', 'senior exercise'],
     'mother': ['mother adult daughter', 'mother daughter talking'],
-    'daily': ['elderly woman cooking', 'senior gardening', 'grandmother'],
+    'daily': ['elderly woman', 'old woman', 'senior woman', 'elderly cooking', 'senior gardening'],
     'couple': ['elderly couple', 'senior couple', 'old couple walking'],
 }
 SENIOR = re.compile(r'\b(grandm\w*|grandp\w*|grandf\w*|elderly|elder|elders|senior|seniors|pensioners?|old[ -](man|woman|couple|people|age|lady))\b')
@@ -72,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--count', type=int, default=0)
     ap.add_argument('--theme', default='', choices=['', *QUERIES])
+    ap.add_argument('--survey', action='store_true', help='only count what Pixabay has per theme, download nothing')
     a = ap.parse_args()
     key = os.environ.get('PIXABAY_API_KEY', '').strip()
     if not key:
@@ -85,6 +86,17 @@ def main():
     else:
         room = max(0, MAX_PENDING - len(pending))
         plan = sorted((t for t in QUERIES for _ in range(MIN_PER_THEME - have.count(t))), key=have.count)[:min(room, 4)]
+    if a.survey:
+        out = {}
+        for theme, qs in QUERIES.items():
+            hits = {h['id']: h for q in qs for h in api(q, key)}.values()
+            ok = [h for h in hits if MIN_S <= h['duration'] <= MAX_S and not h.get('isAiGenerated')]
+            sen = [h for h in ok if senior(h)]
+            out[theme] = dict(found=len(hits), length_ok=len(ok), senior=len(sen), senior_sharp=sum(bool(best_file(h)) for h in sen),
+                              sample=[[h['id'], h['duration'], max((v['width'], v['height']) for v in h['videos'].values()), h['tags'][:90]] for h in sen[:12]])
+        idx['survey'] = out
+        INDEX.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
+        return
     print('plan:', plan or 'nothing to do')
     seen = {c['id'] for c in idx['clips']}
     for theme in dict.fromkeys(plan):
