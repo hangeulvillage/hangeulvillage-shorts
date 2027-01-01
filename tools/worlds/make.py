@@ -9,6 +9,9 @@ One card = one world. Every picture is drawn by worlds.html from (card, time), s
   receipt - the money printed line by line on a receipt, then stamped
   page    - one full page to save (10 words, or 5 benefits); complete from frame 0, the spoken row lights up
   ox      - an O/X quiz show: the right half swallows the screen
+  call    - two people on the phone; the half of the one who speaks grows (art a = top, b = bottom; beat who/caps/card)
+  toon    - a webtoon strip that scrolls panel by panel with speech bubbles (panels: img, fact; beat p = panel, text, x, y, w)
+An acted line (Gemini TTS, already cut) goes in a beat as "take": "tools/worlds/voice/x.wav"; its "say" is then not read again.
 Beats: {"v": kind, "say": "한글로 쓴 말" (optional), "word": true (one vetted word, read with voice.say_word),
         "voice": "female"|"male"|a tone (calm, daughter, elder, sohee: read in one breath), "hold": seconds after the voice, "min": minimum seconds, ...picture fields}.
 Writes video.mp4, first.jpg (thumbnail), qa.jpg, manifest.json. Exit 1 when a spoken line fails the speech check.
@@ -21,8 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 SHORTS = os.path.join(ROOT, 'pipeline', 'shorts'); SFX = os.path.join(ROOT, 'pipeline', 'brand', 'sfx')
 sys.path.insert(0, SHORTS)
 FPS, SR = 30, 44100
-POP = {'flip': 'pop_2', 'chat': 'pop_4', 'street': 'reveal', 'receipt': 'pop_1', 'ox': 'pop_3', 'page': 'tick'}
-MOOD = {'flip': 'bright', 'chat': 'lofi', 'street': 'lofi', 'receipt': 'marimba', 'ox': 'bright', 'page': 'lofi'}
+POP = {'flip': 'pop_2', 'chat': 'pop_4', 'street': 'reveal', 'receipt': 'pop_1', 'ox': 'pop_3', 'page': 'tick', 'call': 'tick', 'toon': 'pop_2'}
+MOOD = {'flip': 'bright', 'chat': 'lofi', 'street': 'lofi', 'receipt': 'marimba', 'ox': 'bright', 'page': 'lofi', 'call': 'lofi', 'toon': 'marimba'}
 
 
 TONES = ('calm', 'daughter', 'elder', 'sohee')   # read in one breath per speaker: tools/voices/tones.json says when to use which
@@ -33,8 +36,10 @@ def speak(card, out):
     import voice
     sys.path.insert(0, os.path.join(ROOT, 'tools')); import num_check as nc, qwen_voice as qv
     report = []
+    for b in card['beats']:
+        if b.get('take'): b['wav'] = os.path.join(ROOT, b['take'])
     for who in ('female', 'male') + TONES:
-        todo = [(i, b) for i, b in enumerate(card['beats']) if b.get('say') and b.get('voice', card.get('voice', 'female')) == who]
+        todo = [(i, b) for i, b in enumerate(card['beats']) if b.get('say') and not b.get('take') and b.get('voice', card.get('voice', 'female')) == who]
         if not todo: continue
         if who in TONES:
             tag = who + '|'.join(b['say'] for _, b in todo); key = f'{out}/take_{who}.txt'; files = [f'{out}/say{i}.wav' for i, _ in todo]
@@ -74,6 +79,10 @@ def timeline(card):
     return round(t + 0.2, 2)
 
 
+def envelope(p):
+    y = sf.read(p)[0]; k = SR // FPS; e = np.array([np.sqrt((y[i:i + k] ** 2).mean()) for i in range(0, len(y), k)]); return [round(float(v), 2) for v in np.clip(e / max(1e-6, np.percentile(e, 95)), 0, 1)]
+
+
 def sound(card, dur, out):
     import music
     n = int(dur * SR); mix = np.zeros(n, np.float32); vo = np.zeros(n, np.float32)
@@ -93,7 +102,7 @@ def sound(card, dur, out):
             if b.get('i'): put(mix, fx('whoosh'), b['t0'] + 0.1, 0.4)
         elif b['v'] == 'turn': put(mix, fx('whoosh'), b['t0'] + b['rot'] + 0.2, 0.7)
         elif b['v'] in ('card', 'read', 'read2', 'total', 'stamp', 'a'): put(mix, fx('chime'), b['t0'] + 0.05, 0.35)
-        else: put(mix, fx(POP[card['world']]), b['t0'] + b.get('typing', 0), 0.16 if b.get('voice') in TONES else 0.45)
+        else: put(mix, fx(POP[card['world']]), b['t0'] + b.get('typing', 0), 0 if card['world'] == 'call' else 0.16 if b.get('voice') in TONES or b.get('take') else 0.45)
     sf.write(f'{out}/vo.wav', vo, SR); sf.write(f'{out}/fx.wav', mix, SR)
     music.make(f'{out}/mus.wav', dur, seed=sum(map(ord, card['id'])) % 97, mood=card.get('music', MOOD[card['world']]))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/vo.wav', '-i', f'{out}/mus.wav', '-i', f'{out}/fx.wav', '-filter_complex',
@@ -102,6 +111,10 @@ def sound(card, dur, out):
 
 
 async def draw(card, dur, out):
+    for b in card['beats']:
+        if b.get('wav'): b['env'] = envelope(b['wav'])
+    for x in card.get('panels', []): x['img'] = 'file://' + os.path.join(ROOT, x['img'])
+    card['art'] = {k: 'file://' + os.path.join(ROOT, v) for k, v in card.get('art', {}).items()}
     from playwright.async_api import async_playwright
     N = int(dur * FPS); marks = sorted({0, *[min(N - 1, int((b['t1'] - 0.12) * FPS)) for b in card['beats']]}); shots = []
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'image2pipe', '-framerate', str(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264',

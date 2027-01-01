@@ -1,4 +1,4 @@
-<!doctype html><meta charset=utf8>
+<!doctype html><meta charset=utf8><link rel=stylesheet href="fonts/jua.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans CJK KR","Noto Sans KR","Noto Color Emoji",sans-serif;font-weight:900}
@@ -129,7 +129,47 @@ function page(t){
   if(b.v=='end'){const q=back((t-b.t0)/.4);h+=`<div class=abs style="left:60px;right:60px;top:760px;z-index:9;transform:scale(${q}) rotate(-3deg);background:${P[2]};color:#fff;box-shadow:0 20px 50px #0006;border-radius:50px;padding:50px 40px;text-align:center;font-size:76px;line-height:1.3;word-break:keep-all">${esc(b.text)}</div>`}
   return h;
 }
-const W={flip,chat,street,receipt,ox,page};
+/* ---------- call: two people on the phone; the half of the one who speaks grows ---------- */
+function call(t){
+  const B=D.beats,k=beatAt(t),b=B[k],share=x=>x.who=='a'?1010:800,T0=b.t0-.12;
+  const p=B[k-1]?share(B[k-1]):share(b),y=p+(share(b)-p)*io((t-b.t0)/.55),on=w=>b.who==w&&t>=b.at&&t<b.at+b.env.length/30;
+  const lv=b.env[Math.floor((t-b.at)*30)]||0,z=1+t*.0016,im=(w,top,sz,dy)=>`<img decoding=sync src="${D.art[w]}" style="position:absolute;left:${540-sz/2+(w=='a'?-120:0)+Math.sin(t*.7+(w=='a'?0:2))*5}px;top:${top+dy}px;width:${sz}px;transform-origin:50% 35%;transform:scale(${z+(on(w)?.02:0)})">`;
+  let h=`<div class=abs style="inset:0;background:#0d1a33;overflow:hidden">${im('b',y-60,1330,0)}<div class=abs style="left:0;right:0;top:${y+500}px;bottom:0;background:linear-gradient(transparent,#0a1226e0 75%)"></div></div>`;
+  h+=`<div class=abs style="inset:0;clip-path:polygon(0 0,100% 0,100% ${y-34}px,0 ${y+34}px);background:#c48a5c;overflow:hidden">${im('a',0,1500,70+(y-1010)*.3)}</div>`;
+  h+=`<div class=abs style="left:-20px;width:1120px;top:${y-7}px;height:14px;background:#fff;transform:rotate(${-Math.atan(68/1080)*57.3}deg)"></div>`;
+  const s=Math.floor(t)+7,bars=[...Array(9)].map((_,i)=>`<i style="display:block;width:9px;border-radius:5px;background:#4be38a;height:${12+46*lv*(.45+.55*Math.abs(Math.sin(t*13+i*1.7)))}px"></i>`).join('');
+  h+=`<div class="abs c" style="top:${y-46}px"><div style="display:inline-flex;align-items:center;gap:22px;height:92px;background:#16181f;border-radius:50px;padding:0 42px;color:#fff;font-size:42px"><i style="width:26px;height:26px;border-radius:50%;background:${Math.sin(t*5)>0?'#4be38a':'#1f6b42'}"></i>${esc(D.contact)} 00:${String(s).padStart(2,'0')}<span style="display:flex;align-items:center;gap:6px;height:60px">${bars}</span></div></div>`;
+  const big=k==0;
+  h+=`<div class=abs style="left:0;right:0;top:0;height:${big?520:340}px;background:linear-gradient(#1a0e06 75px,#1a0e06b0 55%,transparent)"></div>`;
+  h+=big?`<div class=cap style="top:150px;color:#fff;font-size:72px">${esc(D.title[0])}</div><div class=cap style="top:245px;color:#ffe14d;font-size:96px;max-width:980px">${esc(D.title[1])}</div>`:`<div class=cap style="top:165px;color:#ffe9a8;font-size:50px;max-width:980px">${esc(D.title[0]+' '+D.title[1])}</div>`;
+  if(b.card&&t>=b.at+(b.card_at||0)){const q=back((t-b.at-(b.card_at||0))/.4);h+=`<div class=abs style="left:80px;right:80px;top:270px;transform:scale(${q});background:#fffdf4;border-radius:44px;box-shadow:0 20px 50px #0008;padding:30px 30px 34px;color:#1b1b1f">${b.card.map(c=>`<div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:10px 20px;white-space:nowrap"><span style="font-size:58px">${esc(c[0])}</span><span style="font-size:${c[1].length>9?58:76}px;color:#d0341f">${esc(c[1])}</span></div><div style="font-size:38px;font-weight:700;color:#5d5a52;padding:0 20px 8px">${esc(c[2])}</div>`).join('')}</div>`}
+  const cs=b.caps||[],tot=cs.reduce((a,c)=>a+c.length,0),dur=b.env.length/30;let a=b.at;
+  cs.forEach((c,i)=>{const e=a+dur*c.length/tot;if(t>=a-.08&&(t<e-.08||(i==cs.length-1&&t<b.t1))){h+=`<div class=cap style="top:${b.who=='a'?y-270:1380}px;height:170px;display:flex;align-items:center;justify-content:center;font-size:66px;max-width:940px;color:${b.who=='a'?'#fff3c4':'#fff'};-webkit-text-stroke:14px #14110e;paint-order:stroke fill;opacity:${cl((t-a+.08)/.12)}">${esc(c)}</div>`}a=e});
+  h+=`<div class=cap style="top:1572px;font-size:30px;color:#ffffffd0;font-weight:700;width:1040px;max-width:1040px;line-height:1.4">${esc(D.foot)}</div>`;
+  return h;
+}
+/* ---------- toon: a webtoon strip; the page scrolls panel by panel and the bubbles pop ---------- */
+function toon(t){
+  const B=D.beats,k=beatAt(t),b=B[k],G=1190,Y0=440;let cam=b.p*G;const pv=B[k-1];if(pv&&pv.p!=b.p)cam=pv.p*G+(b.p-pv.p)*G*io((t-b.t0)/.5);
+  let h=`<div class=abs style="inset:0;background:#fbf7ec"></div>`;
+  D.panels.forEach((P,i)=>{
+    const y=Y0+i*G-cam;if(y>1920||y<-1100)return;const f=B.find(x=>x.p==i),q=cl((t-f.t0)/.9),sh=P.shake&&t>f.t0&&t<f.t0+.9?(rnd(Math.floor(t*30))-.5)*26*(1-q):0;
+    h+=`<div class=abs style="left:${60+sh}px;top:${y}px;width:960px;height:960px;border:9px solid #16161a;border-radius:10px;overflow:hidden;background:#fff"><img decoding=sync src="${P.img}" style="position:absolute;left:0;top:0;width:942px;transform-origin:${P.o||'50% 60%'};transform:scale(${1.02+(P.zoom||.05)*eo((t-f.t0)/6)})"></div>`;
+    if(P.fact&&t>=f.at+(P.fact_at||0)){const r=back((t-f.at-(P.fact_at||0))/.35);h+=`<div class=abs style="left:60px;right:60px;top:${y+985}px;text-align:center;transform:scale(${r})"><div style="display:inline-block;background:#e0392b;color:#fff;border-radius:24px;padding:12px 38px;font-size:${P.fact.length>19?48:56}px;white-space:nowrap">${esc(P.fact)}</div></div>`}
+  });
+  B.forEach((x,i)=>{
+    if(!x.text||b.v=='end'||t<x.at-.05||(x.p!=b.p&&t>b.t0+.5))return;const y=Y0+x.p*G-cam+x.y,q=back((t-x.at+.05)/.3),hide=x.until&&B[x.until]&&t>=B[x.until].at-.05;if(hide)return;
+    const w=x.w||620,fs=x.fs||62,ls=esc(x.text).split('<br>').length,hh=ls*fs*1.28+70,tx=x.tx??w/2,ty=hh+(x.tl||60),up=x.up;
+    const path=x.shout?(()=>{let d='';const n=22;for(let j=0;j<n*2;j++){const a=j/(n*2)*6.283,r=j%2?1.02:1.2;d+=(j?'L':'M')+(w/2+Math.cos(a)*w/2*r)+' '+(hh/2+Math.sin(a)*hh/2*r*1.12)}return d+'Z'})():`M50 0H${w-50}Q${w} 0 ${w} 50V${hh-50}Q${w} ${hh} ${w-50} ${hh}H${Math.min(w-60,tx+46)}L${x.tip??tx} ${ty}L${Math.max(60,tx-20)} ${hh}H50Q0 ${hh} 0 ${hh-50}V50Q0 0 50 0Z`;const up2=`M50 0H${tx-34}L${x.tip??tx} ${-(x.tl||60)}L${tx+34} 0H${w-50}Q${w} 0 ${w} 50V${hh-50}Q${w} ${hh} ${w-50} ${hh}H50Q0 ${hh} 0 ${hh-50}V50Q0 0 50 0Z`;
+    h+=`<div class=abs style="left:${x.x}px;top:${y}px;width:${w}px;height:${hh}px;transform-origin:${tx}px ${ty}px;transform:scale(${q}) rotate(${x.shout?Math.sin(t*40)*.8:0}deg);z-index:5"><svg width="${w}" height="${hh}" style="position:absolute;left:0;top:0;overflow:visible"><path d="${up?up2:path}" fill="${x.shout?'#ffe14d':'#fff'}" stroke="#16161a" stroke-width="8" stroke-linejoin="round"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Jua,'Noto Sans CJK KR';font-weight:400;font-size:${fs}px;line-height:1.28;color:#16161a;white-space:nowrap">${esc(x.text)}</div></div>`});
+  h+=`<div class=abs style="left:0;right:0;top:0;height:${Y0-35}px;background:#ffd23d;border-bottom:9px solid #16161a;text-align:center;color:#16161a;font-family:Jua;font-weight:400;z-index:8"><div style="position:absolute;left:0;right:0;top:135px;font-size:84px;line-height:1.1">${esc(D.title[0])}</div><div style="position:absolute;left:0;right:0;top:228px;font-size:128px;line-height:1.1;color:#d8271a">${esc(D.title[1])}</div></div>`;
+  if(b.v=='end'){const q=back((t-b.t0-.3)/.4);h+=`<div class=abs style="left:90px;right:90px;top:640px;z-index:9;transform:scale(${q}) rotate(-2deg);background:#16161a;color:#fff;border-radius:44px;padding:56px 30px;text-align:center;font-family:Jua;font-weight:400;font-size:82px;line-height:1.25">${esc(b.big)}<div style="font-size:50px;color:#ffd23d;margin-top:26px">${esc(b.small)}</div></div>`}
+  h+=`<div class=abs style="left:0;right:0;top:1548px;bottom:0;background:linear-gradient(transparent,#fbf7ec 30px);z-index:7"></div><div class=cap style="top:1584px;font-size:30px;color:#6b6456;font-weight:700;z-index:8;width:1000px;max-width:1000px">${esc(D.foot)}</div>`;
+  return h;
+}
+const W={flip,chat,street,receipt,ox,page,call,toon};
 window.seek=t=>{S.innerHTML=W[D.world](t)};
-window.setData=d=>{D=d};
+window.setData=async d=>{D=d;
+  const im=[...Object.values(d.art||{}),...(d.panels||[]).map(p=>p.img)];window._keep=await Promise.all(im.map(async s=>{const i=new Image();i.src=s;await i.decode();return i}));
+  if(d.world=='toon')await document.fonts.load('60px Jua',JSON.stringify(d))};
 </script>

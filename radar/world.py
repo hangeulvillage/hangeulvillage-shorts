@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools', 'worlds'))
 from validate_card import num_values
 LOOK_FROM = '2027-01-02'
-LOOKS = ('chat', 'receipt', 'ox', 'page')
+LOOKS = ('chat', 'receipt', 'ox', 'page', 'call', 'toon')
 
 
 def look(card): return (card.get('world_card') or {}).get('world') or 'classic'

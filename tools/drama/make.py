@@ -4,6 +4,7 @@
 
 card: {id, title: [l1, l2], foot, ring_scene, scenes: [{art, fx: rain|phone|car|lamp|sun, cam: [[x, y, zoom], [x, y, zoom]]}],
        beats: [{scene, voice, say, cap, who: "narr"|"talk"|"elder", gap: silence after, cam (optional, overrides the scene), fact: [big, small]}]}
+cover: a 1080x1920 picture shown for the first 1.5 s (frame 0 = the thumbnail of the short).
 cam x, y = centre of the picture shown (0-1), zoom 1 = the full height. AI pictures: painted style, fictional people, never a real face.
 """
 import json, os, subprocess, sys
@@ -161,6 +162,7 @@ def main():
     N = int(dur * FPS); marks = {min(N - 1, int((b['at'] + min(1, (b['end'] - b['at']) * .6)) * FPS)) for b in B} | {0}; shots = []; T_END = S[1]['t0'] - .1
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '5200k', '-bufsize', '8000k',
                            '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], stdin=subprocess.PIPE)
+    cover = cv2.imread(os.path.join(ROOT, card['cover'])) if card.get('cover') else None
     for f in range(N):
         t = f / FPS; k = max(i for i, s in enumerate(S) if t >= s['t0']); im = shot(k, t); q = (t - S[k]['t0']) / S[k].get('fade', .35)
         if k and q < 1: im = im * ease(q) + shot(k - 1, t) * (1 - ease(q))
@@ -175,6 +177,8 @@ def main():
                     z = a + (b['end'] - b['at']) * n / tot
                     if a - .08 <= t and (t < z - .08 or j == len(caps[i]) - 1): im = over(im, l, ease((t - a + .08) / .16)); break
                     a = z
+        if cover is not None and t < 1.5:
+            z = 1 + .03 * t; c = cv2.warpAffine(cover, np.float32([[z, 0, W / 2 * (1 - z)], [0, z, H * .45 * (1 - z)]]), (W, H)); a = ease((1.5 - t) / .2); im = c * a + np.clip(im, 0, 255) * (1 - a)
         if t > dur - .5: im *= max(0, (dur - t) / .5)
         u8 = np.clip(im, 0, 255).astype(np.uint8); ff.stdin.write(u8.tobytes())
         if f in marks: shots.append(cv2.resize(u8, (270, 480), interpolation=cv2.INTER_AREA))

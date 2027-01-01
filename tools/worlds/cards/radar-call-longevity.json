@@ -1,0 +1,155 @@
+{
+ "id": "radar-call-longevity",
+ "world": "call",
+ "title": [
+  "“여든 넘으면",
+  "200만 원 준다며?”"
+ ],
+ "contact": "엄마와 통화",
+ "foot": "출처: 정부24 군포시 · 과천시 · 금천구청 (2026년 안내)\n재구성한 통화 · AI 그림과 음성",
+ "art": {
+  "a": "tools/worlds/art/call_mother.jpg",
+  "b": "tools/worlds/art/call_son.jpg"
+ },
+ "beats": [
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m1.wav",
+   "caps": [
+    "얘, 여든 넘으면 나라에서",
+    "200만 원 준다며?",
+    "내가 유튜브에서 봤다."
+   ],
+   "lead": 0.1,
+   "hold": 0.3
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s1.wav",
+   "caps": [
+    "아… 엄마,",
+    "그거 장수축하금이에요.",
+    "근데 그게, 동네마다 달라요."
+   ],
+   "hold": 0.15
+  },
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m2.wav",
+   "caps": [
+    "응? 다 주는 게 아니고?"
+   ],
+   "hold": 0.2
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s2.wav",
+   "caps": [
+    "네. 군포는 여든에 20만 원.",
+    "과천은요, 아흔이면 100만 원."
+   ],
+   "card_at": 0.5,
+   "card": [
+    [
+     "군포 80·90·100세",
+     "20만 원",
+     "1년 이상 연속 거주"
+    ],
+    [
+     "과천 90세 이상",
+     "100만 원",
+     "1년 이상 연속 거주 · 평생 한 번"
+    ]
+   ],
+   "hold": 0.5
+  },
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m3.wav",
+   "caps": [
+    "아이고… 그럼 우리 동네는?"
+   ],
+   "hold": 0.2
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s3.wav",
+   "caps": [
+    "그건 주민센터에 물어봐야 돼요.",
+    "근데 엄마, 생신 전에 물어봐야 돼."
+   ],
+   "hold": 0.1
+  },
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m4.wav",
+   "caps": [
+    "왜?"
+   ],
+   "hold": 0.1
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s4.wav",
+   "caps": [
+    "금천구는요, 그 나이 되는 달",
+    "한 달 전까지 신청해야 준대요."
+   ],
+   "card_at": 0.3,
+   "card": [
+    [
+     "금천구 95·100세",
+     "한 달 전까지",
+     "95세 10만 원 · 100세 100만 원 · 1년 이상 거주"
+    ]
+   ],
+   "hold": 0.4
+  },
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m5.wav",
+   "caps": [
+    "어머, 그럼 미리 해야겠네."
+   ],
+   "hold": 0.1
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s5.wav",
+   "caps": [
+    "그러니까요.",
+    "제가 내일 전화해 볼게요."
+   ],
+   "hold": 0.3
+  },
+  {
+   "v": "talk",
+   "who": "a",
+   "take": "tools/worlds/voice/call_m6.wav",
+   "caps": [
+    "그래, 그래.",
+    "근데 너… 밥은 먹었니?"
+   ],
+   "hold": 0.35
+  },
+  {
+   "v": "talk",
+   "who": "b",
+   "take": "tools/worlds/voice/call_s6.wav",
+   "caps": [
+    "하하… 네, 먹었어요."
+   ],
+   "hold": 0.9
+  }
+ ]
+}

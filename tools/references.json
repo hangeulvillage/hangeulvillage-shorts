@@ -23,7 +23,15 @@
     "기초연금 38만원 (one program, same title as 10 others): 300-1,900"
    ],
    "form": "age or birth year first, spoken to the child of a parent, 4-10 items, amount + do not lose it; a picture of parents",
-   "ours": "one program per video, program name first"
+   "ours": "one program per video, program name first",
+   "longevity_topic": {
+    "seen": [
+     "부모님 만 80세 넘었다면? 200만원: 7.63M in 5 months",
+     "same list, another channel: 5.51M in 4 months",
+     "80·90·100세 장수축하금: 53k in 4 months"
+    ],
+    "gap": "all of them say 200만원 for 80+; official pages differ by city (군포 80세 20만원, 과천 90세 100만원, 금천 100세 100만원), so our angle is the mother asking and the son correcting"
+   }
   },
   "silver": {
    "seen": [

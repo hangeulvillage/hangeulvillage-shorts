@@ -198,9 +198,15 @@ work per video: at most one a week, made in a live session or the Monday loop, n
 owner's prepaid Gemini credit; the first picture goes in as `files` for the next ones so the people stay the same). Crop the white frame Gemini adds.
 The title asks a question, the middle answers it, the facts come after the answer. Label it "재구성한 이야기 · AI 그림과 음성".
 **Acted voices (owner 2027-01-01: the Qwen voices still "sound like AI"; he wants people talking).** Stories, dialogues and letters use Gemini TTS
-(Zapier, Google AI Studio, action `generate_audio`, model `gemini-3.8-flash-tts`, connection as for the pictures). Cast so far: `Vindemiatrix` = woman ~42
-(daughter, letters), `Algenib` = father ~76; Umbriel failed as the father. Write the line as people say it: unfinished sentences, 아/어/에이, "…",
+(Zapier, Google AI Studio, action `generate_audio`, model `gemini-3.8-flash-tts`, connection as for the pictures). **Cast by role, never one voice for everything** (owner 2027-01-01 15:13-15:16: chose woman 2 and man 2, then "한 목소리만 사용하지 말고 상황에 따라서"):
+daughter / narrator of a drama = `Gacrux` (his pick); father ~75, calm explainer friend = `Charon` (his pick); mother ~79 on the phone = `Gacrux`; son ~45 = `Achird`;
+grumpy or comic old friend = `Rasalgethi`; 안내 (lists, closing line) = `Despina`; spare: `Sulafat` (warm woman), `Enceladus` (breathy man). Two people in one video never share a voice.
+He disliked the old pair (`Vindemiatrix`, `Algenib`); Umbriel failed. Write the line as people say it: unfinished sentences, 아/어/에이, "…",
 `<heavy breath>`, `<sigh>`, `<long pause>` between lines; one call per speaker per scene, then cut at the pauses. 3.8 reads the text word for word, so never put
 stage directions in it. Check: Whisper for the words, then `audio_understanding` (gemini-3.5-flash-lite) as a strict casting director; recast under 9.
 Download the wav through Chrome, stage it, put the cut clips in the card as `take` (tools/drama) or as line{i}.wav + .txt (silver).
 It costs prepaid credit: live sessions only until the owner approves it for the daily runs.
+**Upload of a mini drama:** Chrome takes at most 3.8 MB per call, so encode a second file for YouTube (libx265 2-pass, hqdn3d, total size under 3.75 MB). The Shorts upload dialog
+now accepts a picture file as thumbnail (worked 2027-01-01): `cover` in the drama card is both frame 0 and the thumbnail. Typing a hashtag last in the description opens a
+suggestion list, and a click on the page then replaces the tag: end the description with a space.
+**Call and webtoon looks (tools/worlds `call`, `toon`; samples radar-call-longevity, radar-toon-pension):** need AI pictures and acted takes, so live sessions only, like the drama.

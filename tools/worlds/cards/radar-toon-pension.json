@@ -1,0 +1,148 @@
+{
+ "id": "radar-toon-pension",
+ "world": "toon",
+ "title": [
+  "기초연금 떨어졌으면",
+  "끝일까?"
+ ],
+ "foot": "출처: 보건복지부 기초연금 누리집 | 지어낸 이야기 · AI 그림과 음성",
+ "panels": [
+  {
+   "img": "tools/worlds/art/toon_bench.jpg",
+   "o": "30% 70%",
+   "zoom": 0.06
+  },
+  {
+   "img": "tools/worlds/art/toon_idea.jpg",
+   "shake": 1
+  },
+  {
+   "img": "tools/worlds/art/toon_check.jpg",
+   "fact": "수급희망 이력관리 신청서",
+   "fact_at": 0.3,
+   "o": "70% 60%"
+  },
+  {
+   "img": "tools/worlds/art/toon_hope.jpg",
+   "fact": "5년간 매년 소득·재산 다시 확인",
+   "fact_at": 0.5,
+   "zoom": 0.1
+  },
+  {
+   "img": "tools/worlds/art/toon_run.jpg",
+   "shake": 1
+  }
+ ],
+ "beats": [
+  {
+   "v": "b",
+   "p": 0,
+   "take": "tools/worlds/voice/toon_a1.wav",
+   "text": "난 기초연금, 떨어졌어.\n에이, 다 끝났지 뭐.",
+   "x": 110,
+   "y": 60,
+   "w": 690,
+   "tx": 220,
+   "tip": 250,
+   "tl": 70,
+   "lead": 0.1,
+   "hold": 0.25
+  },
+  {
+   "v": "b",
+   "p": 1,
+   "take": "tools/worlds/voice/toon_b1.wav",
+   "text": "어? 자네,\n그거 신청 안 했어?",
+   "x": 100,
+   "y": -20,
+   "w": 600,
+   "fs": 60,
+   "tx": 360,
+   "tip": 420,
+   "tl": 50,
+   "lead": 0.25,
+   "hold": 0.2
+  },
+  {
+   "v": "b",
+   "p": 1,
+   "take": "tools/worlds/voice/toon_a2.wav",
+   "text": "뭘?",
+   "x": 110,
+   "y": 690,
+   "w": 230,
+   "fs": 92,
+   "tx": 80,
+   "tip": 10,
+   "tl": 60,
+   "hold": 0.45
+  },
+  {
+   "v": "b",
+   "p": 2,
+   "take": "tools/worlds/voice/toon_b2.wav",
+   "text": "수급희망 이력관리!\n기초연금 신청할 때\n같이 내는 거 있잖아.",
+   "x": 330,
+   "y": 25,
+   "w": 640,
+   "fs": 60,
+   "tx": 560,
+   "tip": 640,
+   "tl": 50,
+   "lead": 0.3,
+   "hold": 0.2
+  },
+  {
+   "v": "b",
+   "p": 3,
+   "take": "tools/worlds/voice/toon_b3.wav",
+   "text": "떨어져도 5년 동안\n해마다 다시 봐 줘.\n될 것 같으면 먼저 알려 주고!",
+   "x": 130,
+   "y": -25,
+   "w": 820,
+   "fs": 58,
+   "tx": 720,
+   "tip": 900,
+   "tl": 50,
+   "lead": 0.3,
+   "hold": 0.3
+  },
+  {
+   "v": "b",
+   "p": 4,
+   "take": "tools/worlds/voice/toon_a3.wav",
+   "text": "야! 그걸 왜\n이제 말해!",
+   "x": 460,
+   "y": 60,
+   "w": 470,
+   "fs": 80,
+   "shout": 1,
+   "lead": 0.3,
+   "hold": 0.1
+  },
+  {
+   "v": "b",
+   "p": 4,
+   "take": "tools/worlds/voice/toon_b4.wav",
+   "text": "하하, 같이 가,\n이 사람아!",
+   "x": 95,
+   "y": 740,
+   "w": 430,
+   "fs": 58,
+   "tx": 270,
+   "tip": 300,
+   "tl": 60,
+   "hold": 0.3,
+   "up": 1
+  },
+  {
+   "v": "end",
+   "p": 4,
+   "take": "tools/worlds/voice/toon_n.wav",
+   "big": "떨어지셨던 분께\n꼭 알려 주세요",
+   "small": "문의: 국민연금공단 1355",
+   "lead": 0.4,
+   "hold": 1.0
+  }
+ ]
+}
