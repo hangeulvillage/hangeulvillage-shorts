@@ -97,6 +97,11 @@ def main():
     import qwen_voice
     # 1) voice per line, laid on the timeline (a line starts at its t or 0.3 s after the previous one ends)
     takes, t_prev_end = [], 0.0
+    tone = card.get('voice') if card.get('voice') in ('calm', 'daughter', 'elder') else None
+    if tone:  # the whole text in one breath, cut at its pauses (2027-01-01: separate lines jumped in pitch)
+        clips, score, heard = qwen_voice.lines_in_one_take([l['say'] for l in card['lines']], tone); qwen_voice.unload()
+        if score < 0.9: sys.exit(f'voice check {score}: heard {heard}')
+        for i, (l, y) in enumerate(zip(card['lines'], clips)): sf.write(f'{out}/line{i}.wav', y, SR); open(f'{out}/line{i}.txt', 'w', encoding='utf-8').write(l['say'])
     for ln in card['lines']:
         cache = f"{out}/line{len(takes)}.wav"; key = f"{out}/line{len(takes)}.txt"
         if os.path.exists(cache) and os.path.exists(key) and open(key, encoding='utf-8').read() == ln['say']:
@@ -124,7 +129,7 @@ def main():
     n = int(dur * SR); voice = np.zeros(n, np.float32)
     for t0, w in takes:
         i = int(t0 * SR); j = min(n, i + len(w)); voice[i:j] += w[:j - i]
-    mix = voice * 1.0 + music(dur) * 0.55
+    mix = voice * 1.0 + music(dur) * (0.34 if tone else 0.55)
     mix = mix / max(1.0, np.abs(mix).max() / 0.95)
     sf.write(f'{out}/mix.wav', mix, SR)
     loop = [] if seg >= dur else ['-stream_loop', '-1']

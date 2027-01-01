@@ -156,7 +156,7 @@ def test_repeats_and_stuttered_voice():
 def test_looks_rotate(tmp_path):
     import world
     ev = [{'quote': '한 달 71만 7563원을 지급'}]
-    mk = lambda day, w: {'id': day, 'publish_date': day, 'evidence': ev, 'world_card': {'world': w, 'foot': '출처: 정부24', 'beats': [{'v': 'total', 'r': '71만 7563원', 'say': '매달 나와요'}]}}
+    mk = lambda day, w: {'id': day, 'publish_date': day, 'evidence': ev, 'world_card': {'world': w, 'voice': 'daughter', 'foot': '출처: 정부24', 'beats': [{'v': 'total', 'r': '71만 7563원', 'say': '매달 나와요'}]}}
     json.dump(mk('2027-01-02', 'chat'), open(tmp_path / 'a.json', 'w'))
     assert world.check_look(mk('2027-01-03', 'chat'), str(tmp_path))
     assert not world.check_look(mk('2027-01-03', 'receipt'), str(tmp_path))

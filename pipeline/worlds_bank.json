@@ -2,6 +2,71 @@
  "_note": "Vetted looks bank for Hangeul Village (2027-01-01). Order = publish order; neighbours never share a look. used = publish date.",
  "entries": [
   {
+   "id": "page-kdrama",
+   "world": "page",
+   "title": "10 K-drama words you already heard",
+   "yt": "10 K-drama words you already heard",
+   "pal": [
+    "#1d1430",
+    "#ffe9f3",
+    "#ff4f8b",
+    "#33224f"
+   ],
+   "items": [
+    [
+     "I love you",
+     "사랑해",
+     "saranghae"
+    ],
+    [
+     "I miss you",
+     "보고 싶어",
+     "bogo sipeo"
+    ],
+    [
+     "Don't go",
+     "가지 마",
+     "gaji ma"
+    ],
+    [
+     "Are you okay?",
+     "괜찮아?",
+     "gwaenchana"
+    ],
+    [
+     "I'm sorry",
+     "미안해",
+     "mianhae"
+    ],
+    [
+     "Really?",
+     "진짜?",
+     "jinjja"
+    ],
+    [
+     "No way!",
+     "말도 안 돼",
+     "maldo an dwae"
+    ],
+    [
+     "Let's go",
+     "가자",
+     "gaja"
+    ],
+    [
+     "Wait!",
+     "잠깐만",
+     "jamkkanman"
+    ],
+    [
+     "Good night",
+     "잘 자",
+     "jal ja"
+    ]
+   ],
+   "used": null
+  },
+  {
    "id": "street-night",
    "world": "street",
    "top": "Can you read Seoul?",
@@ -29,6 +94,71 @@
    "used": null
   },
   {
+   "id": "page-native-numbers",
+   "world": "page",
+   "title": "Count 1 to 10 like a Korean",
+   "yt": "Count 1 to 10 like a Korean (not il, i, sam)",
+   "pal": [
+    "#fff1d0",
+    "#20333f",
+    "#e4572e",
+    "#ffffff"
+   ],
+   "items": [
+    [
+     "1",
+     "하나",
+     "hana"
+    ],
+    [
+     "2",
+     "둘",
+     "dul"
+    ],
+    [
+     "3",
+     "셋",
+     "set"
+    ],
+    [
+     "4",
+     "넷",
+     "net"
+    ],
+    [
+     "5",
+     "다섯",
+     "daseot"
+    ],
+    [
+     "6",
+     "여섯",
+     "yeoseot"
+    ],
+    [
+     "7",
+     "일곱",
+     "ilgop"
+    ],
+    [
+     "8",
+     "여덟",
+     "yeodeol"
+    ],
+    [
+     "9",
+     "아홉",
+     "ahop"
+    ],
+    [
+     "10",
+     "열",
+     "yeol"
+    ]
+   ],
+   "used": null
+  },
+  {
    "id": "flip-gom-mun",
    "world": "flip",
    "a": [
@@ -47,6 +177,71 @@
    "colors": [
     "#ff5a4e",
     "#0fa3a3"
+   ],
+   "used": null
+  },
+  {
+   "id": "page-family",
+   "world": "page",
+   "title": "Korean family words",
+   "yt": "10 Korean family words. Oppa is only one of them",
+   "pal": [
+    "#fde7e4",
+    "#4a1420",
+    "#d22f4b",
+    "#ffffff"
+   ],
+   "items": [
+    [
+     "Mom",
+     "엄마",
+     "eomma"
+    ],
+    [
+     "Dad",
+     "아빠",
+     "appa"
+    ],
+    [
+     "Girl's older sis",
+     "언니",
+     "eonni"
+    ],
+    [
+     "Boy's older sis",
+     "누나",
+     "nuna"
+    ],
+    [
+     "Girl's older bro",
+     "오빠",
+     "oppa"
+    ],
+    [
+     "Boy's older bro",
+     "형",
+     "hyeong"
+    ],
+    [
+     "Younger sibling",
+     "동생",
+     "dongsaeng"
+    ],
+    [
+     "Grandma",
+     "할머니",
+     "halmeoni"
+    ],
+    [
+     "Grandpa",
+     "할아버지",
+     "harabeoji"
+    ],
+    [
+     "Aunt",
+     "이모",
+     "imo"
+    ]
    ],
    "used": null
   },
@@ -84,6 +279,71 @@
    "used": null
   },
   {
+   "id": "page-cafe",
+   "world": "page",
+   "title": "Order at a Korean cafe",
+   "yt": "Order at a Korean cafe with these 10 words",
+   "pal": [
+    "#dff3ef",
+    "#123c3a",
+    "#0b8f7d",
+    "#ffffff"
+   ],
+   "items": [
+    [
+     "Hello",
+     "안녕하세요",
+     "annyeonghaseyo"
+    ],
+    [
+     "This, please",
+     "이거 주세요",
+     "igeo juseyo"
+    ],
+    [
+     "One",
+     "하나",
+     "hana"
+    ],
+    [
+     "Two",
+     "둘",
+     "dul"
+    ],
+    [
+     "Hot",
+     "따뜻한 거",
+     "ttatteuthan geo"
+    ],
+    [
+     "Iced",
+     "아이스",
+     "aiseu"
+    ],
+    [
+     "To go",
+     "포장이요",
+     "pojangiyo"
+    ],
+    [
+     "For here",
+     "여기서요",
+     "yeogiseoyo"
+    ],
+    [
+     "How much?",
+     "얼마예요?",
+     "eolmayeyo"
+    ],
+    [
+     "Thank you",
+     "감사합니다",
+     "gamsahamnida"
+    ]
+   ],
+   "used": null
+  },
+  {
    "id": "street-names1",
    "world": "street",
    "top": "Whose name is on the sign?",
@@ -111,6 +371,71 @@
    "used": null
   },
   {
+   "id": "page-feelings",
+   "world": "page",
+   "title": "How do you feel today?",
+   "yt": "How do you feel today? 10 answers in Korean",
+   "pal": [
+    "#10243f",
+    "#eaf3ff",
+    "#ffb020",
+    "#1b3860"
+   ],
+   "items": [
+    [
+     "Happy",
+     "행복해",
+     "haengbokhae"
+    ],
+    [
+     "Sad",
+     "슬퍼",
+     "seulpeo"
+    ],
+    [
+     "Tired",
+     "피곤해",
+     "pigonhae"
+    ],
+    [
+     "Hungry",
+     "배고파",
+     "baegopa"
+    ],
+    [
+     "Full",
+     "배불러",
+     "baebulleo"
+    ],
+    [
+     "Bored",
+     "심심해",
+     "simsimhae"
+    ],
+    [
+     "Scared",
+     "무서워",
+     "museowo"
+    ],
+    [
+     "Cold",
+     "추워",
+     "chuwo"
+    ],
+    [
+     "Hot",
+     "더워",
+     "deowo"
+    ],
+    [
+     "Sleepy",
+     "졸려",
+     "jollyeo"
+    ]
+   ],
+   "used": null
+  },
+  {
    "id": "flip-non-guk",
    "world": "flip",
    "a": [
@@ -129,6 +454,71 @@
    "colors": [
     "#2f9e44",
     "#f08c00"
+   ],
+   "used": null
+  },
+  {
+   "id": "page-week",
+   "world": "page",
+   "title": "7 days + 3 words you need",
+   "yt": "Days of the week in Korean, one page to save",
+   "pal": [
+    "#fff1d0",
+    "#20333f",
+    "#e4572e",
+    "#ffffff"
+   ],
+   "items": [
+    [
+     "Monday",
+     "월요일",
+     "woryoil"
+    ],
+    [
+     "Tuesday",
+     "화요일",
+     "hwayoil"
+    ],
+    [
+     "Wednesday",
+     "수요일",
+     "suyoil"
+    ],
+    [
+     "Thursday",
+     "목요일",
+     "mogyoil"
+    ],
+    [
+     "Friday",
+     "금요일",
+     "geumyoil"
+    ],
+    [
+     "Saturday",
+     "토요일",
+     "toyoil"
+    ],
+    [
+     "Sunday",
+     "일요일",
+     "iryoil"
+    ],
+    [
+     "Today",
+     "오늘",
+     "oneul"
+    ],
+    [
+     "Tomorrow",
+     "내일",
+     "naeil"
+    ],
+    [
+     "Yesterday",
+     "어제",
+     "eoje"
+    ]
    ],
    "used": null
   },

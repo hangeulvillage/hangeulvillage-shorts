@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'tools', 'worlds'))
 from validate_card import num_values
 LOOK_FROM = '2027-01-02'
-LOOKS = ('chat', 'receipt', 'ox')
+LOOKS = ('chat', 'receipt', 'ox', 'page')
 
 
 def look(card): return (card.get('world_card') or {}).get('world') or 'classic'
@@ -19,7 +19,7 @@ def words(wc):
     out = [wc.get('title', '')] if isinstance(wc.get('title'), str) else list(wc.get('title', []))
     for x in wc.get('beats', []) + wc.get('qs', []):
         out += [str(v) for k, v in x.items() if k in ('text', 'big', 'small', 'tiny', 'l', 'r', 'note', 'q', 'why')]
-    return out
+    return out + [str(c) for it in wc.get('items', []) for c in it] + [wc.get('sub', '')]
 
 
 def check_look(card, cards_dir=os.path.join(HERE, 'cards')):
@@ -41,6 +41,8 @@ def check_look(card, cards_dir=os.path.join(HERE, 'cards')):
             if v not in have: E.append(f'number in no evidence quote (example figures go in world_card.assumed): {t}')
     for b in wc['beats']:
         if re.search(r'\d', b.get('say', '')): E.append(f'digits in say: {b["say"]}')
+    if wc.get('world') in ('chat', 'page', 'receipt') and {b.get('voice', wc.get('voice')) for b in wc['beats'] if b.get('say')} - {'calm', 'daughter', 'elder'}:
+        E.append('chat, page and receipt speak with a tone voice (daughter, elder, calm), one breath per speaker')
     if not any('출처' in str(wc.get(k, '')) for k in ('foot', 'brand')): E.append('the source must be on screen (foot or brand: "출처: …")')
     return E
 

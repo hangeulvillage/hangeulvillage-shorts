@@ -7,9 +7,10 @@ One card = one world. Every picture is drawn by worlds.html from (card, time), s
   chat    - a phone conversation; explanation cards pop over it
   street  - a walk through a night street with three signs, level 1 to 3
   receipt - the money printed line by line on a receipt, then stamped
+  page    - one full page to save (10 words, or 5 benefits); complete from frame 0, the spoken row lights up
   ox      - an O/X quiz show: the right half swallows the screen
 Beats: {"v": kind, "say": "한글로 쓴 말" (optional), "word": true (one vetted word, read with voice.say_word),
-        "voice": "female"|"male", "hold": seconds after the voice, "min": minimum seconds, ...picture fields}.
+        "voice": "female"|"male"|a tone (calm, daughter, elder, sohee: read in one breath), "hold": seconds after the voice, "min": minimum seconds, ...picture fields}.
 Writes video.mp4, first.jpg (thumbnail), qa.jpg, manifest.json. Exit 1 when a spoken line fails the speech check.
 """
 import asyncio, base64, io, json, os, subprocess, sys
@@ -20,18 +21,31 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.pat
 SHORTS = os.path.join(ROOT, 'pipeline', 'shorts'); SFX = os.path.join(ROOT, 'pipeline', 'brand', 'sfx')
 sys.path.insert(0, SHORTS)
 FPS, SR = 30, 44100
-POP = {'flip': 'pop_2', 'chat': 'pop_4', 'street': 'reveal', 'receipt': 'pop_1', 'ox': 'pop_3'}
-MOOD = {'flip': 'bright', 'chat': 'lofi', 'street': 'lofi', 'receipt': 'marimba', 'ox': 'bright'}
+POP = {'flip': 'pop_2', 'chat': 'pop_4', 'street': 'reveal', 'receipt': 'pop_1', 'ox': 'pop_3', 'page': 'tick'}
+MOOD = {'flip': 'bright', 'chat': 'lofi', 'street': 'lofi', 'receipt': 'marimba', 'ox': 'bright', 'page': 'lofi'}
+
+
+TONES = ('calm', 'daughter', 'elder', 'sohee')   # read in one breath per speaker: tools/voices/tones.json says when to use which
 
 
 def speak(card, out):
     """Voice every beat (all lines of one voice together: only one Qwen model fits in memory)."""
     import voice
-    sys.path.insert(0, os.path.join(ROOT, 'tools')); import num_check as nc
+    sys.path.insert(0, os.path.join(ROOT, 'tools')); import num_check as nc, qwen_voice as qv
     report = []
-    for who in ('female', 'male'):
+    for who in ('female', 'male') + TONES:
         todo = [(i, b) for i, b in enumerate(card['beats']) if b.get('say') and b.get('voice', card.get('voice', 'female')) == who]
         if not todo: continue
+        if who in TONES:
+            tag = who + '|'.join(b['say'] for _, b in todo); key = f'{out}/take_{who}.txt'; files = [f'{out}/say{i}.wav' for i, _ in todo]
+            if os.path.exists(key) and open(key).read().split('\n')[0] == tag and all(map(os.path.exists, files)): heard, score = open(key).read().split('\n')[1:3]
+            else:
+                clips, score, heard = qv.lines_in_one_take([b['say'] for _, b in todo], who)
+                for p, y in zip(files, clips): sf.write(p, y, SR)
+                open(key, 'w').write(f'{tag}\n{heard}\n{score}')
+            for p, (i, b) in zip(files, todo): b['wav'] = p
+            report.append({'beat': [i for i, _ in todo], 'say': ' / '.join(b['say'] for _, b in todo), 'heard': heard, 'sim': float(score), 'ok': float(score) >= 0.9})
+            qv.unload(); continue
         voice.VOICE, voice._QV = who, False
         for i, b in todo:
             p = f'{out}/say{i}.wav'; key = f'{out}/say{i}.txt'; tag = who + b['say']
@@ -79,11 +93,11 @@ def sound(card, dur, out):
             if b.get('i'): put(mix, fx('whoosh'), b['t0'] + 0.1, 0.4)
         elif b['v'] == 'turn': put(mix, fx('whoosh'), b['t0'] + b['rot'] + 0.2, 0.7)
         elif b['v'] in ('card', 'read', 'read2', 'total', 'stamp', 'a'): put(mix, fx('chime'), b['t0'] + 0.05, 0.35)
-        else: put(mix, fx(POP[card['world']]), b['t0'] + b.get('typing', 0), 0.45)
+        else: put(mix, fx(POP[card['world']]), b['t0'] + b.get('typing', 0), 0.16 if b.get('voice') in TONES else 0.45)
     sf.write(f'{out}/vo.wav', vo, SR); sf.write(f'{out}/fx.wav', mix, SR)
     music.make(f'{out}/mus.wav', dur, seed=sum(map(ord, card['id'])) % 97, mood=card.get('music', MOOD[card['world']]))
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/vo.wav', '-i', f'{out}/mus.wav', '-i', f'{out}/fx.wav', '-filter_complex',
-                    '[0]asplit[v][k];[1]volume=0.09[m];[m][k]sidechaincompress=threshold=0.015:ratio=10:attack=10:release=400[d];'
+                    '[0]asplit[v][k];[1]volume=0.09[m];[m][k]sidechaincompress=threshold=0.02:ratio=3:attack=60:release=900[d];'
                     '[v][d][2]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1:LRA=9,aresample=48000[a]', '-map', '[a]', '-t', str(dur), f'{out}/mix.wav'], check=True)
 
 

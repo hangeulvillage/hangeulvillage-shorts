@@ -1,0 +1,141 @@
+{
+ "id": "page-kdrama",
+ "world": "page",
+ "voice": "sohee",
+ "title": "10 K-drama words you already heard",
+ "pal": [
+  "#1d1430",
+  "#ffe9f3",
+  "#ff4f8b",
+  "#33224f"
+ ],
+ "items": [
+  [
+   "I love you",
+   "사랑해",
+   "saranghae"
+  ],
+  [
+   "I miss you",
+   "보고 싶어",
+   "bogo sipeo"
+  ],
+  [
+   "Don't go",
+   "가지 마",
+   "gaji ma"
+  ],
+  [
+   "Are you okay?",
+   "괜찮아?",
+   "gwaenchana"
+  ],
+  [
+   "I'm sorry",
+   "미안해",
+   "mianhae"
+  ],
+  [
+   "Really?",
+   "진짜?",
+   "jinjja"
+  ],
+  [
+   "No way!",
+   "말도 안 돼",
+   "maldo an dwae"
+  ],
+  [
+   "Let's go",
+   "가자",
+   "gaja"
+  ],
+  [
+   "Wait!",
+   "잠깐만",
+   "jamkkanman"
+  ],
+  [
+   "Good night",
+   "잘 자",
+   "jal ja"
+  ]
+ ],
+ "beats": [
+  {
+   "v": "item",
+   "i": 0,
+   "say": "사랑해.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 1,
+   "say": "보고 싶어.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 2,
+   "say": "가지 마.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 3,
+   "say": "괜찮아?",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 4,
+   "say": "미안해.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 5,
+   "say": "진짜?",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 6,
+   "say": "말도 안 돼.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 7,
+   "say": "가자.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 8,
+   "say": "잠깐만.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "item",
+   "i": 9,
+   "say": "잘 자.",
+   "min": 1.15,
+   "hold": 0.12
+  },
+  {
+   "v": "end",
+   "text": "Save this.\nWhich one have you heard most?",
+   "min": 2.2
+  }
+ ]
+}

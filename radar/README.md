@@ -84,6 +84,7 @@ Each card keeps all its usual fields (facts, evidence, beats: the blog and capti
 Pick the look that suits the topic, never yesterday's look (`radar/world.py check_look`). Samples: `tools/worlds/cards/radar-*.json`.
 - `chat`: a family text conversation. The parent says the common misunderstanding, the child answers, 2 cards carry the facts. Two voices.
 - `receipt`: the money printed line by line. For programs with an amount that can be worked out for one household (example figures in `assumed`).
+- `page`: a list for one age or birth year, complete from frame 0; the spoken row lights up. At least 2 of 4 videos (OPERATIONS.md §12).
 - `ox`: two or three O/X questions; at least one answer must surprise. For programs with several conditions.
 - `classic`: the old card look, at most once in 4 videos (`"look": "classic"`, no world_card).
 Rules: the source on screen (`foot` or `brand`: "출처: …"), "예시" on every made-up household, 15–35 s, one fact said once, last beat = one

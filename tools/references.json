@@ -1,0 +1,39 @@
+{
+ "_note": "What wins in our niches, read from YouTube search pages (titles, views, age, first picture). Read only. Updated every Monday (OPERATIONS.md §12).",
+ "2027-01-01": {
+  "hv": {
+   "seen": [
+    "Sino Korean Numbers 1 to 10 chart: 300k in 3 days",
+    "Rock Paper Scissors in Korean: 380k in 4 days",
+    "Learn Korean Day 6 (pronoun table, serial): 330k in 4 days",
+    "Write Your Name in Korean: 49k in 1 day",
+    "One Korean Word, 10 Meanings: 39k in 1 day",
+    "Korean Texting Slangs: 19k in 1 day"
+   ],
+   "form": "a full page (10 items) readable in frame 0, topic in the title, something to save; serial number; seasonal topic on the day",
+   "ours": "one word per video, answer hidden until the end"
+  },
+  "radar": {
+   "seen": [
+    "80세 넘은 부모님 + 200만원 날리지 마세요 (장수축하금): 7.63M in 5 months",
+    "65세 이상 지원금 4가지: 9.07M in 1 year",
+    "65세 생일 지나면 신청 6가지: 1.26M in 2 weeks",
+    "몇 년생이세요? 새해 챙길 5가지: 23k in 1 day",
+    "65세 넘으면 가만히 있으면 0원 10가지: 11k in 3 days",
+    "기초연금 38만원 (one program, same title as 10 others): 300-1,900"
+   ],
+   "form": "age or birth year first, spoken to the child of a parent, 4-10 items, amount + do not lose it; a picture of parents",
+   "ours": "one program per video, program name first"
+  },
+  "silver": {
+   "seen": [
+    "손녀가 할머니 세 걸음 앞에서 멈춘 이유: 4.9k in 1 day",
+    "남의 아이를 30년 기다린 할머니가 동네를 못 떠난 이유: 31k in 1 day",
+    "할머니에게 애를 맡겼다, 1년 후: 18M in 1 year",
+    "plain hug/affection clips: 30-900"
+   ],
+   "form": "a question the viewer must see answered (…한 이유 / 1년 후), answer in the last seconds; plain affection clips stay under 1,000",
+   "ours": "describes what is on screen, no question"
+  }
+ }
+}

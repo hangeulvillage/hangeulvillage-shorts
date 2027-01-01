@@ -113,7 +113,23 @@ function ox(t){
   if(D.foot)h+=`<div class=cap style="bottom:400px;font-size:32px;color:#fff;font-weight:700">${esc(D.foot)}</div>`;
   return h;
 }
-const W={flip,chat,street,receipt,ox};
+/* ---------- page: one full page worth saving; everything is there from frame 0 and the spoken item lights up ---------- */
+function page(t){
+  const B=D.beats,k=beatAt(t),b=B[k],two=D.cols!=1,P=D.pal||['#fff4d6','#1f3b4d','#e4572e','#ffffff'],I=D.items,n=Math.ceil(I.length/(two?2:1));
+  const top=D.sub?430:380,bot=1560,g=two?22:20,h1=(bot-top-g*(n-1))/n;
+  let h=`<div class=abs style="inset:0;background:${P[0]}"></div><div class=abs style="left:0;right:0;top:0;bottom:0;background:repeating-linear-gradient(transparent 0 62px,${P[1]}12 62px 65px)"></div>`;
+  h+=`<div class=abs style="left:0;right:0;top:150px;text-align:center;color:${P[1]};font-size:${/[가-힣]/.test(D.title)?(D.title.length>12?76:92):(D.title.length>17?74:90)}px;line-height:1.15;word-break:keep-all;padding:0 60px"><span style="background:linear-gradient(transparent 62%,${P[2]}66 62% 94%,transparent 94%)">${esc(D.title)}</span>${D.sub?`<div style="font-size:46px;margin-top:20px;color:${P[2]}">${esc(D.sub)}</div>`:''}</div>`;
+  I.forEach((x,i)=>{
+    const c=two?i%2:0,r=two?Math.floor(i/2):i,w=two?469:960,X=60+c*(w+g),Y=top+r*(h1+g),on=b.v=='item'&&b.i==i,was=B.some(q=>q.v=='item'&&q.i==i&&t>=q.t0),q=on?back((t-b.t0)/.28):1;
+    h+=`<div class=abs style="left:${X}px;top:${Y}px;width:${w}px;height:${h1}px;border-radius:30px;background:${on?P[2]:P[3]};color:${on?'#fff':P[1]};border:5px solid ${on||was?P[2]:P[1]+'40'};transform:scale(${on?.94+.12*q:1}) rotate(${on?0:(rnd(i+3)-.5)*1.1}deg);z-index:${on?5:1};box-shadow:0 ${on?20:6}px ${on?40:0}px ${P[1]}${on?'55':'22'};display:flex;align-items:center;${two?'justify-content:center;flex-direction:column;text-align:center;padding:4px 14px':'gap:28px;padding:10px 34px'}">`;
+    if(two)h+=`<div style="font-size:${[...x[1]].length>5?66:[...x[1]].length>3?82:104}px;line-height:1.12;white-space:nowrap">${esc(x[1])}</div><div style="font-size:${Math.min(38,Math.floor(760/(x[0].length+x[2].length+2)))}px;line-height:1.25;white-space:nowrap"><span style="opacity:.62;font-weight:700">${esc(x[2])}</span>&ensp;${esc(x[0])}</div>`;
+    else h+=`<div style="flex:none;width:84px;height:84px;border-radius:50%;background:${on?'#fff':P[2]};color:${on?P[2]:'#fff'};font-size:54px;line-height:80px;text-align:center">${i+1}</div><div style="word-break:keep-all"><div style="font-size:${x[0].length>14?56:66}px;line-height:1.2">${esc(x[0])}</div><div style="font-size:42px;line-height:1.3;font-weight:700;opacity:.82">${esc(x[1])}</div></div>`;
+    h+='</div>'});
+  if(D.foot)h+=`<div class=cap style="top:1585px;font-size:32px;color:${P[1]};font-weight:700;opacity:.75">${esc(D.foot)}</div>`;
+  if(b.v=='end'){const q=back((t-b.t0)/.4);h+=`<div class=abs style="left:60px;right:60px;top:760px;z-index:9;transform:scale(${q}) rotate(-3deg);background:${P[2]};color:#fff;box-shadow:0 20px 50px #0006;border-radius:50px;padding:50px 40px;text-align:center;font-size:76px;line-height:1.3;word-break:keep-all">${esc(b.text)}</div>`}
+  return h;
+}
+const W={flip,chat,street,receipt,ox,page};
 window.seek=t=>{S.innerHTML=W[D.world](t)};
 window.setData=d=>{D=d};
 </script>

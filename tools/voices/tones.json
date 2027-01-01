@@ -1,0 +1,18 @@
+{
+ "_note": "Designed voices (Qwen VoiceDesign from a text description, 2027-01-01; no real person). ref_text must match the clip word for word. use = when.",
+ "calm": {
+  "ref": "calm_ref.wav",
+  "text": "엄마, 오랜만에 사진첩을 폈어요. 같이 보니까 참 좋네요. 내 옆에 있어 줘서, 고마워요.",
+  "use": "편지, 가족, 어둡거나 조용한 화면: 50대 여성, 낮고 부드럽게"
+ },
+ "daughter": {
+  "ref": "daughter_ref.wav",
+  "text": "아버지, 식사는 하셨어요? 제가 알아보니까 걱정 안 하셔도 돼요. 주민센터에는 제가 갈게요.",
+  "use": "대화 속 딸, 부모님께 드리는 안내: 40대 여성, 다정하게"
+ },
+ "elder": {
+  "ref": "elder_ref.wav",
+  "text": "그거, 나라에서 도와주는 거 아니냐. 신청하러 가기가 번거로워서 말이다. 고맙다.",
+  "use": "대화 속 아버지: 70대 남성, 느리고 투박하게"
+ }
+}

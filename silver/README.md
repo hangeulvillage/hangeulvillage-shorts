@@ -83,7 +83,8 @@ Grandchild shorts every other day, another theme on the days between. Same slot 
 
 ## Letter look (since 2027-01-01, owner: "영상마다 차별점을 더 주어서")
 Every other day the card sets `"look": "letter"`: no title on the picture; a cream note fills up line by line in serif type
-(`note_y` = top of the paper, default 972; move it so that no face is covered, e.g. 190). Lines: 5, each ≤ 20 characters, no " / " needed.
+(voice `"calm"`, which reads the whole letter in one breath;
+`note_y` = top of the paper, default 972; move it so that no face is covered, e.g. 190). Lines: 5, each ≤ 20 characters, no " / " needed.
 First line = who it is for ("할머니께"), last line = the warm one. It speaks to the person in the clip about what the clip shows; no invented
 biography, and the description says "영상 속 인물과 관계없는 글이에요". Title (YouTube) still follows the Theme-test title rule.
 Log `look` in log.json and compare letter vs normal next to the themes.
@@ -118,3 +119,5 @@ of 12/26). Make tomorrow's short. Skip it if silver/log.json already fills that 
    Village and verify `#entity-name`.
 7. Append `{date, pexels_id, title, yt_id, scheduled_for}` to `silver/log.json`, set `used_for` in clips.json, commit card + log + clips.json, push.
 8. One SendUserMessage (Korean, ≤ 4 lines): title, publish time, link, anything skipped.
+
+**Voice (2027-01-01, owner: the bright voice did not fit a quiet clip):** every new card uses `"voice": "calm"` unless the clip is lively (dance, games): then `sohee`.

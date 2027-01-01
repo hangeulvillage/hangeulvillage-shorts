@@ -168,3 +168,28 @@ mass-produced videos from monetization. Looks live in `tools/worlds` (`flip`, `c
 - **What decides the next month (weekly tasks, Monday):** per look, median 48 h views (HV: Facebook; radar and 은빛: YouTube) once it has 3 videos.
   A look at 2x the median of the others gets every second slot; a look at under half of it after 4 videos is dropped and replaced by a new one.
   Write the table into the weekly report. Never claim a cause from fewer than 3 videos.
+
+## 12. Voice by situation, references, and the loop until it grows (owner 2027-01-01)
+Owner: "상황별로 영상을 분석을 먼저 하고 맞는 톤을 찾아", "남자 여자 주고 받는거도 소리가 끊기는게 어색하고", "잘된거에 대한 레퍼런스를 추려서 … 계속해서 방법을 찾아서 적용해줘".
+**Voice.** Before any voice work, look at the frames and write one line in the card: `mood` (who speaks to whom, where, how loud a person would
+really say it). Then pick the voice: `tools/voices/tones.json` — `calm` (letters, quiet or dark pictures), `daughter` (talking to parents, 안내),
+`elder` (a father in a dialogue), `sohee` (quizzes, word pages, bright pictures). Never the bright voice on a quiet picture.
+All lines of one speaker are made in ONE take (`qwen_voice.lines_in_one_take`, used by tools/worlds and silver when the voice is a tone); lines made
+one by one jump in pitch and sound chopped. In a dialogue leave 0.3–0.5 s between turns, no typing silence, soft pops, music low and steady.
+Need another mood? Design it once with Qwen VoiceDesign (1.7B, alone in memory) from a description, keep the ref clip + exact text in tones.json.
+**References.** `tools/references.json` holds what wins in each niche and the form behind it. Use the FORM (length, first frame, number of items, title
+pattern); never copy their picture, layout, wording or footage.
+- HV: a `page` every second slot (world_batch order already does this). Seasonal pages on the day (설날, 밸런타인, 한글날).
+- Radar: at least 2 of 4 videos are `page` lists by AGE or BIRTH YEAR, spoken to the child ("1962년생 부모님 계세요?"), 4–6 items, every item re-checked
+  today (`"allow_repeat_reason": "age list"` lets a list name covered programs). Single programs only when the amount is large and the title can
+  name an age + amount (e.g. 장수축하금 by region: checked, not yet covered). This is not the weekly round-up the owner stopped: no week, no ranking.
+- 은빛: the title asks something the last line answers, and the clip really shows it ("딸이 사진첩을 덮지 못한 이유"). No invented true stories;
+  a written story is labelled 창작.
+**The loop (weekly tasks, Monday):** 1) read the same YouTube searches again (read only), add a dated block to references.json: 10 fastest growing shorts per
+niche (views ÷ days), their form; 2) our last 7 days: views at 48 h and "계속 시청함" per look; 3) drop the weakest look, give its slot to a new one built
+from the fastest growing form; 4) write in the report: what was tried, the number, what changes now. Repeat every week; never report "done".
+Main gate is "계속 시청함": HV 32 % now → 50 % → 70 %. A look under 40 % after 4 videos gets a new first frame before anything else.
+**Mini drama (`tools/drama/make.py`, sample `cards_emergency.json`):** painted scenes, camera moves, rain/phone/room sound, one-breath voices. The most
+work per video: at most one a week, made in a live session or the Monday loop, not in the daily runs. About 5 AI pictures (~55 won each, the
+owner's prepaid Gemini credit; the first picture goes in as `files` for the next ones so the people stay the same). Crop the white frame Gemini adds.
+The title asks a question, the middle answers it, the facts come after the answer. Label it "재구성한 이야기 · AI 그림과 음성".

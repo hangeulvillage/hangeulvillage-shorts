@@ -48,9 +48,17 @@ def street(e):
             ' · '.join(f"{s['ko']} ({s['rom']}) = {s['en']}" for s in signs), 'How many did you read? Comment 1, 2 or 3!')
 
 
+def page(e):
+    """One full page worth saving, complete from the first frame (the form of the Korean-learning shorts that passed 300k in 3-4 days)."""
+    beats = [{'v': 'item', 'i': i, 'say': x[1] + ('' if x[1][-1] in '?!' else '.'), 'min': 1.15, 'hold': 0.12} for i, x in enumerate(e['items'])]
+    beats.append({'v': 'end', 'text': 'Save this page.\nWhich one did you know?', 'min': 2.2})
+    return ({'title': e['title'], 'pal': e['pal'], 'items': e['items'], 'beats': beats}, e['yt'],
+            '\n'.join(f'{k} ({r}) = {en}' for en, k, r in e['items']), 'Which one did you already know? Comment it in Hangul!')
+
+
 def build(e):
-    card, title, body, ask = {'flip': flip, 'chat': chat, 'street': street}[e['world']](e)
-    return dict(card, id=e['id'], world=e['world'], voice=e.get('voice', 'female')), title, body, ask
+    card, title, body, ask = {'flip': flip, 'chat': chat, 'street': street, 'page': page}[e['world']](e)
+    return dict(card, id=e['id'], world=e['world'], voice=e.get('voice', 'sohee' if e['world'] == 'page' else 'female')), title, body, ask
 
 
 def copy_txt(title, body, ask):
