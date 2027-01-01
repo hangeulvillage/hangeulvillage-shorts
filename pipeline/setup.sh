@@ -11,4 +11,6 @@ fi
 python3 -c "from supertonic import TTS; TTS(model='supertonic-3')" >/dev/null 2>&1
 # Qwen3-TTS voices (owner 2026-12-15, tools/qwen_voice.py); without it shorts/voice.py keeps the old voice.
 pip install --break-system-packages -q qwen-tts >/dev/null 2>&1 || echo "qwen-tts not installed: old voice will be used"
+# world looks (shorts/world_batch.py) check one-take voices with faster-whisper (2027-01-01: missing in a fresh workspace)
+pip install --break-system-packages -q faster-whisper >/dev/null 2>&1 || echo "faster-whisper not installed: world_batch.py will fail"
 echo "pipeline ready"
