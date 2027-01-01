@@ -2,7 +2,7 @@
  "note": "Rewrite list for README 'Long Tistory posts'. Order = priority. Tistory visits are ~0, so the order uses YouTube views, open deadlines first. Skip a row whose program has closed. After a rewrite set done to the date.",
  "todo": [
   {"post": 60, "card": "senior-dental-implant-2026", "why": "2027-01-01 rule change for people with no teeth: open the NHIS page again", "done": null},
-  {"post": 12, "card": "national-scholarship-2027-1", "why": "closes 1/7", "done": null},
+  {"post": 12, "card": "national-scholarship-2027-1", "why": "closes 1/7", "done": "2027-01-01"},
   {"post": 55, "card": "forest-welfare-voucher-2027h1", "why": "closes 1/7", "done": null},
   {"post": 17, "card": "livelihood-benefit-2027", "why": "2027 amounts already final", "done": null},
   {"post": 27, "card": "housing-benefit-2027", "why": "2027 amounts already final", "done": null},
