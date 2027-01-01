@@ -55,5 +55,568 @@
    "left": 0,
    "portrait": 0
   }
+ },
+ "survey": {
+  "grandchild": {
+   "found": 56,
+   "length_ok": 31,
+   "senior": 9,
+   "senior_sharp": 1,
+   "sample": [
+    [
+     6096,
+     29,
+     [
+      1920,
+      1080
+     ],
+     "park, senior, elderly, happy, woman, retired, smiling, man, together, outdoors, grandmothe"
+    ],
+    [
+     140724,
+     20,
+     [
+      1920,
+      1080
+     ],
+     "grandmother, dog, river, stone bridge, wait, landscape"
+    ],
+    [
+     172667,
+     23,
+     [
+      1920,
+      1080
+     ],
+     "breakfast, family, happiness, joy, mother, father, kids, garden, table, meal, conversation"
+    ],
+    [
+     43865,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "war memorial, veteran, elderly woman, girl, child, memorial, remembrance, red carnation, f"
+    ],
+    [
+     151194,
+     19,
+     [
+      1920,
+      1080
+     ],
+     "love, couple, park, elderly, tenderness, companionship, happiness, outdoors, smiles, warmt"
+    ],
+    [
+     229069,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, h"
+    ],
+    [
+     26726,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musici"
+    ],
+    [
+     564,
+     58,
+     [
+      1920,
+      1080
+     ],
+     "dementia, alzheimers, elderly, man, emotion, anxiety, depression, social-withdrawal, brain"
+    ],
+    [
+     363862,
+     17,
+     [
+      1920,
+      1080
+     ],
+     "elderly, couple, card game, indoors, table, vase, flowers, mirror, framed photos, glass do"
+    ]
+   ]
+  },
+  "pet": {
+   "found": 132,
+   "length_ok": 88,
+   "senior": 11,
+   "senior_sharp": 6,
+   "sample": [
+    [
+     237987,
+     15,
+     [
+      1920,
+      1080
+     ],
+     "dog, canine, pet, companion, portrait, close-up, golden-brown, fur, muzzle, eye, looking, "
+    ],
+    [
+     44096,
+     12,
+     [
+      3840,
+      2160
+     ],
+     "senior, older adult, woman, group, exercise, fitness, gymnastics, ball, exercise ball, col"
+    ],
+    [
+     6096,
+     29,
+     [
+      1920,
+      1080
+     ],
+     "park, senior, elderly, happy, woman, retired, smiling, man, together, outdoors, grandmothe"
+    ],
+    [
+     229069,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, h"
+    ],
+    [
+     229071,
+     22,
+     [
+      3840,
+      2160
+     ],
+     "older adult, caregiver, healthcare worker, wheelchair, knee examination, leg support, phys"
+    ],
+    [
+     564,
+     58,
+     [
+      1920,
+      1080
+     ],
+     "dementia, alzheimers, elderly, man, emotion, anxiety, depression, social-withdrawal, brain"
+    ],
+    [
+     143378,
+     21,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     143440,
+     15,
+     [
+      2560,
+      1440
+     ],
+     "senior, yoga, exercise, stretching, group, instructor, fitness, flexibility, balance, well"
+    ],
+    [
+     143380,
+     14,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     26726,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musici"
+    ],
+    [
+     151194,
+     19,
+     [
+      1920,
+      1080
+     ],
+     "love, couple, park, elderly, tenderness, companionship, happiness, outdoors, smiles, warmt"
+    ]
+   ]
+  },
+  "fun": {
+   "found": 232,
+   "length_ok": 158,
+   "senior": 16,
+   "senior_sharp": 6,
+   "sample": [
+    [
+     44096,
+     12,
+     [
+      3840,
+      2160
+     ],
+     "senior, older adult, woman, group, exercise, fitness, gymnastics, ball, exercise ball, col"
+    ],
+    [
+     6096,
+     29,
+     [
+      1920,
+      1080
+     ],
+     "park, senior, elderly, happy, woman, retired, smiling, man, together, outdoors, grandmothe"
+    ],
+    [
+     229069,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, h"
+    ],
+    [
+     564,
+     58,
+     [
+      1920,
+      1080
+     ],
+     "dementia, alzheimers, elderly, man, emotion, anxiety, depression, social-withdrawal, brain"
+    ],
+    [
+     229071,
+     22,
+     [
+      3840,
+      2160
+     ],
+     "older adult, caregiver, healthcare worker, wheelchair, knee examination, leg support, phys"
+    ],
+    [
+     143378,
+     21,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     237987,
+     15,
+     [
+      1920,
+      1080
+     ],
+     "dog, canine, pet, companion, portrait, close-up, golden-brown, fur, muzzle, eye, looking, "
+    ],
+    [
+     143440,
+     15,
+     [
+      2560,
+      1440
+     ],
+     "senior, yoga, exercise, stretching, group, instructor, fitness, flexibility, balance, well"
+    ],
+    [
+     143380,
+     14,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     363862,
+     17,
+     [
+      1920,
+      1080
+     ],
+     "elderly, couple, card game, indoors, table, vase, flowers, mirror, framed photos, glass do"
+    ],
+    [
+     151194,
+     19,
+     [
+      1920,
+      1080
+     ],
+     "love, couple, park, elderly, tenderness, companionship, happiness, outdoors, smiles, warmt"
+    ],
+    [
+     26726,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musici"
+    ]
+   ]
+  },
+  "mother": {
+   "found": 69,
+   "length_ok": 45,
+   "senior": 1,
+   "senior_sharp": 0,
+   "sample": [
+    [
+     172667,
+     23,
+     [
+      1920,
+      1080
+     ],
+     "breakfast, family, happiness, joy, mother, father, kids, garden, table, meal, conversation"
+    ]
+   ]
+  },
+  "daily": {
+   "found": 170,
+   "length_ok": 125,
+   "senior": 17,
+   "senior_sharp": 7,
+   "sample": [
+    [
+     6096,
+     29,
+     [
+      1920,
+      1080
+     ],
+     "park, senior, elderly, happy, woman, retired, smiling, man, together, outdoors, grandmothe"
+    ],
+    [
+     229069,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, h"
+    ],
+    [
+     26726,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musici"
+    ],
+    [
+     43865,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "war memorial, veteran, elderly woman, girl, child, memorial, remembrance, red carnation, f"
+    ],
+    [
+     349485,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly, bench, park, outdoors, woman, trees, hat, jacket, autumn, calm, afternoon, relaxa"
+    ],
+    [
+     151194,
+     19,
+     [
+      1920,
+      1080
+     ],
+     "love, couple, park, elderly, tenderness, companionship, happiness, outdoors, smiles, warmt"
+    ],
+    [
+     564,
+     58,
+     [
+      1920,
+      1080
+     ],
+     "dementia, alzheimers, elderly, man, emotion, anxiety, depression, social-withdrawal, brain"
+    ],
+    [
+     363862,
+     17,
+     [
+      1920,
+      1080
+     ],
+     "elderly, couple, card game, indoors, table, vase, flowers, mirror, framed photos, glass do"
+    ],
+    [
+     143378,
+     21,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     143380,
+     14,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     44096,
+     12,
+     [
+      3840,
+      2160
+     ],
+     "senior, older adult, woman, group, exercise, fitness, gymnastics, ball, exercise ball, col"
+    ],
+    [
+     42694,
+     26,
+     [
+      1920,
+      1080
+     ],
+     "park, game, people, nature, happy, woman, leisure, table, discussion, friends, seniors, tr"
+    ]
+   ]
+  },
+  "couple": {
+   "found": 98,
+   "length_ok": 69,
+   "senior": 13,
+   "senior_sharp": 6,
+   "sample": [
+    [
+     151194,
+     19,
+     [
+      1920,
+      1080
+     ],
+     "love, couple, park, elderly, tenderness, companionship, happiness, outdoors, smiles, warmt"
+    ],
+    [
+     363862,
+     17,
+     [
+      1920,
+      1080
+     ],
+     "elderly, couple, card game, indoors, table, vase, flowers, mirror, framed photos, glass do"
+    ],
+    [
+     377024,
+     12,
+     [
+      1920,
+      1080
+     ],
+     "elderly, couple, outdoors, nature, picnic, sitting, park, leisure, relaxation, conversatio"
+    ],
+    [
+     6096,
+     29,
+     [
+      1920,
+      1080
+     ],
+     "park, senior, elderly, happy, woman, retired, smiling, man, together, outdoors, grandmothe"
+    ],
+    [
+     229069,
+     18,
+     [
+      3840,
+      2160
+     ],
+     "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, h"
+    ],
+    [
+     26726,
+     30,
+     [
+      1920,
+      1080
+     ],
+     "party, music, dance, club, celebration, lights, spotlight, sound, celebrate, woman, musici"
+    ],
+    [
+     564,
+     58,
+     [
+      1920,
+      1080
+     ],
+     "dementia, alzheimers, elderly, man, emotion, anxiety, depression, social-withdrawal, brain"
+    ],
+    [
+     44096,
+     12,
+     [
+      3840,
+      2160
+     ],
+     "senior, older adult, woman, group, exercise, fitness, gymnastics, ball, exercise ball, col"
+    ],
+    [
+     229071,
+     22,
+     [
+      3840,
+      2160
+     ],
+     "older adult, caregiver, healthcare worker, wheelchair, knee examination, leg support, phys"
+    ],
+    [
+     143378,
+     21,
+     [
+      3840,
+      2160
+     ],
+     "medical, hospital, health, doctor, clinic, asian, advice, woman, service, patient, medicin"
+    ],
+    [
+     237987,
+     15,
+     [
+      1920,
+      1080
+     ],
+     "dog, canine, pet, companion, portrait, close-up, golden-brown, fur, muzzle, eye, looking, "
+    ],
+    [
+     143440,
+     15,
+     [
+      2560,
+      1440
+     ],
+     "senior, yoga, exercise, stretching, group, instructor, fitness, flexibility, balance, well"
+    ]
+   ]
+  }
  }
 }
