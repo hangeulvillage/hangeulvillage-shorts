@@ -266,6 +266,7 @@ official way to post by program, so the owner pastes by hand; he gets **two post
 - The page shows only `pick: true`. The 35 older unpicked kits are left as they are: never count them as waiting, never ask the owner to post them.
 - If the previous pick is still not done, still offer the new one, but do not nag. The push alert on those two days: "네이버에 올릴 글을 골라 뒀어요: <title>".
 - If nothing fits, pick nothing and say so in one line.
+- If a kit already has `picked_at` of today, do not pick another (2027-01-01:든든전세주택 was picked by hand in the afternoon).
 
 ## Long-form (since 2026-12-15, owner: "지원금 레이더에 롱폼 예제를 준것들은 전부 반영해주고 … 자동으로 올릴수 있는 구성")
 **Since 2026-12-25: once a week (Tuesday 10:41), owner approved** ("제안한거 그대로 실행해줘") after the long-form mains got
