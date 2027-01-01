@@ -14,6 +14,7 @@ Every number on screen or in narration must come from the card's evidence quotes
 """
 import argparse, datetime as dt, json, math, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
+from collections import Counter
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
@@ -141,6 +142,8 @@ def validate(card):
         for line in lines:
             since = 0 if '?' in line else since + 1
             if since > 10: Wn.append('10+ lines without a question to the viewer'); break
+        rE, rW = repeats(lines); Wn += rW
+        (E if card['publish_date'] >= REPEAT_FROM else Wn).extend(rE)
         rv = card.get('review') or {}
         if not (rv.get('facts', {}).get('pass') and rv.get('critic', {}).get('pass')):
             E.append('review not passed: run the fact-checker and viewer-critic agents (LONGFORM_SCRIPT.md) and save card.review')
@@ -150,6 +153,38 @@ def validate(card):
     for e in E:
         if e not in seen: seen.append(e)
     return seen, Wn
+
+
+# ---------------- repetition (owner 2027-01-01: "같은 말을 반복한다던지") ----------------
+REPEAT_FROM = '2027-01-01'  # older cards are already public
+
+
+def repeats(lines):
+    """-> (errors, warnings). The same amount (rounded ones within 2 %: 약 칠십만 / 약 칠십일만) in 3+ lines, a persona named in too many lines,
+    a word in over a fifth of the lines, and two lines that share most of their words (the same point said again)."""
+    from num_check import spoken_values
+    E, Wn = [], []
+    amt = []  # [value, [lines]]
+    for l in lines:
+        for v in sorted(x for x in spoken_values(l) if x >= 10000):
+            tol = 0.02 if re.search('약 |넘게|정도', l) else 0
+            g = next((g for g in amt if abs(g[0] - v) <= g[0] * tol), None)
+            if g is None: amt.append([v, [l]])
+            elif g[1][-1] != l: g[1].append(l)
+    for v, ls in amt:
+        if len(ls) > 2: E.append(f'amount {v:,} said in {len(ls)} lines (max 2): ' + ' / '.join(ls))
+    names = Counter(n for l in lines for n in set(re.findall(r'(?<![가-힣])[가-힣]{1,3} (?:씨|할머니|할아버지)', l)))
+    for n, c in names.items():
+        if c > 6: E.append(f'"{n}" named in {c} lines (max 6): leave the subject out, as people do')
+    stems = [{w[:3] for w in re.findall(r'[가-힣]{2,}', l)} for l in lines]
+    for w, c in Counter(w for st in stems for w in st).items():
+        if c > max(5, len(lines) * 0.2): Wn.append(f'word "{w}…" in {c} of {len(lines)} lines')
+    for i in range(len(lines)):
+        for j in range(i + 1, len(lines)):
+            a, b = stems[i], stems[j]
+            if min(len(a), len(b)) >= 4 and len(a & b) / min(len(a), len(b)) >= 0.5:
+                Wn.append(f'same point twice? "{lines[i]}" / "{lines[j]}"')
+    return E, Wn
 
 
 # ---------------- voice ----------------
@@ -175,7 +210,7 @@ def make_voice(card, voice, work):
     instr = card.get('voice_instruct', INSTRUCT) if mode == 'slide' else None  # owner picked sample B (no instruct)
     def take(line):
         if qv:
-            return qv.synth(line, voice, tempo=LF_TEMPO if mode == 'slide' else 1.05, instruct=instr)
+            return qv.synth(line, voice, tempo=LF_TEMPO if mode == 'slide' else 1.05, instruct=instr, natural=True)
         w, _ = tts.synthesize(line, voice_style=st, lang='ko', speed=1.0, total_steps=32)
         return np.asarray(w, dtype=np.float32).squeeze()
     report = []; n = 0
@@ -187,16 +222,16 @@ def make_voice(card, voice, work):
             for g0 in range(0, len(say), 3):
                 grp = say[g0:g0 + 3]; tgt = hangulize(' '.join(grp)); best = None
                 import hashlib
-                key = hashlib.sha1(f"{' '.join(grp)}|{voice}|{LF_TEMPO}|{instr}".encode()).hexdigest()[:16]
+                key = hashlib.sha1(f"{' '.join(grp)}|{voice}|{LF_TEMPO}|{instr}|natural2".encode()).hexdigest()[:16]
                 cp = os.path.join(VCACHE, key + '.wav'); retake = [r for r in os.environ.get('LF_RETAKE', '').split('|') if r]
                 if os.path.exists(cp) and not any(r in ' '.join(grp) for r in retake):
                     best = (1.0, sf.read(cp)[0].astype(np.float32))  # same words, same voice settings: reuse the take
-                for _ in range(0 if best else 2):
+                for _ in range(0 if best else 3):  # best of up to 3 takes (2027-01-01: 0.88 let "재산이" through as "재선이")
                     y = take(' '.join(grp))
                     if not len(y) or np.abs(y).max() < 0.01: continue
                     sim = lcs_ratio(tgt, hangulize(hear(y)))
                     if best is None or sim > best[0]: best = (sim, y)
-                    if sim >= 0.88: break
+                    if sim >= 0.95: break
                 if best and best[0] >= 0.8:
                     os.makedirs(VCACHE, exist_ok=True); sf.write(cp, best[1], SR)
                     for k, piece in enumerate(split_lines(best[1], grp)): pieces[g0 + k] = piece
@@ -237,7 +272,9 @@ def make_voice(card, voice, work):
 
 INSTRUCT = None  # owner 2026-12-20 chose sample B (grouped lines, no instruct) over C (instruct); set card.voice_instruct to try one
 VCACHE = os.environ.get('LF_VCACHE', '/tmp/lf_voice_cache')  # reuse group takes across re-renders (edits re-voice only what changed)
-LF_TEMPO = 1.25  # owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌" — the slide-mode sample ran 4.85 syllables/s; 1.25 gives ~6
+# owner 2026-12-20 "좀 느려서 지루한 느낌" -> 1.25; owner 2027-01-01 "발음이 눌리는거" -> 1.2 with rubberband and longer pauses.
+# Measured on 4 real takes: words faster than 9.5 syllables/s 14 -> 5-7 of ~70, total length +10 %.
+LF_TEMPO = 1.2
 
 
 def split_lines(y, lines, win=0.7):
@@ -344,6 +381,13 @@ def draw_slide(card, ci, sl, reveal, count=1.0):
     if L == 'title':
         d.text((W / 2, 400), sl['heading'], font=F('B', fit(sl['heading'], 'B', 110, W - 200, 60, 'title')), fill=S['fg'], anchor='mm')
         if sl.get('sub'): d.text((W / 2, 540), sl['sub'], font=F('D', fit(sl['sub'], 'D', 56, W - 260, 34, 'title sub')), fill=S['acc'], anchor='mm')
+    elif L == 'big' and sl.get('photo'):  # a real photo behind the key moment (2027-01-01): dark scrim, light text
+        ph = Image.open(sl['photo']).convert('RGB'); k = max(W / ph.width, (H - 96) / ph.height)
+        ph = ph.resize((math.ceil(ph.width * k), math.ceil(ph.height * k))); x = (ph.width - W) // 2; y = (ph.height - H + 96) // 2
+        im.paste(ph.crop((x, y, x + W, y + H - 96)).point(lambda v: int(v * 0.38)), (0, 96)); d = ImageDraw.Draw(im)
+        d.text((W / 2, 230), sl['heading'], font=F('B', fit(sl['heading'], 'B', 84, W - 200, 44, 'heading')), fill=(255, 255, 255), anchor='mm')
+        d.text((W / 2, 480), count_up(sl['big'], count), font=F('B', fit(sl['big'], 'B', 200, W - 220, 80, 'big')), fill=(255, 214, 64), anchor='mm')
+        if sl.get('sub'): d.text((W / 2, 660), sl['sub'], font=F('D', fit(sl['sub'], 'D', 54, W - 260, 32, 'big sub')), fill=(255, 255, 255), anchor='mm')
     elif L == 'big':
         heading(d, sl['heading'])
         big = count_up(sl['big'], count)  # motion: the big number counts up on its first line

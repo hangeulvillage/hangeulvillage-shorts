@@ -22,6 +22,9 @@ fix it, then append the rule here (and in the run's lessons), so the next video 
 - Never clone a real person's voice (owner declined his own on 2026-12-15).
 - Words the voice misreads go in tools/voices/pronounce.json (용어 사전), not in the subtitles.
 
+- Long-form (owner 2027-01-01): must sound like a person talking. Never repeat a statement or an amount (max 2 lines per amount),
+  and no pressed words: compound nouns are spaced for the voice only (부양 의무자), tempo 1.2, natural pauses. Do not split numbers.
+
 ## Subtitles
 - Cut by meaning (at commas / sentence endings), ≤ ~26 characters a chunk, never mid-word (radar/longform.py chunks()).
 - Subtitles show the real spelling; the pronunciation dictionary only changes what the voice reads.

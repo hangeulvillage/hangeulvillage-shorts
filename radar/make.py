@@ -114,7 +114,8 @@ def lcs_ratio(a, b):
     for i in range(len(a)):
         for j in range(len(b)):
             m[i + 1][j + 1] = m[i][j] + 1 if a[i] == b[j] else max(m[i][j + 1], m[i + 1][j])
-    return m[-1][-1] / len(a)
+    # 2027-01-01: the voice said "이백이십일만 원대예요" twice and passed (ratio 1.0) -> extra speech lowers the score too
+    return (m[-1][-1] - max(0, len(b) - len(a) - 3)) / len(a)
 
 VOICE_STEPS, VOICE_SPEED = 32, 1.02  # 2026-11-06: higher quality, a bit slower = less robotic
 def make_voice(card, voice, work):

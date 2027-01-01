@@ -142,3 +142,12 @@ def test_number_parsers():
     assert nc.spoken_values('만 육십오 세 이상') == {65}
     assert nc.spoken_values('십이월 이십사일까지') == {12, 24}
     assert nc.spoken_values('혼자 사시면 이번 사업') == set()
+
+
+def test_repeats_and_stuttered_voice():
+    import longform
+    from make import lcs_ratio
+    E, _ = longform.repeats(['한 달 백오십만 원이에요.', '그래서 백오십만 원을 빼요.', '다시 백오십만 원이에요.'])
+    assert E and '1,500,000' in E[0]
+    assert not longform.repeats(['한 달 백오십만 원이에요.', '그래서 백오십만 원을 빼요.'])[0]
+    assert lcs_ratio('이백이십일만원대예요', '이백이십일만원대예요이백이십일만원대예요') < 0.5

@@ -39,6 +39,18 @@ a press release read aloud, and the dubbing sounded unnatural. That card listed 
 - One idea per line; join list items into a sentence ("공익활동, 역량활용, 공동체사업단 세 가지가 있어요").
 - Pauses come from punctuation: use commas where a person breathes.
 
+## Never say the same thing twice (owner 2027-01-01: "같은 말을 반복한다던지 … 진짜 사람이 말하는것 처럼 수정해")
+`validate` now refuses a card that breaks the first two; the rest come as warnings the writer must fix or judge.
+- One amount is spoken in at most 2 lines of the whole video (약 칠십만 and 약 칠십일만 count as the same). On later slides the
+  screen shows it and the voice says "화면에 나온 이 금액", "그만큼", "이 기준".
+- A persona is named in at most 6 lines. After the first time leave the subject out or say "이 집", "이분".
+- Each fact is explained once. The hook raises it, the chapter explains it, the myth slide says what to DO, and the check slide asks
+  only the question (no second explanation). Read every `same point twice?` warning and cut one of the two lines.
+- Vary the words: a noun in over a fifth of the lines (기준, 소득인정액, 생계급여) is replaced by "그 금액", "이 돈", or dropped.
+- Connect lines the way people do: "그럼", "근데요", "그러니까", and let a short line follow a long one.
+- The first `big` slide gets a `photo` (Pexels, `tools/pexels_pick.py`; objects or places, never a recognisable face).
+  The file must exist when `make` runs: save it in OUT and set the path.
+
 ## Review loop (writer + independent checkers)
 Run by the long-form scheduled task. Each checker is a separate subagent (Agent tool) that sees only the card and the evidence,
 not the writer's reasoning, so the work is not grading itself.
@@ -70,7 +82,7 @@ Reply ONLY JSON {scores, average, pass (avg ≥ 4.0, none < 3), rewrites, missin
 Save as `card.review = {facts: <2>, critic: <3>, rounds: n}` (keep the JSON as returned).
 
 ## Pace (owner 2026-12-20: "대화 자체가 좀 느려서 지루한 느낌")
-- The voice runs at tempo 1.25 in slide mode (~6 syllables/s, like Korean info channels); gaps 0.1 s between sentences,
+- Since 2027-01-01 (owner: "발음이 눌리는거") the voice runs at tempo 1.2 with rubberband and keeps pauses of 0.35 s; gaps 0.1 s between sentences,
   0.35 s at a screen change. `make` notes any line under 4.8 syllables/s.
 - Cut every line that only announces the next thing ("이 경우에 가장 먼저 볼 게 있어요", "바로 ○○이에요") or repeats the screen.
 - Change the screen at least every 20 s; a slide with more than 4 lines splits into two.
@@ -98,7 +110,12 @@ What the first render QA (2026-12-20) caught and the code now does: a checklist 
 (now one item per line when a slide has more lines than items, or set `reveal: [1,2,3,4,4,4]` per line), first syllables
 clipped at the cuts between lines (50 ms lead now), subtitles in Hangul numbers (now digits like the screen: `to_digits`),
 long lists of names that the voice slurs (write "공무원, 군인, 사립학교 교직원 연금" not four compound nouns), the same
-amount said 3–4 times (say it once in the hook, once with the exact figure, once in the check).
+amount said 3–4 times (max 2 lines since 2027-01-01, see "Never say the same thing twice").
+- The voice model can say a phrase twice by itself (2027-01-01: "이백이십일만 원대예요" ×2 passed the old check). Extra speech now lowers
+  the score in `lcs_ratio` (shorts and promos too) and the line is taken again; still read `heard` for repeats.
+- On a `calc` slide the answer goes in `total[1]` (the big orange side), the label in `total[0]`.
+- `lf_qa` also lists the words that sound pressed (Whisper word times). Retake those lines: `LF_RETAKE="part of line A|part of line B"`
+  before `make` (other takes come from the cache), or shorten the line.
 - Exact won amounts with many digits ("삼십사만 구천칠백 원") were heard as 33만 by both ears in 3 takes: say the rounded
   amount ("약 삼십오만 원") and leave the exact figure to the screen.
 

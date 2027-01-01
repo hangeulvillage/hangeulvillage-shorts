@@ -15,6 +15,23 @@ import longform as L  # noqa: E402
 from validate_card import num_values  # noqa: E402
 import soundfile as sf  # noqa: E402
 
+FAST = 9.5  # syllables/s inside one word: above this it sounds pressed (2027-01-01; a hint to listen to the line, not proof)
+
+
+def pressed(wav):
+    """-> ([(time, word, rate)], words measured) from Whisper word times over the whole narration."""
+    import librosa
+    from faster_whisper import WhisperModel
+    m = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8'); y, _ = librosa.load(wav, sr=16000); bad, n = [], 0
+    for s in m.transcribe(y, language='ko', word_timestamps=True)[0]:
+        for w in s.words:
+            syl = len(re.findall(r'[가-힣]', w.word)); d = w.end - w.start
+            if syl < 3 or d <= 0: continue  # word times of short words are too rough
+            n += 1
+            if syl / d > FAST: bad.append((w.start, w.word.strip(), syl / d))
+    return bad, n
+
+
 ANNOUNCE = re.compile(r'^(이제|자, |그럼 이제|다음은|먼저|이번에는)?.{0,12}(볼게요|알아볼게요|살펴볼게요|있어요\.)$')
 
 
@@ -56,6 +73,14 @@ def main():
         info = sf.info(f'{out}/work/{f}'); syl = len(re.findall(r'[가-힣]', l)); rate = syl / max(0.1, info.duration); rates.append(rate)
         if rate < 4.6: warn.append(f'slow line ({rate:.1f} syll/s): "{l}"')
         if rate > 8.5: warn.append(f'rushed line ({rate:.1f} syll/s): "{l}"')
+    if os.path.exists(f'{out}/work/voice.wav'):
+        bad, n = pressed(f'{out}/work/voice.wav'); by = {}
+        for t, w, r in bad:
+            k = next((k for k, x in enumerate(times) if x[0] - 0.1 <= t <= x[1] + 0.1), None)
+            if k is not None: by.setdefault(k, []).append(w)
+        share = len(bad) / max(1, n); print(f'pressed words: {len(bad)}/{n} ({share:.0%})')
+        for k, ws in by.items():
+            warn.append(f'pressed words {ws}: "{say[k]}" (LF_RETAKE="part of the line" make ..., or shorten it)')
     gaps = [b[0] - a[1] for a, b in zip(times, times[1:])] if times else []
     for k, g in enumerate(gaps):
         if g > 1.2: warn.append(f'{g:.1f} s silence after "{say[k]}"')

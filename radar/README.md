@@ -263,7 +263,8 @@ radar_videos.<id>.recut_of = long-form id. Recuts count as covering that program
 Not used: weekly round-up / summary videos (owner 2026-12-15: "주간 총정리 이런거는 빼주고").
 The no-repeat rule applies per series: never the same audience (changes), the same persona, or the same program (howto) twice.
 
-**Owner decisions 2026-12-20:** voice = sample B (lines read together per slide, no speaking-style instruction, tempo 1.25);
+**Owner 2027-01-01:** no repeated statements, no pressed words: tempo 1.2 (was 1.25), rules in LONGFORM_SCRIPT.md "Never say the same thing twice".
+**Owner decisions 2026-12-20:** voice = sample B (lines read together per slide, no speaking-style instruction);
 thumbnails = Nano Banana AI pictures by default (LONGFORM_SCRIPT.md "AI pictures"), Pexels only as a fallback;
 recut preview shorts of 2026-12-19 stay scheduled as they are.
 **Script v2 (2026-12-20, owner: "숫자 나열식의 뻔한 내용 … 더빙도 자연스럽지 않은거 같아 … 레퍼런스 … 하위 에이전트나 서로 검산하는 시스템")**

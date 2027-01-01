@@ -65,15 +65,17 @@ def unload():
     import gc; gc.collect()
 
 
-def _post(w, sr, tempo):
-    """Resample to SR, shorten long pauses, speed up, trim the ends."""
+def _post(w, sr, tempo, natural=False):
+    """Resample to SR, shorten long pauses, speed up, trim the ends. natural (long-form, 2027-01-01): longer pauses stay and
+    rubberband does the speed-up, which slurs fewer words than atempo."""
     with tempfile.TemporaryDirectory() as d:
         a, b = os.path.join(d, 'a.wav'), os.path.join(d, 'b.wav')
         import soundfile as sf
         sf.write(a, np.asarray(w, dtype=np.float32), sr)
-        af = 'silenceremove=stop_periods=-1:stop_duration=0.5:stop_threshold=-45dB:stop_silence=0.25'
+        stop, keep = (0.55, 0.35) if natural else (0.5, 0.25)
+        af = f'silenceremove=stop_periods=-1:stop_duration={stop}:stop_threshold=-45dB:stop_silence={keep}'
         if tempo and abs(tempo - 1) > 0.01:
-            af += f',atempo={tempo}'
+            af += f',rubberband=tempo={tempo}:formant=preserved' if natural else f',atempo={tempo}'
         af += ',afade=t=in:d=0.015'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', a, '-af', af, '-ar', str(SR), '-ac', '1', b], check=True)
         y, _ = sf.read(b)
@@ -98,6 +100,17 @@ def _pron(text):
     return text
 
 
+_COMPOUND = ('부양의무자', '부양 의무자'), ('생계급여', '생계 급여'), ('의료급여', '의료 급여'), ('주거급여', '주거 급여'), \
+    ('교육급여', '교육 급여'), ('중증장애인', '중증 장애인'), ('기준임대료', '기준 임대료'), ('소득인정액', '소득 인정액')
+
+
+def _space(text):
+    """Spacing for the voice only (subtitles unchanged): 부양의무자 -> 부양 의무자. Never split a number: 이백 이십일만 was
+    heard as 2021만 (2027-01-01)."""
+    for a, b in _COMPOUND: text = text.replace(a, b)
+    return text
+
+
 def raw(text, voice='sohee', max_sec=10):
     """One untouched take (samples, sr), capped at max_sec so a babbling take ends early. Used by pipeline/shorts/voice.say_word."""
     n = int(max_sec * 12.5)
@@ -110,9 +123,9 @@ def raw(text, voice='sohee', max_sec=10):
     return np.asarray(w[0], dtype=np.float32), sr
 
 
-def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=None):
+def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=None, natural=False):
     voice = voice.replace('qwen-', '').replace('qwen:', '')
-    text = _pron(text)
+    text = _space(_pron(text)) if natural else _pron(text)
     if voice == 'male':
         m = _model('base')
         if 'male' not in _prompt:
@@ -129,7 +142,7 @@ def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=N
             w, sr = m.generate_custom_voice(text=text, speaker='sohee', language=language, **({'instruct': instruct} if instruct else {}))
         except Exception as e:
             raise QwenUnavailable(f'generate failed: {e}')
-    return _post(w[0], sr, tempo)
+    return _post(w[0], sr, tempo, natural)
 
 
 def available():
