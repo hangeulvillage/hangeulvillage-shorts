@@ -10,6 +10,42 @@
    "portrait": true,
    "source": "pixabay",
    "status": "pending"
+  },
+  {
+   "id": "px169562",
+   "theme": "couple",
+   "len": 30,
+   "tags": "couple, silhouette, sunset, sun, tree, branch, grass, meadow, nature, landscape, evening, golden-hour, Netherlands, Drenthe, Dwingelderveld, national-park, walking, romantic, dusk, horizon",
+   "author": "Matthias_Groeneveld",
+   "page": "https://pixabay.com/videos/id-169562/",
+   "portrait": true,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": true
+  },
+  {
+   "id": "px20454",
+   "theme": "couple",
+   "len": 28,
+   "tags": "walk, couple, romantic, sky, romance, lovers, retirement, lifestyle, happiness, stroll, silhouettes, peaceful, love, trust, people, friendship, ocean, sea, sunset, silhouette",
+   "author": "ChristianBodhi",
+   "page": "https://pixabay.com/videos/id-20454/",
+   "portrait": false,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": true
+  },
+  {
+   "id": "px229069",
+   "theme": "couple",
+   "len": 18,
+   "tags": "elderly woman, senior, caregiver, nurse, wheelchair, support, compassion, care, comfort, hand, shoulder, touch, assistance, patient, healthcare, smile, trust, close-up, indoor, mobility",
+   "author": "Amorn_mimi",
+   "page": "https://pixabay.com/videos/id-229069/",
+   "portrait": false,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": true
   }
  ]
 }
