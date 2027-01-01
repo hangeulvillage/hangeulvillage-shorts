@@ -5,7 +5,7 @@ at the sheet and moves the good ones to silver/clips (see silver/README.md "Auto
   python3 silver/restock.py                  top up themes that are short of clips
   python3 silver/restock.py --count 1 --theme pet   force
 """
-import argparse, json, os, pathlib, subprocess, sys, urllib.error, urllib.parse, urllib.request
+import argparse, json, os, pathlib, re, subprocess, sys, urllib.error, urllib.parse, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
 STOCK, CLIPS = ROOT / 'stock', ROOT / 'clips' / 'clips.json'
@@ -18,7 +18,7 @@ QUERIES = {
     'daily': ['elderly woman cooking', 'senior gardening', 'grandmother'],
     'couple': ['elderly couple', 'senior couple', 'old couple walking'],
 }
-SENIOR = ('grandm', 'grandp', 'grandf', 'elder', 'senior', 'old-man', 'old man', 'old-woman', 'old woman', 'old-couple', 'old couple', 'pension', 'retire')
+SENIOR = re.compile(r'\b(grandm\w*|grandp\w*|grandf\w*|elderly|elder|elders|senior|seniors|pensioners?|old[ -](man|woman|couple|people|age|lady))\b')
 NO_SENIOR_NEEDED = ('pet', 'mother')   # elsewhere a clip without a senior tag is skipped
 MIN_PER_THEME, MAX_PENDING = 3, 8
 MIN_S, MAX_S, KEEP_S = 12, 90, 30
@@ -41,7 +41,7 @@ def best_file(hit):
 
 
 def senior(hit):
-    return any(w in hit['tags'].lower() for w in SENIOR)
+    return bool(SENIOR.search(hit['tags'].lower()))
 
 
 def fetch(hit, v, theme):
@@ -97,6 +97,7 @@ def main():
                     pool.setdefault(h['id'], (h, v))
         ranked = sorted(pool.values(), key=lambda x: (not senior(x[0]), x[1]['height'] <= x[1]['width'], -x[0]['likes']))
         print(f'{theme}: {len(ranked)} candidates, {sum(x[1]["height"] > x[1]["width"] for x in ranked)} portrait')
+        idx.setdefault('supply', {})[theme] = dict(left=len(ranked), portrait=sum(x[1]['height'] > x[1]['width'] for x in ranked))
         for h, v in ranked[:need + 3]:
             if not need:
                 break

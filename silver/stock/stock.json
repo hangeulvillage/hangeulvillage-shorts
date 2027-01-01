@@ -20,8 +20,9 @@
    "page": "https://pixabay.com/videos/id-169562/",
    "portrait": true,
    "source": "pixabay",
-   "status": "pending",
-   "senior_tag": true
+   "status": "rejected",
+   "senior_tag": true,
+   "why": "only a sunset, no people"
   },
   {
    "id": "px20454",
@@ -32,8 +33,9 @@
    "page": "https://pixabay.com/videos/id-20454/",
    "portrait": false,
    "source": "pixabay",
-   "status": "pending",
-   "senior_tag": true
+   "status": "rejected",
+   "senior_tag": true,
+   "why": "silhouettes, second person cut off"
   },
   {
    "id": "px229069",
