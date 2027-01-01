@@ -19,7 +19,8 @@ QUERIES = {
     'couple': ['elderly couple', 'senior couple', 'old couple walking'],
 }
 SENIOR = re.compile(r'\b(grandm\w*|grandp\w*|grandf\w*|elderly|elder|elders|senior|seniors|pensioners?|old[ -](man|woman|couple|people|age|lady))\b')
-NO_SENIOR_NEEDED = ('pet', 'mother')   # elsewhere a clip without a senior tag is skipped
+NEED = {'pet': re.compile(r'\b(dogs?|cats?|pupp\w+|kittens?)\b'), 'mother': re.compile(r'\bdaughter\b')}   # every other theme needs a senior tag
+SKIP = re.compile(r'\b(hospital|medical|dementia|alzheimers?|club|war memorial|funeral)\b')   # not a warm family short
 MIN_PER_THEME, MAX_PENDING = 3, 8
 MIN_S, MAX_S, KEEP_S = 12, 90, 30
 
@@ -42,6 +43,11 @@ def best_file(hit):
 
 def senior(hit):
     return bool(SENIOR.search(hit['tags'].lower()))
+
+
+def fits(hit, theme):
+    t = hit['tags'].lower()
+    return bool(NEED.get(theme, SENIOR).search(t)) and not SKIP.search(t)
 
 
 def fetch(hit, v, theme):
@@ -105,7 +111,7 @@ def main():
             for h in api(q, key):
                 v = best_file(h)
                 if v and MIN_S <= h['duration'] <= MAX_S and f"px{h['id']}" not in seen and not h.get('isAiGenerated') \
-                        and (senior(h) or theme in NO_SENIOR_NEEDED):
+                        and fits(h, theme):
                     pool.setdefault(h['id'], (h, v))
         ranked = sorted(pool.values(), key=lambda x: (not senior(x[0]), x[1]['height'] <= x[1]['width'], -x[0]['likes']))
         print(f'{theme}: {len(ranked)} candidates, {sum(x[1]["height"] > x[1]["width"] for x in ranked)} portrait')

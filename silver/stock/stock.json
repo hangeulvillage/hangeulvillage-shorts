@@ -9,7 +9,7 @@
    "page": "https://pixabay.com/videos/id-170617/",
    "portrait": true,
    "source": "pixabay",
-   "status": "pending"
+   "status": "approved"
   },
   {
    "id": "px169562",
@@ -46,7 +46,7 @@
    "page": "https://pixabay.com/videos/id-229069/",
    "portrait": false,
    "source": "pixabay",
-   "status": "pending",
+   "status": "approved",
    "senior_tag": true
   }
  ],

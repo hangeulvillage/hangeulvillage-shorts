@@ -18,7 +18,7 @@ Taken:
 
 Not taken (owner told why on 2026-12-24): downloading other creators' videos (TikTok/Douyin/YouTube) and re-uploading them
 with captions ("수입 쇼츠"). That is copyright infringement and YouTube's reused-content policy blocks monetisation channel-wide;
-a terminated channel can also take the owner's other channels down. **Only footage we may use:** Pexels videos (free licence,
+a terminated channel can also take the owner's other channels down. **Only footage we may use:** Pexels or Pixabay videos (free licences,
 modification and commercial use allowed), or our own/AI pictures. Our narration + story + captions are the added value.
 
 ## Making one short
@@ -55,6 +55,20 @@ Pexels clips (≥ 15 s, warm senior/family scenes; trigger downloads with a page
 (`-an -vf scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920 -crf 24 -preset veryfast`), add to clips.json.
 When fewer than 4 unused clips are left and the PC is not reachable, tell the owner in the final message:
 "은빛 영상 재료가 N개 남았어요. PC에서 Claude 앱을 연 채로 '은빛 영상 채워줘'라고 보내 주세요."
+
+## Automatic restock from Pixabay (since 2027-01-01, owner: "내 컴퓨터에 받지 말고 깃허브에 직접 … 승인 없이 자동으로")
+GitHub Actions (`.github/workflows/silver-restock.yml`, daily 12:23 KST) runs `silver/restock.py`: themes with fewer than 3 unused
+clips get candidates from the official Pixabay API (Pixabay Content License: commercial use and editing allowed, no credit required).
+Nothing touches the PC. Key = repository secret PIXABAY_API_KEY: never print it, never ask the owner for it in chat.
+Candidates wait in `silver/stock/` (`px<id>.mp4` + `.jpg` contact sheet + stock.json, status "pending").
+REVIEW (every daily run, before choosing a clip): Read each pending sheet. Good = people or animal clearly visible, nobody cut off by the
+crop, calm, warm, sharp. Good → `git mv` the mp4 to `silver/clips/`, add it to clips.json (id "px…", len, scene, theme, used_for null,
+source "pixabay", author), delete the jpg, status "approved". Bad → delete mp4 + jpg, status "rejected" + why. Keep the stock.json entry, so it is not
+fetched again. Tags are often wrong: trust only the frames.
+Force a fetch: push `silver/stock/request.json` {"count": 2, "theme": "pet"}. {"survey": true} only counts what exists.
+LIMIT (survey 2027-01-01): Pixabay has few seniors (1–17 tagged clips per theme, mostly landscape, often medical) but plenty of pets. It supplements Pexels,
+it does not replace it. Pexels paused new API keys on 2027-01-01; if they open again, switch restock.py to the Pexels API.
+For a px clip the description says "영상: Pixabay 무료 영상(작가명)" instead of Pexels.
 
 ## YouTube upload blocked by the vidIQ Chrome extension (2026-12-25)
 When the Studio upload dialog opens, the vidIQ extension injects its own panel ("Optimize 점수 …"); from then on every
@@ -99,7 +113,7 @@ of 12/26). Make tomorrow's short. Skip it if silver/log.json already fills that 
 1. `git pull`; read this file, `silver/log.json` (clips already used — never reuse a Pexels id) and the edit-rules skill.
 0. FIRST: if `silver/ready/` holds a finished short for an empty slot (made earlier but blocked at upload), upload that
    one (skip steps 2–5 for it; reopen its Studio draft with "초안 수정" if one exists) and delete it from ready/ after upload.
-2. CLIP + THEME: `silver/test.json`: first do "Theme test" steps 1–2, then take the `plan` entry for tomorrow's date (theme, clip).
+2. CLIP + THEME: first review pending clips ("Automatic restock from Pixabay"). Then `silver/test.json`: first do "Theme test" steps 1–2, then take the `plan` entry for tomorrow's date (theme, clip).
    No entry → pick by the decision rule there. No PC folder and no Pexels download needed. If no clip of the theme is left,
    use the next best theme and tell the owner (see "Clip library"). If the PC's Downloads folder is connected and a leading
    theme has fewer than 3 unused clips, restock THAT theme.

@@ -168,6 +168,24 @@
    "scene": "white-haired man with headphones plays a video game on the sofa, popcorn bucket in front, smiling and concentrating",
    "used_for": "2027-01-01_grandpa-game",
    "theme": "fun"
+  },
+  {
+   "id": "px170617",
+   "len": 19,
+   "scene": "WHITE CAT walks along piano keys toward the camera, sniffs the keys (no person: say 고양이)",
+   "used_for": null,
+   "theme": "pet",
+   "source": "pixabay",
+   "author": "u_g0anzkkvlg"
+  },
+  {
+   "id": "px229069",
+   "len": 18,
+   "scene": "close-up: an older woman in a white shirt, another person's hands clasp hers on her shoulder (faces cut off; do not claim who they are)",
+   "used_for": null,
+   "theme": "daily",
+   "source": "pixabay",
+   "author": "Amorn_mimi"
   }
  ]
 }
