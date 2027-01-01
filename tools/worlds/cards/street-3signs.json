@@ -1,0 +1,74 @@
+{
+ "id": "street-3signs",
+ "world": "street",
+ "copy": {
+  "top": "Can you read Seoul?",
+  "level": "Level",
+  "end": "How many did you get?"
+ },
+ "signs": [
+  {
+   "ko": "커피",
+   "rom": "keo-pi",
+   "en": "Coffee",
+   "pic": "☕"
+  },
+  {
+   "ko": "약국",
+   "rom": "yak-guk",
+   "en": "Pharmacy",
+   "pic": "💊"
+  },
+  {
+   "ko": "노래방",
+   "rom": "no-rae-bang",
+   "en": "Karaoke",
+   "pic": "🎤"
+  }
+ ],
+ "beats": [
+  {
+   "v": "look",
+   "i": 0,
+   "say": "읽어 보세요!",
+   "min": 2.2
+  },
+  {
+   "v": "ans",
+   "i": 0,
+   "say": "커피",
+   "word": true,
+   "min": 1.4
+  },
+  {
+   "v": "look",
+   "i": 1,
+   "min": 2.7
+  },
+  {
+   "v": "ans",
+   "i": 1,
+   "say": "약국",
+   "word": true,
+   "min": 1.5
+  },
+  {
+   "v": "look",
+   "i": 2,
+   "min": 3.0
+  },
+  {
+   "v": "ans",
+   "i": 2,
+   "say": "노래방",
+   "word": true,
+   "min": 1.7
+  },
+  {
+   "v": "end",
+   "i": 2,
+   "say": "몇 개 맞혔어요?",
+   "min": 2.0
+  }
+ ]
+}

@@ -150,3 +150,21 @@ session cut) can be resumed by the watchdog task without redoing finished steps.
   jiwongeumradar.tistory.com, AdSense results. 숨고/크몽 mail does not arrive here. Never send, forward, delete or label.
 - **Google Calendar** (l0615p@gmail.com): add all-day events only for owner-visible milestones (first uploads, review dates).
   No invites to other people. Calendar time zone is UTC, so use all-day events or state Asia/Seoul.
+
+## 11. New looks: no two videos in a row may look alike (owner 2027-01-01) — THIS SECTION WINS OVER THE TASK PROMPTS
+Owner: "지금의 영상 컨텐츠 반복형이 아니라 독창성을 가해서 영상마다 차별점을 더 주어서 만들어줘 … 한글빌리지 그리고 … 티스토리 이런거 전부 포함해서".
+Why: 185+ HV videos used one block screen and the radar used one card screen in five colours. YouTube also excludes templated,
+mass-produced videos from monetization. Looks live in `tools/worlds` (`flip`, `chat`, `street`, `receipt`, `ox`).
+- **HV daily (step 3): two videos a day, not three.** Video 1 = `cd pipeline && python3 shorts/world_batch.py next OUT --date <tomorrow>`
+  (next entry of `worlds_bank.json`; commit the file). It writes video.mp4, copy.txt (same sections as batch.py), qa.jpg, manifest.json.
+  shorts doc: format "W", world, bank_id. Video 2 = one old-look B or Q video as before (comment requests and remake_queue first): it is the
+  comparison. No localized video (config.local_per_day = 0). Proofreading gate 3b for video 1: read qa.jpg and frame 0. YouTube, phone kit
+  and Facebook: video 1 goes first everywhere (YouTube every day; the every-other-day rule now covers only video 2).
+  `world_batch.py check` shows what is left; under 4 entries, write 6 more (checked Korean, neighbours differ) and, once a month, draw one new look.
+- **Radar daily:** every card has `world_card` or `"look": "classic"`; `run.py` refuses the same look twice in a row and classic more than
+  once in 4. See radar/README.md "Looks".
+- **은빛이야기:** alternate the normal look and `"look": "letter"` (silver/README.md "Letter look").
+- **Tistory:** every long post takes a `shape` that the last 3 posts did not use (radar/README.md "Long Tistory posts").
+- **What decides the next month (weekly tasks, Monday):** per look, median 48 h views (HV: Facebook; radar and 은빛: YouTube) once it has 3 videos.
+  A look at 2x the median of the others gets every second slot; a look at under half of it after 4 videos is dropped and replaced by a new one.
+  Write the table into the weekly report. Never claim a cause from fewer than 3 videos.

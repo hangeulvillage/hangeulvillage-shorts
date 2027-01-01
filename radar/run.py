@@ -23,6 +23,7 @@ import argparse, datetime as dt, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from validate_card import validate, check_duplicate, check_length_variant  # noqa: E402
+from world import check_look  # noqa: E402
 
 
 def out(obj, code):
@@ -45,11 +46,11 @@ def cmd_make(a, extra):
     card = json.load(open(a.card))
     today = dt.date.fromisoformat(a.today) if a.today else None
     E, W = validate(card, today)
-    E = E + check_duplicate(card) + check_length_variant(card)
+    E = E + check_duplicate(card) + check_length_variant(card) + check_look(card)
     if E:
         out({'ok': False, 'step': 'validate', 'errors': E, 'warnings': W}, 1)
     os.makedirs(a.out, exist_ok=True)
-    cmd = [sys.executable, os.path.join(HERE, 'make.py'), a.card, a.out] + extra
+    cmd = [sys.executable, os.path.join(HERE, 'world.py' if card.get('world_card') else 'make.py'), a.card, a.out] + extra
     res = None
     for attempt in (1, 2):
         res = subprocess.run(cmd, capture_output=True, text=True)

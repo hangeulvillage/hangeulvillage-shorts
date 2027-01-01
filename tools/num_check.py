@@ -61,6 +61,7 @@ def _sino(word):
 def spoken_values(say):
     """Numbers read out in Korean words: '백삼십만 개' -> {1300000}; '십사만 팔천 개' -> {148000}; '십이월 이십사일' -> {12, 24}.
     Lone '만' ("만 육십오 세" = full age) and particles like '이' before a space are ignored."""
+    say = say.replace('가구', '가족')  # 2027-01-01: '장애인 가구만' was read as 구만 = 90,000
     toks = [(m.group(0), m.start(), m.end()) for m in re.finditer('[%s]+' % NUMCH, say)]
     merged = []
     for w, a, b in toks:  # "십사만 팔천", "일억 삼천만": a word ending in 만/억 continues across one space

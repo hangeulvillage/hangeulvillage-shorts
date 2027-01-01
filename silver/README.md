@@ -81,6 +81,13 @@ Grandchild shorts every other day, another theme on the days between. Same slot 
    two hits). Name the real subject: 강아지, 고양이, 할아버지, 엄마와 딸. Never "손녀" when no girl is visible, never a made-up story.
    Vague titles ("오래된 부부의 온기") are out.
 
+## Letter look (since 2027-01-01, owner: "영상마다 차별점을 더 주어서")
+Every other day the card sets `"look": "letter"`: no title on the picture; a cream note fills up line by line in serif type
+(`note_y` = top of the paper, default 972; move it so that no face is covered, e.g. 190). Lines: 5, each ≤ 20 characters, no " / " needed.
+First line = who it is for ("할머니께"), last line = the warm one. It speaks to the person in the clip about what the clip shows; no invented
+biography, and the description says "영상 속 인물과 관계없는 글이에요". Title (YouTube) still follows the Theme-test title rule.
+Log `look` in log.json and compare letter vs normal next to the themes.
+
 ## Channel
 은빛이야기 · @은빛이야기-p8j · Studio channel id **UCd1BVbxldA-97eDHquoVE-g**. Description updated 2026-12-24 (Pexels + AI voice
 disclosed). Old long videos (13, 2025) left as they are.

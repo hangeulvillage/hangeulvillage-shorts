@@ -79,6 +79,18 @@ on screen, trust the screen and continue (the dialog DOM can change); note it as
 - Title ≤ 60 chars: audience + amount + action + (M/D 마감). No exaggeration ("누구나", "무조건" are banned)
   and no promise that the viewer will be selected.
 
+## Looks (since 2027-01-02, owner: "영상마다 차별점을 더 주어서") — wins over the daily prompt
+Each card keeps all its usual fields (facts, evidence, beats: the blog and captions use them) and adds `world_card`, the script of the video.
+Pick the look that suits the topic, never yesterday's look (`radar/world.py check_look`). Samples: `tools/worlds/cards/radar-*.json`.
+- `chat`: a family text conversation. The parent says the common misunderstanding, the child answers, 2 cards carry the facts. Two voices.
+- `receipt`: the money printed line by line. For programs with an amount that can be worked out for one household (example figures in `assumed`).
+- `ox`: two or three O/X questions; at least one answer must surprise. For programs with several conditions.
+- `classic`: the old card look, at most once in 4 videos (`"look": "classic"`, no world_card).
+Rules: the source on screen (`foot` or `brand`: "출처: …"), "예시" on every made-up household, 15–35 s, one fact said once, last beat = one
+action. An exclusion that changes who qualifies (a region, an age) must be on screen, not only in the description. Every number needs an
+evidence quote. The checker agent reads the world_card too. thumb.jpg = the first frame.
+When three looks all feel used up, draw a new one in `tools/worlds/worlds.html` instead of recolouring.
+
 ## Number double-check (owner approved 2026-12-15)
 Every line with money, dates or counts is heard twice: the Korean ASR (sherpa, `expect`/similarity) and Whisper (`tools/num_check.py`,
 faster-whisper small; numbers from `cap` digits, else from the Korean number words in `say`). Both fail → QA issue (fix the line).
@@ -213,7 +225,13 @@ headings and the same footer. **This section wins over the 5d text in the daily 
 - Fields: `title`, `lead` (2 paragraphs), `sections` [{`kind`, `h`, `blocks`}], optional `also_cards` (cards whose evidence is also
   used), `assumed` (only the made-up numbers of the example: age, a round price), `source`, `source_urls`, `checked`.
   Blocks: text (`**bold**`), `{"ul"|"ol": []}`, `{"table": [[k, v]]}`, `{"qa": [[q, a]]}`, `{"links": [[title, url]]}`, `"@video"`.
-- Four kinds are required: `example` (one person in a real situation, worked through to what they get), `mistakes`, `compare` (a similar
+- **Shape (since 2027-01-02, wins over the next line):** set `shape` and `seq` (last seq + 1). A shape may not repeat within 3 posts, and the
+  old order example → mistakes → compare → qa is refused. Shapes: `story` (one family's month told in scenes; section kind `example`),
+  `calc` (two or three households side by side in tables; kinds `example`, `table`), `versus` (two programs, which one first; `compare`),
+  `myth` (what people believe, checked one by one; `mistakes`), `steps` (the application hour by hour with what to say on the phone; `steps`),
+  `letter` (to a mother or father, second person; `letter`). Each post adds one thing other blogs do not have: our own worked example, phone
+  script or checklist. Title, first sentence and section count differ from the last 3 posts.
+- Before 2027-01-02 four kinds were required: `example` (one person in a real situation, worked through to what they get), `mistakes`, `compare` (a similar
   program and how to choose), `qa`. Add what the reader needs that day: documents and where to get them, what to say on the phone.
 - 2,000+ characters, usually 2,500–3,000. Write for someone's mother or father, plainly. Never pad.
 - Change the order, the headings and the opening every time; do not reuse sentences. `check_long` stops a heading used before,

@@ -87,6 +87,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 LONG_DIR = os.path.join(HERE, 'blog_long')
 LONG_FROM = '2026-12-29'   # cards published from this day need a long post
 KINDS = ('example', 'mistakes', 'qa', 'compare')
+# 2027-01-01 (owner: no more repeating posts): the first six long posts all ran example -> mistakes -> compare -> qa. Each post now
+# takes one shape, different from the three posts before it. shape -> the section kinds it must have.
+SHAPES = {'story': ('example',), 'calc': ('example', 'table'), 'versus': ('compare',), 'myth': ('mistakes',), 'steps': ('steps',), 'letter': ('letter',)}
+SHAPE_FROM = '2027-01-02'
 
 def rich(t):
     return re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', E(t))
@@ -128,7 +132,17 @@ def check_long(card, post):
     n = len(re.sub(r'\s+', ' ', t))
     if n < 2000: issues.append(f'only {n} chars (need 2000)')
     kinds = [s.get('kind') for s in post['sections']]
-    issues += [f'missing section kind: {k}' for k in KINDS if k not in kinds]
+    day = post.get('checked') or card.get('publish_date', '')
+    if day < SHAPE_FROM: issues += [f'missing section kind: {k}' for k in KINDS if k not in kinds]
+    else:
+        sh = post.get('shape'); need = SHAPES.get(sh)
+        if not need: issues.append(f'"shape" must be one of {list(SHAPES)}')
+        else: issues += [f'shape {sh} needs a section of kind: {k}' for k in need if k not in kinds]
+        prev = sorted((o for o in (dict(json.load(open(f)), _f=f) for f in glob.glob(os.path.join(LONG_DIR, '*.json')))
+                       if o.get('shape') and os.path.basename(o['_f']) != card['id'] + '.json'), key=lambda o: o.get('seq', 0))
+        if sh in [o['shape'] for o in prev[-3:]]: issues.append(f'shape {sh} was used in the last 3 posts')
+        if post.get('seq') != (prev[-1]['seq'] + 1 if prev else 1): issues.append(f'"seq" must be {prev[-1]["seq"] + 1 if prev else 1}')
+        if sum(k in KINDS for k in kinds) > 2: issues.append('more than 2 of example/mistakes/qa/compare: that is the old template')
     # every number is in the card or in a saved official page; made-up example values are listed in "assumed"
     src = json.dumps(card, ensure_ascii=False)
     for cid in [card['id']] + post.get('also_cards', []):

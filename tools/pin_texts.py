@@ -10,6 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'pipeline', 'sh
 import i18n
 
 EN = {
+    'W': 'Did you get it right? Comment your answer and the next one you want to see!',
     'Q': 'Got it right? Comment the next English word you want to see in Hangul.',
     'V': 'What was your answer? Comment 1 or 2 and we will make the next quiz harder.',
     'D': 'Which Korean word should we build next? Comment it!',

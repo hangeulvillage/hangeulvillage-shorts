@@ -36,27 +36,32 @@
   {
    "date": "2027-01-02",
    "theme": "grandchild",
-   "clip": "8308612"
+   "clip": "8308612",
+   "look": "letter"
   },
   {
    "date": "2027-01-03",
    "theme": "mother",
-   "clip": "5493991"
+   "clip": "5493991",
+   "look": "normal"
   },
   {
    "date": "2027-01-04",
    "theme": "grandchild",
-   "clip": "8308938"
+   "clip": "8308938",
+   "look": "letter"
   },
   {
    "date": "2027-01-05",
    "theme": "pet",
-   "clip": "5961968"
+   "clip": "5961968",
+   "look": "normal"
   },
   {
    "date": "2027-01-06",
    "theme": "fun",
-   "clip": "6829949"
+   "clip": "6829949",
+   "look": "letter"
   }
  ],
  "baseline_2026-12-28": {

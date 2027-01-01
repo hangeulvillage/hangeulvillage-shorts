@@ -52,3 +52,4 @@ fix it, then append the rule here (and in the run's lessons), so the next video 
 - Higgsfield images / Katana style transfer: paid, not connected; our code-drawn graphics cover thumbnails and motion.
 - Whisper: our Korean ASR (sherpa-onnx) already checks every narration line; re-recorded human footage is not used.
 - 2026-12-24 (owner "전부 적용해줘", senior-shorts lessons): Shorts text stays out of YouTube's covered areas (bottom 20 %, right 13 % below mid-screen); captions max two short lines, clean bold font, one accent colour. Senior audiences want calm, readable shots: speed up talk, not cuts.
+- 2027-01-01 (owner: "반복형이 아니라 독창성을 가해서 영상마다 차별점"): every channel rotates looks; never the same look twice in a row (OPERATIONS.md §11). A new colour is not a new look.

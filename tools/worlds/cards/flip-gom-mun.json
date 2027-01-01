@@ -1,0 +1,54 @@
+{
+ "id": "flip-gom-mun",
+ "world": "flip",
+ "a": {
+  "ko": "곰",
+  "en": "bear",
+  "rom": "gom",
+  "pic": "bear"
+ },
+ "b": {
+  "ko": "문",
+  "en": "door",
+  "rom": "mun",
+  "pic": "door"
+ },
+ "next": "논",
+ "copy": {
+  "ask": "Can you read\nthis Korean word?",
+  "read": "Easy. But watch this.",
+  "turn": "Turn it upside down…",
+  "turned": "It's a different word!",
+  "read2": "Same block, upside down!",
+  "end": "What does this one become?"
+ },
+ "beats": [
+  {
+   "v": "ask",
+   "say": "읽을 수 있어요?",
+   "min": 2.3
+  },
+  {
+   "v": "read",
+   "say": "곰",
+   "word": true,
+   "min": 1.5
+  },
+  {
+   "v": "turn",
+   "say": "거꾸로 돌려 볼까요?",
+   "min": 2.6
+  },
+  {
+   "v": "read2",
+   "say": "문",
+   "word": true,
+   "min": 2.0
+  },
+  {
+   "v": "end",
+   "say": "이건 뭐가 될까요?",
+   "min": 2.6
+  }
+ ]
+}

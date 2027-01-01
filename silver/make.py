@@ -57,6 +57,22 @@ def caption_layer(cap):
     return im
 
 
+def serif(s): return ImageFont.truetype(FD + 'NotoSerifCJK-Bold.ttc', s, index=1)
+
+
+def letter_layer(lines, k, y=972):
+    """Look "letter" (2027-01-01): no title on top; a handwritten-style note on cream paper fills up line by line."""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([88, 988, 952, 1528], 14, fill=(0, 0, 0, 70)); d.rounded_rectangle([80, 972, 944, 1512], 14, fill=(255, 250, 236, 244))
+    for j in range(6): d.line([130, 1068 + j * 80, 894, 1068 + j * 80], fill=(226, 208, 178, 255), width=3)
+    for j, t in enumerate(lines[:k + 1]):
+        s = 54
+        while d.textlength(t, font=serif(s)) > 750: s -= 2
+        d.text((136, 1034 + j * 80), t, font=serif(s), fill=(66, 46, 34) if j < k else (176, 62, 40), anchor='lm')
+    out = Image.new('RGBA', (W, H), (0, 0, 0, 0)); out.paste(im, (0, y - 972))
+    return out
+
+
 def music(dur):
     """Soft, slow original piano-like arpeggio (no third-party music)."""
     n = int(dur * SR); out = np.zeros(n, np.float32); bpm = 66; beat = 60 / bpm
@@ -93,13 +109,14 @@ def main():
     seg = card['end'] - card['start']; dur = round(min(seg, max(t_prev_end + 1.3, 12.0)), 2)
     if t_prev_end + 0.8 > seg: print(f'WARN: narration {t_prev_end:.1f}s is longer than the clip segment {seg:.1f}s')
     # 2) overlays
-    title_layer(*card['title']).save(f'{out}/title.png')
+    note = card.get('look') == 'letter'
+    (Image.new('RGBA', (W, H), (0, 0, 0, 0)) if note else title_layer(*card['title'])).save(f'{out}/title.png')
     sy = int(card.get('shift_y', 0))  # optional: move the picture down (black band on top) when faces sit under the title
     shift = f',pad=1080:{1920 + sy}:0:{sy}:color=black,crop=1080:1920:0:0' if sy else ''
     filt, inputs = [f'[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920{shift},setsar=1,fps=30[v0]', '[v0][1:v]overlay=0:0:shortest=1[v1]'], ['-loop', '1', '-i', f'{out}/title.png']
     last = 'v1'
     for i, ln in enumerate(card['lines']):
-        caption_layer(ln['cap']).save(f'{out}/cap{i}.png'); inputs += ['-loop', '1', '-i', f'{out}/cap{i}.png']
+        (letter_layer([x['cap'].replace(' / ', ' ') for x in card['lines']], i, card.get('note_y', 972)) if note else caption_layer(ln['cap'])).save(f'{out}/cap{i}.png'); inputs += ['-loop', '1', '-i', f'{out}/cap{i}.png']
         a = ln['_t0'] - 0.1; b = (card['lines'][i + 1]['_t0'] - 0.1) if i + 1 < len(card['lines']) else dur
         filt.append(f'[{i + 2}:v]format=rgba,fade=in:st={a:.2f}:d=0.25:alpha=1[c{i}]')
         filt.append(f"[{last}][c{i}]overlay=0:0:shortest=1:enable='between(t,{a:.2f},{b:.2f})'[v{i + 2}]"); last = f'v{i + 2}'

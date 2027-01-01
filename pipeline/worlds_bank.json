@@ -1,0 +1,442 @@
+{
+ "_note": "Vetted looks bank for Hangeul Village (2027-01-01). Order = publish order; neighbours never share a look. used = publish date.",
+ "entries": [
+  {
+   "id": "street-night",
+   "world": "street",
+   "top": "Can you read Seoul?",
+   "yt": "Can you read 3 signs in Seoul? Level 3 is hard",
+   "signs": [
+    [
+     "커피",
+     "keo-pi",
+     "Coffee",
+     "☕"
+    ],
+    [
+     "약국",
+     "yak-guk",
+     "Pharmacy",
+     "💊"
+    ],
+    [
+     "노래방",
+     "no-rae-bang",
+     "Karaoke",
+     "🎤"
+    ]
+   ],
+   "used": null
+  },
+  {
+   "id": "flip-gom-mun",
+   "world": "flip",
+   "a": [
+    "곰",
+    "bear",
+    "gom",
+    "🐻"
+   ],
+   "b": [
+    "문",
+    "door",
+    "mun",
+    "🚪"
+   ],
+   "next": "논",
+   "colors": [
+    "#ff5a4e",
+    "#0fa3a3"
+   ],
+   "used": null
+  },
+  {
+   "id": "chat-kkk",
+   "world": "chat",
+   "title": [
+    "Your Korean friend texts",
+    "ㅋㅋㅋㅋ ... what?"
+   ],
+   "open": "I fell asleep in Korean class 😭",
+   "words": [
+    {
+     "text": "ㅋㅋㅋㅋㅋ",
+     "big": "ㅋ = k",
+     "small": "kkkkk = hahaha",
+     "say": "웃는 소리예요.",
+     "tiny": "She is laughing with you",
+     "reply": "is that bad??"
+    },
+    {
+     "text": "ㅇㅋ",
+     "big": "ㅇㅋ = OK",
+     "small": "the first letters of 오케이",
+     "say": "오케이.",
+     "tiny": "",
+     "reply": ""
+    }
+   ],
+   "tease": "ㅂㅂ",
+   "band": "#5b3df5",
+   "contact": "민지 Minji",
+   "avatar": "👩🏻",
+   "tone": "dark",
+   "used": null
+  },
+  {
+   "id": "street-names1",
+   "world": "street",
+   "top": "Whose name is on the sign?",
+   "yt": "Can you read these 3 names in Korean?",
+   "signs": [
+    [
+     "하니",
+     "ha-ni",
+     "Hanni",
+     "✨"
+    ],
+    [
+     "제니",
+     "je-ni",
+     "Jennie",
+     "💫"
+    ],
+    [
+     "필릭스",
+     "pil-lik-seu",
+     "Felix",
+     "⭐"
+    ]
+   ],
+   "used": null
+  },
+  {
+   "id": "flip-non-guk",
+   "world": "flip",
+   "a": [
+    "논",
+    "rice field",
+    "non",
+    "🌾"
+   ],
+   "b": [
+    "국",
+    "soup",
+    "guk",
+    "🍲"
+   ],
+   "next": "운",
+   "colors": [
+    "#2f9e44",
+    "#f08c00"
+   ],
+   "used": null
+  },
+  {
+   "id": "chat-gs",
+   "world": "chat",
+   "title": [
+    "She sent only",
+    "two letters: ㄱㅅ"
+   ],
+   "open": "I bought you a coffee ☕",
+   "words": [
+    {
+     "text": "ㄱㅅ",
+     "big": "ㄱㅅ = thanks",
+     "small": "short for 감사",
+     "say": "감사.",
+     "tiny": "Only for close friends",
+     "reply": "two letters??"
+    },
+    {
+     "text": "ㄱㄱ",
+     "big": "ㄱㄱ = go go!",
+     "small": "Let's go!",
+     "say": "고고!",
+     "tiny": "",
+     "reply": ""
+    }
+   ],
+   "tease": "ㅇㅇ",
+   "band": "#d6336c",
+   "contact": "수아 Sua",
+   "avatar": "👧🏻",
+   "tone": "light",
+   "used": null
+  },
+  {
+   "id": "street-food",
+   "world": "street",
+   "top": "Hungry in Seoul?",
+   "yt": "Hungry in Seoul? Read these 3 signs",
+   "signs": [
+    [
+     "치킨",
+     "chi-kin",
+     "Chicken",
+     "🍗"
+    ],
+    [
+     "만두",
+     "man-du",
+     "Dumplings",
+     "🥟"
+    ],
+    [
+     "떡볶이",
+     "tteok-bo-kki",
+     "Spicy rice cakes",
+     "🌶️"
+    ]
+   ],
+   "used": null
+  },
+  {
+   "id": "flip-un-gong",
+   "world": "flip",
+   "a": [
+    "운",
+    "luck",
+    "un",
+    "🍀"
+   ],
+   "b": [
+    "공",
+    "ball",
+    "gong",
+    "⚽"
+   ],
+   "next": "눈",
+   "colors": [
+    "#1c7ed6",
+    "#e64980"
+   ],
+   "used": null
+  },
+  {
+   "id": "chat-tt",
+   "world": "chat",
+   "title": [
+    "Is this a letter",
+    "or a crying face? ㅠㅠ"
+   ],
+   "open": "The concert is sold out",
+   "words": [
+    {
+     "text": "ㅠㅠ",
+     "big": "ㅠㅠ = crying",
+     "small": "It looks like two crying eyes",
+     "say": "우는 얼굴이에요.",
+     "tiny": "A vowel used as a picture",
+     "reply": "are you ok?"
+    },
+    {
+     "text": "ㄴㄴ",
+     "big": "ㄴㄴ = no no",
+     "small": "short for 노노",
+     "say": "노노.",
+     "tiny": "",
+     "reply": ""
+    }
+   ],
+   "tease": "ㅎㅎ",
+   "band": "#1971c2",
+   "contact": "지훈 Jihoon",
+   "avatar": "🧑🏻",
+   "tone": "dark",
+   "used": null
+  },
+  {
+   "id": "street-names2",
+   "world": "street",
+   "top": "Read the names in neon",
+   "yt": "3 names in Korean neon. Can you read them?",
+   "signs": [
+    [
+     "리사",
+     "ri-sa",
+     "Lisa",
+     "✨"
+    ],
+    [
+     "사나",
+     "sa-na",
+     "Sana",
+     "💫"
+    ],
+    [
+     "카리나",
+     "ka-ri-na",
+     "Karina",
+     "⭐"
+    ]
+   ],
+   "used": null
+  },
+  {
+   "id": "flip-nun-gok",
+   "world": "flip",
+   "a": [
+    "눈",
+    "eye",
+    "nun",
+    "👁️"
+   ],
+   "b": [
+    "곡",
+    "song",
+    "gok",
+    "🎵"
+   ],
+   "next": "응",
+   "colors": [
+    "#7048e8",
+    "#f59f00"
+   ],
+   "used": null
+  },
+  {
+   "id": "chat-ck",
+   "world": "chat",
+   "title": [
+    "You passed the test.",
+    "Your friend says ㅊㅋ"
+   ],
+   "open": "I passed my Korean test!!",
+   "words": [
+    {
+     "text": "ㅊㅋㅊㅋ",
+     "big": "ㅊㅋ = congrats!",
+     "small": "short for 축하",
+     "say": "축하해요!",
+     "tiny": "",
+     "reply": "what is that?"
+    },
+    {
+     "text": "ㅇㅇ",
+     "big": "ㅇㅇ = yes",
+     "small": "short for 응응",
+     "say": "응응.",
+     "tiny": "",
+     "reply": ""
+    }
+   ],
+   "tease": "ㄱㄱ",
+   "band": "#2b8a3e",
+   "contact": "하준 Hajun",
+   "avatar": "👦🏻",
+   "tone": "light",
+   "used": null
+  },
+  {
+   "id": "street-shops",
+   "world": "street",
+   "top": "Which shop is this?",
+   "yt": "What does this shop sell? 3 Korean signs",
+   "signs": [
+    [
+     "빵집",
+     "ppang-jip",
+     "Bakery",
+     "🥐"
+    ],
+    [
+     "꽃집",
+     "kkot-jip",
+     "Flower shop",
+     "💐"
+    ],
+    [
+     "편의점",
+     "pyeon-ui-jeom",
+     "Convenience store",
+     "🏪"
+    ]
+   ],
+   "used": null
+  },
+  {
+   "id": "flip-eung",
+   "world": "flip",
+   "a": [
+    "응",
+    "yes (casual)",
+    "eung",
+    "🙆"
+   ],
+   "b": [
+    "응",
+    "yes, again!",
+    "eung",
+    "🙃"
+   ],
+   "next": "곰",
+   "colors": [
+    "#e8590c",
+    "#1098ad"
+   ],
+   "used": null
+  },
+  {
+   "id": "chat-js",
+   "world": "chat",
+   "title": [
+    "Late again?",
+    "He texts ㅈㅅ"
+   ],
+   "open": "Where are you?? 😡",
+   "words": [
+    {
+     "text": "ㅈㅅㅈㅅ",
+     "big": "ㅈㅅ = sorry",
+     "small": "short for 죄송",
+     "say": "죄송해요.",
+     "tiny": "Never text this to your boss!",
+     "reply": "hurry up!"
+    },
+    {
+     "text": "ㅎㅇ",
+     "big": "ㅎㅇ = hi",
+     "small": "short for 하이",
+     "say": "하이!",
+     "tiny": "",
+     "reply": ""
+    }
+   ],
+   "tease": "ㅇㅈ",
+   "band": "#e8590c",
+   "contact": "도윤 Doyun",
+   "avatar": "👨🏻",
+   "tone": "dark",
+   "used": null
+  },
+  {
+   "id": "street-travel",
+   "world": "street",
+   "top": "First day in Seoul",
+   "yt": "First day in Seoul: can you read these 3?",
+   "signs": [
+    [
+     "택시",
+     "taek-si",
+     "Taxi",
+     "🚕"
+    ],
+    [
+     "공항",
+     "gong-hang",
+     "Airport",
+     "✈️"
+    ],
+    [
+     "화장실",
+     "hwa-jang-sil",
+     "Restroom",
+     "🚻"
+    ]
+   ],
+   "used": null
+  }
+ ]
+}

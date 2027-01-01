@@ -151,3 +151,14 @@ def test_repeats_and_stuttered_voice():
     assert E and '1,500,000' in E[0]
     assert not longform.repeats(['한 달 백오십만 원이에요.', '그래서 백오십만 원을 빼요.'])[0]
     assert lcs_ratio('이백이십일만원대예요', '이백이십일만원대예요이백이십일만원대예요') < 0.5
+
+
+def test_looks_rotate(tmp_path):
+    import world
+    ev = [{'quote': '한 달 71만 7563원을 지급'}]
+    mk = lambda day, w: {'id': day, 'publish_date': day, 'evidence': ev, 'world_card': {'world': w, 'foot': '출처: 정부24', 'beats': [{'v': 'total', 'r': '71만 7563원', 'say': '매달 나와요'}]}}
+    json.dump(mk('2027-01-02', 'chat'), open(tmp_path / 'a.json', 'w'))
+    assert world.check_look(mk('2027-01-03', 'chat'), str(tmp_path))
+    assert not world.check_look(mk('2027-01-03', 'receipt'), str(tmp_path))
+    bad = mk('2027-01-03', 'receipt'); bad['world_card']['beats'][0]['r'] = '99만 원'
+    assert world.check_look(bad, str(tmp_path))

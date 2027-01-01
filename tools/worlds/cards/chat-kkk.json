@@ -1,0 +1,76 @@
+{
+ "tone": "dark",
+ "band": "#5b3df5",
+ "accent": "#ffe14d",
+ "title": [
+  "Your Korean friend texts",
+  "ㅋㅋㅋㅋ ... what?"
+ ],
+ "contact": "민지 Minji",
+ "status": "online",
+ "avatar": "👩🏻",
+ "beats": [
+  {
+   "v": "msg",
+   "who": "me",
+   "text": "I fell asleep in Korean class 😭",
+   "min": 1.4
+  },
+  {
+   "v": "msg",
+   "who": "them",
+   "text": "ㅋㅋㅋㅋㅋ",
+   "big": true,
+   "typing": 0.5,
+   "min": 1.5
+  },
+  {
+   "v": "card",
+   "big": "ㅋ = k",
+   "small": "kkkkk = hahaha",
+   "tiny": "She is laughing with you",
+   "say": "웃는 소리예요.",
+   "min": 2.3
+  },
+  {
+   "v": "msg",
+   "who": "me",
+   "text": "is that bad??",
+   "min": 1.1
+  },
+  {
+   "v": "msg",
+   "who": "them",
+   "text": "ㅇㅋ",
+   "big": true,
+   "typing": 0.5,
+   "min": 1.5
+  },
+  {
+   "v": "card",
+   "big": "ㅇㅋ = OK",
+   "small": "the first letters of 오케이",
+   "tiny": "",
+   "say": "오케이.",
+   "min": 2.3
+  },
+  {
+   "v": "msg",
+   "who": "them",
+   "text": "ㅂㅂ",
+   "big": true,
+   "typing": 0.4,
+   "min": 1.2
+  },
+  {
+   "v": "card",
+   "big": "ㅂㅂ = ?",
+   "small": "Your turn. Tell me in the comments!",
+   "say": "이건 무슨 뜻일까요?",
+   "min": 2.4
+  }
+ ],
+ "id": "chat-kkk",
+ "world": "chat",
+ "voice": "female"
+}
