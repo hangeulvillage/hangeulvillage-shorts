@@ -29,7 +29,7 @@ def chunks(t, n=25):
 def text_layer(items):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for t, xy, size, col, font, anchor in items: d.text(xy, t, font=ImageFont.truetype(FD + font, size, index=1), fill=col, anchor=anchor, stroke_width=max(3, size // 11), stroke_fill=(10, 8, 12))
-    y0, y1 = min(i[1][1] - i[2] for i in items), max(i[1][1] + i[2] for i in items); a = np.asarray(im).astype(np.float32)[y0:y1]
+    y0, y1 = min(i[1][1] - i[2] for i in items), max(i[1][1] + i[2] for i in items); a = np.asarray(im)[y0:y1].astype(np.float32)
     return y0, y1, a[..., 2::-1], a[..., 3:] / 255
 
 
@@ -76,7 +76,7 @@ def sound(L, S, dur, out):
         if s == 'phone':
             for r in range(3): u = np.arange(int(.55 * SR)) / SR; put(fx, np.sign(np.sin(2 * np.pi * 150 * u)) * np.sin(np.pi * u / .55) ** .4, l['at'] - .2 + r * .95, .035)
         if s == 'bell': put(fx, tone(659, 1.2, 3), l['at'] - 1.6, .12); put(fx, tone(523, 1.6, 2.6), l['at'] - 1.15, .12)
-    sf.write(f'{out}/vo.wav', vo, SR); sf.write(f'{out}/bed.wav', mu + fx, SR)
+    sf.write(f'{out}/vo.wav', vo, SR); mu += fx; sf.write(f'{out}/bed.wav', mu, SR)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/vo.wav', '-i', f'{out}/bed.wav', '-filter_complex',
                     '[0]highpass=f=70,asplit[a][k];[1][k]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=700[d];[a][d]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.2:LRA=9,aresample=48000[o]', '-map', '[o]', f'{out}/mix.wav'], check=True)
 
@@ -94,9 +94,13 @@ def main():
     subs = []
     for l in L:
         c = chunks(l['say']); a = l['at']; tot = sum(len(x) for x in c)
-        for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), text_layer([(x, (W // 2, 975), 66, COL[l['who']], 'NotoSansCJK-Bold.ttc', 'mm')]))); a = z
+        for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), [(x, (W // 2, 970), 74, COL[l['who']], 'NotoSansCJK-Bold.ttc', 'mm')])); a = z
     label = text_layer([('지어낸 이야기 · AI 그림과 음성', (40, 48), 28, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
     cards = [(l['at'] + l.get('card_at', 0), l['end'] + .3, text_layer([(x, (W // 2, 250 + 110 * j), 84 if j == 0 else 60, (255, 222, 110) if j == 0 else (255, 255, 255), 'NotoSansCJK-Black.ttc', 'mm') for j, x in enumerate(l['card'])])) for l in L if l.get('card')]
+    def ink(t):   # written on the bankbook, which the camera holds in the middle of the picture
+        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(im).text((W // 2, H // 2), t, font=ImageFont.truetype(FD + 'NotoSerifCJK-Bold.ttc', 92, index=1), fill=(28, 34, 74, 235), anchor='mm')
+        a = np.asarray(im.rotate(-4, center=(W // 2, H // 2), resample=Image.BICUBIC))[400:680].astype(np.float32); return 400, 680, a[..., 2::-1], a[..., 3:] / 255
+    cards += [(l['end'] - 1.3, l['end'] + l.get('gap', .3) - .25, ink(l['ink'])) for l in L if l.get('ink')]
     ease = lambda x: min(1, max(0, x)) ** 2 * (3 - 2 * min(1, max(0, x)))
     def shot(l, t, nxt):
         A = art[l['art']]; ah, aw = A.shape[:2]; x, y, z = l['cam'][:3]; q = (t - l['at'] + .2) / max(3, nxt - l['at']); z *= 1 + .07 * q if not l.get('out') else 1.07 - .07 * q; x += .006 * np.sin(t * .5)
@@ -105,7 +109,7 @@ def main():
         cx = min(aw - cw / 2, max(cw / 2, x * aw)); cy = min(ah - ch / 2, max(ch / 2, y * ah)); g = W / cw
         return cv2.warpAffine(A, np.float32([[g, 0, W / 2 - cx * g], [0, g, H / 2 - cy * g]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     def over(im, l, a): y0, y1, c, al = l; im[y0:y1] = im[y0:y1] * (1 - al * a) + c * al * a
-    N = int(dur * FPS); k = si = 0; qa = []; marks = {int((l['at'] + min(1.2, (l['end'] - l['at']) * .6)) * FPS): i for i, l in enumerate(L)}
+    N = int(dur * FPS); k = si = 0; cur = (None, None); qa = []; marks = {int((l['at'] + min(1.2, (l['end'] - l['at']) * .6)) * FPS): i for i, l in enumerate(L)}
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '3500k', '-bufsize', '7000k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], stdin=subprocess.PIPE)
     for f in range(N):
         t = f / FPS
@@ -114,7 +118,8 @@ def main():
         if q < 1: im = im * ease(q) + shot(L[k - 1], t, L[k]['at']).astype(np.float32) * (1 - ease(q))
         im *= vig; im[H - 330:] *= 1 - dark
         while si + 1 < len(subs) and t >= subs[si + 1][0] - .05: si += 1
-        if subs[si][0] - .05 <= t < subs[si][1]: over(im, subs[si][2], ease((t - subs[si][0] + .05) / .1))
+        if cur[0] != si: cur = (si, text_layer(subs[si][2]))   # drawn when needed: all at once does not fit in memory
+        if subs[si][0] - .05 <= t < subs[si][1]: over(im, cur[1], ease((t - subs[si][0] + .05) / .1))
         if t < 7: over(im, label, ease((7 - t) / .5))
         for a, b, c in cards:
             if a <= t < b: over(im, c, ease((t - a) / .25))
