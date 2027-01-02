@@ -15,7 +15,7 @@ def script(ep):
     return [dict(zip(('scene', 'who', 'say'), l.split('|'))) for l in open(f'{ep}/script.txt', encoding='utf-8').read().splitlines() if l and l[0] != '#']
 
 
-def chunks(t, n=25):
+def chunks(t, n=16):
     """Subtitle pieces, cut at sentence ends and commas, never inside a word."""
     out = []
     for s in t.replace('. ', '.|').replace('? ', '?|').replace('! ', '!|').split('|'):
@@ -95,12 +95,14 @@ def main():
         for w, art, cam in l.get('cuts', []): shots.append({'at': l['at'] + (l['end'] - l['at']) * l['say'].index(w) / len(l['say']) - .1, 'art': art, 'cam': cam, 'out': 0, 'fade': 0})
     dur = t + 2.0; sound(L, S, dur, out)
     art = {a: cv2.imread(f'{ep}/art/{a}.jpg') for a in {c['art'] for c in shots}}
-    lut = (255 * (np.arange(256) / 255) ** (1 / cfg.get('gamma', 1))).astype(np.uint8); art = {k: lut[v] for k, v in art.items()}
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .34 * np.clip((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2 * 1.7, 0, 1))[..., None]; dark = np.linspace(0, .55, 330)[:, None, None].astype(np.float32)
+    def bright(a, goal=.46):   # every picture is lifted to the brightness of a TV drama (the owner's viewers watch on phones)
+        m = a.mean() / 255; g = min(1, max(.5, np.log(goal) / np.log(m))) if 0 < m < 1 else 1; return (255 * (np.arange(256) / 255) ** g).astype(np.uint8)[a]
+    art = {k: bright(v) for k, v in art.items()}
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .16 * np.clip((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2 * 1.7, 0, 1))[..., None]; dark = np.linspace(0, .42, 330)[:, None, None].astype(np.float32)
     subs = []
     for l in L:
         c = chunks(l['say']); a = l['at']; tot = sum(len(x) for x in c)
-        for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), [(x, (W // 2, 970), 74, COL[l['who']], 'NotoSansCJK-Bold.ttc', 'mm')])); a = z
+        for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), [(x, (W // 2, 960), 100, COL[l['who']], 'NotoSansCJK-Black.ttc', 'mm')])); a = z
     label = text_layer([('지어낸 이야기 · AI 그림과 음성', (44, 56), 40, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
     cards = [(l['at'] + l.get('card_at', 0), l['end'] + .3, text_layer([(x, (W // 2, 250 + 110 * j), 84 if j == 0 else 60, (255, 222, 110) if j == 0 else (255, 255, 255), 'NotoSansCJK-Black.ttc', 'mm') for j, x in enumerate(l['card'])])) for l in L if l.get('card')]
     ease = lambda x: min(1, max(0, x)) ** 2 * (3 - 2 * min(1, max(0, x)))

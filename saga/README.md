@@ -19,6 +19,10 @@ Every episode says it is fiction and that pictures and voices are AI (label in t
 | 9 | 제목·썸네일 | 3 pairs, judged by a fresh agent next to real hits | thumb.jpg, title | would_stop >= 7.5 | click rate in Studio |
 | 10 | 성적표 (scoreboard) | views, click rate, average view time at 48 h and 7 days | saga/scores.json | | |
 
+**Last door (owner, 2027-01-02 22:44 "뭐가 됐다고 결과물을 올려주는거야"):** nothing goes to him, no drama, sample or audition, without `python3 saga/gate.py EP RENDER FINAL.mp4` = PASS.
+It checks subtitles on every spoken line, their size, brightness, and that every test in checks.json was really done on this very video. Status 2027-01-02: 4b and 4c are written down but have NOT been run yet (credit empty).
+Before an episode starts tell him the expected cost; stop and ask when it would pass 3,000 won.
+
 **Replace (해고) rule**, decided by the scoreboard after every 3rd episode: an agent whose tests passed things the owner or the viewers rejected twice, or whose measure does not
 move with real views, is removed or its instructions are rewritten from zero; write it in scores.json `team` with the reason.
 Fired so far: 2027-01-02 "대본 확인 1인" (one judge, liked everything after its own notes were applied) -> blind jury 3; "음성은 낱말만 확인" (only words were checked; the heroine's voice changed from 173 to
