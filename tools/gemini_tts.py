@@ -114,7 +114,7 @@ def work():
             if j.get('kind'):
                 wav, info = _voices(j, key); json.dump(info, open(b + '.txt', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
                 if not wav: continue
-            else: wav = _call(j['text'], j['voice'], key, j.get('turns'))
+            else: wav = _call(j.get('text'), j['voice'], key, j.get('turns'))
             done += 1
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'pipe:0', '-c:a', 'libvorbis', '-q:a', '6', b + '.ogg'], input=wav, check=True)
             m = _today()[:6]; spend[m] = round(spend.get(m, 0) + (len(wav) - 44) / 48000 * WON_PER_SEC, 1)
