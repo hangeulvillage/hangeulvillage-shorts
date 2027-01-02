@@ -1,0 +1,70 @@
+{
+ "out": "saga/ep01/art",
+ "ref": "cast",
+ "pictures": [
+  {
+   "id": "cast",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Character sheet: four fictional people standing side by side against a plain grey wall, full upper bodies, neutral faces, clearly separated. From left to right: Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf); Junho (42, her son, short black hair, navy cardigan, tired face); Mijeong (39, daughter-in-law, low black ponytail, thin beige cardigan, kind tired eyes); Okja (70, friend, dyed brown curly hair, red padded vest)."
+  },
+  {
+   "id": "counter",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) sits at a Korean community service centre counter, shocked, eyes wide, one hand on her chest. Across the desk a young female clerk in a white blouse looks at her monitor, confused. Both faces visible, clerk on the left, Soonim on the right."
+  },
+  {
+   "id": "market",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) in a small cold old room at night, wrapped in a blanket, sitting on a thin electric mat, breath slightly visible, a switched-off boiler thermostat on the wall. Blue cold light, one small lamp."
+  },
+  {
+   "id": "paper",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Close-up: the wrinkled hands of Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) holding a paper form with a round red seal stamp, hands trembling, the writing blurred and unreadable. Service counter background."
+  },
+  {
+   "id": "hospital",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) lying weak in a hospital bed in a patient gown, handing a small purse to Junho (42, her son, short black hair, navy cardigan, tired face), who sits at the bedside and looks away from her eyes. Winter light through the window."
+  },
+  {
+   "id": "bank",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) standing in front of a passbook printing machine in a bank, holding an open bankbook close to her face, disbelief. Side view."
+  },
+  {
+   "id": "friend",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) and Okja sitting close together at a small traditional market food stall with two steaming bowls; Okja leans in and whispers, suspicious; Soonim stares into the bowl."
+  },
+  {
+   "id": "shoes",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. A close-up of a Korean apartment entrance floor: one pair of very worn women's sneakers, the side torn open and repaired with silver tape, next to neat slippers. Low angle, soft sad light, nobody visible."
+  },
+  {
+   "id": "atm",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. On a winter street Mijeong (39, daughter-in-law, low black ponytail, thin beige cardigan, kind tired eyes) stands in front of a cash machine beside a small pharmacy with a plain green cross, clutching a white envelope to her chest, turning around frightened, looking at Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf), who stands a few steps away on the left, seen from the side."
+  },
+  {
+   "id": "home",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Tense scene in a modest Korean apartment living room at night: Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) stands on the left facing Junho (42, her son, short black hair, navy cardigan, tired face), who has gone pale and points at Mijeong (39, daughter-in-law, low black ponytail, thin beige cardigan, kind tired eyes); Mijeong sits on the floor on the right with her head down."
+  },
+  {
+   "id": "box",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Mijeong (39, daughter-in-law, low black ponytail, thin beige cardigan, kind tired eyes) kneels and holds out an old round tin cookie box with a bankbook inside to Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf); both faces visible, Mijeong with tears in her eyes, warm lamp light."
+  },
+  {
+   "id": "night",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Junho (42, her son, short black hair, navy cardigan, tired face) kneeling on the living room floor with his head bowed deeply, Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) standing in front of him, sad and firm, looking down. Night, one lamp."
+  },
+  {
+   "id": "morning",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Bright morning at the community service centre: Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) sits upright and signs a form herself with a pen, calm and proud small smile, the young female clerk in a white blouse smiles. The writing is blurred."
+  },
+  {
+   "id": "gift",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf) smiling and Mijeong (39, daughter-in-law, low black ponytail, thin beige cardigan, kind tired eyes) crying with happiness, hugging a pair of brand-new white winter sneakers to her chest, in a warm sunlit small room."
+  },
+  {
+   "id": "phone",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. An adult Korean daughter about 45 on a sofa by a window, smiling softly while she talks on a mobile phone, evening golden light. She is on the right third; the left half is empty wall."
+  },
+  {
+   "id": "thumb",
+   "prompt": "Cinematic film still from a Korean family drama, photorealistic, natural skin, warm realistic lighting, shallow depth of field, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Extreme emotional close-up of Soonim (68, grandmother, short permed grey hair, moss-green quilted jacket, purple knit scarf), mouth slightly open in shock, eyes wide and wet, holding an open bankbook, on the right half of the picture. The left half is a dark, plain, blurred office background."
+  }
+ ]
+}

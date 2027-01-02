@@ -1,0 +1,29 @@
+# Scene pictures for the long drama pilot (owner 2027-01-02: one episode). Needs the repository secret GEMINI_API_KEY. See tools/gemini_img.py.
+name: picture
+on:
+  push:
+    branches: [main]
+    paths: ['picture_jobs/*.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  picture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini_img.py work
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A voice_jobs picture_jobs saga
+          git diff --cached --quiet && exit 0
+          git commit -qm 'picture: new scenes'
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
