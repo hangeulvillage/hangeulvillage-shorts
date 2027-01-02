@@ -1,0 +1,42 @@
+# Long dramas (은빛이야기) — the agents, their tests, and who gets replaced
+Owner 2027-01-02: "에이전트 별로 자동으로 나눠, 필요없는 에이전트면 해고하고 다시 만들게", "테스트 통과해야 하고 될때까지", "이런식이면 곤란해".
+Form: 8-15 min, 16:9, one story, still pictures with camera moves, acted voices. Made by `saga/make.py` from `saga/epNN/` (script.txt, shots.json, art/).
+Every episode says it is fiction and that pictures and voices are AI (label in the first 8 s + description + "변경된 콘텐츠" = 예).
+
+## The team. Nobody tests their own work.
+| # | Agent | Does | Hands over | Passes only when | Measured by |
+|---|---|---|---|---|---|
+| 1 | 발굴 (scout) | every Monday: 10 Korean long videos of the last 30 days, channel under 30,000 subscribers, over 300,000 views; transcript and top comments of 3 | saga/refs.json: what happens in the first 60 s, the object, what viewers say about their own life | numbers checked on YouTube | share of its ideas that pass 3 |
+| 2 | 작가 (writer) | one story from everyday life | script.txt | rules below | first-try pass rate at 3 |
+| 3 | 맞대결 심사 (blind jury) | our script against the real hit of the week, names hidden, 7 viewers | votes, holes, better lines | wins or ties 5 of 7, every score >= 8, no serious hole | do its votes agree with real 7-day views? |
+| 4 | 성우 (casting + recording) | one voice per person, short takes, anchor sentence first | voice/line<i>.wav | 5 | retakes per episode |
+| 5 | 음성 검사 (voice check) | every take against the first take of the same person | table: similarity, pitch | same person: similarity >= 0.75, pitch within 10 % over the WHOLE video; no lost or extra word in any line | voice complaints by the owner (must be 0) |
+| 6 | 그림 (pictures) | cast sheet first, then every scene named in the script | art/ | every object a line names is visible; nobody changes | pictures redrawn |
+| 7 | 편집 (edit) | shots.json, render | video.mp4 | no camera set-up over 9 s without a cut or move; no picture shows what comes later | |
+| 8 | 최종 검사 (final exam) | a fresh agent: real frames, loudness, reading time | pass or the list of blockers | picture >= 7, nothing a viewer would call a mistake | mistakes the owner still finds (must be 0) |
+| 9 | 제목·썸네일 | 3 pairs, judged by a fresh agent next to real hits | thumb.jpg, title | would_stop >= 7.5 | click rate in Studio |
+| 10 | 성적표 (scoreboard) | views, click rate, average view time at 48 h and 7 days | saga/scores.json | | |
+
+**Replace (해고) rule**, decided by the scoreboard after every 3rd episode: an agent whose tests passed things the owner or the viewers rejected twice, or whose measure does not
+move with real views, is removed or its instructions are rewritten from zero; write it in scores.json `team` with the reason.
+Fired so far: 2027-01-02 "대본 확인 1인" (one judge, liked everything after its own notes were applied) -> blind jury 3; "음성은 낱말만 확인" (only words were checked; the heroine's voice changed from 173 to
+147 Hz and nobody noticed until the owner did) -> voice check 5.
+
+## Writer's rules (from the scripts and comments of five hits, 2027-01-02)
+1. Show, do not tell. People never say what they feel; they ask "밥은 먹었니". Narration under a third of the text, third person, only what the eye cannot see.
+2. The title is an event. The viewer knows the secret inside 60 seconds; the hero says nothing and keeps going.
+3. Work and places people know (parcel courier, care worker, night driver). One detail only a person of that job would know.
+4. One everyday object changes its meaning at the end (누룽지, 우산, 달걀).
+5. Top comments are about the viewer's own life ("내 얘기 같네"). Ask of every story: which memory of their own will people write down?
+6. The wrong is made right without a speech. Who took something gives it back.
+7. No lecture, no "세 가지만 기억하세요", no long goodbye. Last line under 10 syllables.
+8. Every story differs in people, job, object and reason. Never the plot, wording or picture of another channel.
+
+## Voice rules
+Narrator and characters are different voices. A take is at most ~70 s (longer takes drift), begins with the speaker's anchor sentence, and is compared with that speaker's first take.
+Credit: his prepaid Google credit only; about 2,000-2,800 won an episode. Say the real cost in the message.
+
+## Where the money is (checked 2027-01-02, say it as it is)
+Ads on long videos: about 2,659 won per 1,000 views in Korea (one published source, differs by channel) -> 1억 a month = about 37.6 million views = eleven 3.45-million videos a month.
+Join first: 1,000 subscribers and 8,000 watch hours in 365 days (rule for new channels from 2027-02-01). One 11-minute video watched for 5 minutes needs about 96,000 views for 8,000 hours.
+Ladder: one video 1,000 in 7 days -> 10,000 -> 100,000 (then 2-3 a week, 15-30 min) -> 1,000,000 (then the same story new in Japanese and English).
