@@ -206,7 +206,7 @@ He disliked the old pair (`Vindemiatrix`, `Algenib`); Umbriel failed. Write the 
 `<heavy breath>`, `<sigh>`, `<long pause>` between lines; one call per speaker per scene, then cut at the pauses. 3.8 reads the text word for word, so never put
 stage directions in it. Check: Whisper for the words, then `audio_understanding` (gemini-3.5-flash-lite) as a strict casting director; recast under 9.
 Download the wav through Chrome, stage it, put the cut clips in the card as `take` (tools/drama) or as line{i}.wav + .txt (silver).
-It costs prepaid credit: live sessions only until the owner approves it for the daily runs.
+The daily radar and 은빛 videos use it too since 2027-01-02 (§14); Hangeul Village keeps the free voice.
 **Upload of a mini drama:** Chrome takes at most 3.8 MB per call, so encode a second file for YouTube (libx265 2-pass, hqdn3d, total size under 3.75 MB). The Shorts upload dialog
 now accepts a picture file as thumbnail (worked 2027-01-01): `cover` in the drama card is both frame 0 and the thumbnail. Typing a hashtag last in the description opens a
 suggestion list, and a click on the page then replaces the tag: end the description with a space.
@@ -233,3 +233,20 @@ Who checks: each daily task checks its own channel's rows right after reading th
 one line at the TOP of the message to the owner: "📈 늘릴 때가 됐어요: <what>, <the number>, <the proposal and its cost>", and send a PushNotification.
 Never increase anything without his yes. The same row is not repeated within 7 days. When nothing is met, say nothing (the Monday loop lists the
 five numbers next to their targets). The targets are our own working numbers, not promises.
+
+## 14. Acted voice in the daily runs (owner 2027-01-02: "성우도 써줘", about 3,500 won a month, his prepaid Google credit)
+For: 지원금 레이더 shorts and 은빛이야기 shorts. Not for Hangeul Village, long-form or customers. At most 4 recordings per run; each is about 30 won.
+1. CAST from §12 by role, not by habit. Radar: 안내/list = `Despina`; a daughter or mother = `Gacrux`; a father or a calm friend = `Charon`; a son = `Achird`;
+   a comic friend = `Rasalgethi`. 은빛: letter = `Gacrux`; normal look = `Sulafat`. Two speakers never share a voice; the same lone narrator at most twice in a row.
+2. LINES.json per speaker: `[{"say": clean line, "speak": same line with <breath>, <sigh>, <short pause>}]`, written the way people talk.
+   `python3 tools/acted_voice.py prompt LINES.json` prints the text. No stage directions: the model reads every word aloud.
+3. RECORD: ToolSearch `select:mcp__Zapier__execute_zapier_write_action`; selected_api `GoogleMakerSuiteCLIAPI`, action `generate_audio`, tool_name
+   `google_ai_studio_gemini_generate_audio`, connection_id `02f0c722-f79e-8193-9d8a-6dea3962fa88`, params {model `gemini-3.8-flash-tts`, apiVersion `v1beta`, voiceName, prompt}.
+4. FETCH: open the returned url in your Chrome tab (it downloads; "ended without loading a page" is normal). Wait 10 s, then `device_list_dir` on
+   `C:\Users\user\Downloads` with name_contains ["generated_audio", ".tmp"]: the newest file by mtimeMs, either `generated_audio_*.wav` or still
+   `<uuid>.tmp` (complete when its size no longer changes). `device_stage_files` that one file only. Never open, list further or stage anything else there
+   (private documents). Record and fetch one at a time, so that the newest file is always yours.
+5. CUT: `python3 tools/acted_voice.py cut LINES.json TAKE OUTPREFIX`. Exit 1 → record once more. Radar: save the clips as `radar/takes/<card id>_*.wav`, commit them, and put
+   the path in each beat as `take` (world card or classic card; `say` stays). 은빛: prefix = `<OUT>/line`.
+6. FALLBACK, always allowed: any step fails twice (tool missing, computer off, credit used up) → the free voice as before. The video is never skipped
+   for the voice. Say it in the message in one line: "새 성우 녹음이 안 돼서 무료 음성으로 나갔어요: <why>". Two days in a row → PushNotification.

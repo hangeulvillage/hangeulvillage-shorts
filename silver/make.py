@@ -98,7 +98,8 @@ def main():
     # 1) voice per line, laid on the timeline (a line starts at its t or 0.3 s after the previous one ends)
     takes, t_prev_end = [], 0.0
     tone = card.get('voice') if card.get('voice') in ('calm', 'daughter', 'elder') else None
-    if tone:  # the whole text in one breath, cut at its pauses (2027-01-01: separate lines jumped in pitch)
+    ready = all(os.path.exists(f'{out}/line{i}.txt') and open(f'{out}/line{i}.txt', encoding='utf-8').read() == l['say'] for i, l in enumerate(card['lines']))  # acted take (tools/acted_voice.py)
+    if tone and not ready:  # the whole text in one breath, cut at its pauses (2027-01-01: separate lines jumped in pitch)
         clips, score, heard = qwen_voice.lines_in_one_take([l['say'] for l in card['lines']], tone); qwen_voice.unload()
         if score < 0.9: sys.exit(f'voice check {score}: heard {heard}')
         for i, (l, y) in enumerate(zip(card['lines'], clips)): sf.write(f'{out}/line{i}.wav', y, SR); open(f'{out}/line{i}.txt', 'w', encoding='utf-8').write(l['say'])

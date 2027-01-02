@@ -122,7 +122,10 @@ of 12/26). Make tomorrow's short. Skip it if silver/log.json already fills that 
 4. LOOK: frames every 3 s (ffmpeg + a contact sheet), Read it. Write the card (title 2 lines: line 2 = the emotional key
    phrase; 4–5 lines, each `cap` = 2 short lines joined by " / ", `say` = the same idea spoken; last line = warm one-liner;
    every line must match what is visible at its time). Run one checker pass yourself: does each caption match the frame,
-   is anything claimed that the clip does not show, is it calm and kind? Fix, then `python3 silver/make.py`.
+   is anything claimed that the clip does not show, is it calm and kind? Fix. **Then record the acted voice (owner approved the
+   cost 2027-01-02; OPERATIONS.md §14)**: one speaker, one call; cut with `tools/acted_voice.py cut LINES.json TAKE.wav OUT/line`
+   into the same OUT that make.py gets, then `python3 silver/make.py` (it uses those lines; `say` must be identical).
+   Recording failed → leave the line files out: the free voice reads it, and the message says so.
 5. CHECK: Read qa.jpg (captions below faces, inside the safe zone); faster-whisper the audio (convert to 16 kHz wav first)
    and retake/re-word any line it mishears.
 6. UPLOAD (YouTube Studio, OPERATIONS §2a): switch Studio to 은빛이야기, upload a ≤ 3.5 MB copy (file_upload limit

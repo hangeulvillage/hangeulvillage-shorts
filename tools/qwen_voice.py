@@ -148,6 +148,32 @@ def synth(text, voice='sohee', tempo=SHORTS_TEMPO, language='korean', instruct=N
 TONES = os.path.join(HERE, 'voices', 'tones.json')
 
 
+def cut_at_pauses(y, y16, lines, ear, hangulize, lcs_ratio):
+    """One recording (y at SR, y16 at 16 kHz) with all lines -> (parts, score, heard). Used for Qwen takes and for Gemini takes (tools/acted_voice.py)."""
+    want = [hangulize(l) for l in lines]
+    ws = [x for s in ear.transcribe(y16, language='ko', word_timestamps=True, condition_on_previous_text=False)[0] for x in s.words]
+    got = hangulize(''.join(x.word for x in ws)); score = lcs_ratio(''.join(want), got)
+    # the word whose running length is closest to each line's end is where that line ends; cut in the middle of the quiet part after it
+    cuts, acc, run, k = [], 0, [], 0
+    for x in ws: k += len(hangulize(x.word)); run.append(k)
+    for l in want[:-1]:
+        acc += len(l); i = min(range(len(run)), key=lambda j: abs(run[j] * len(''.join(want)) / max(1, run[-1]) - acc))
+        a, b = ws[i].end - 0.15, ws[min(i + 1, len(ws) - 1)].start + 0.15
+        seg = y[int(a * SR):max(int(b * SR), int(a * SR) + 2000)]; h = 441; e = [float((seg[j:j + h] ** 2).mean()) for j in range(0, len(seg) - h, h)]
+        cuts.append(int(a * SR) + (int(np.argmin(np.convolve(e, np.ones(5) / 5, 'same'))) if len(e) > 4 else 0) * h)
+    b = [0] + cuts + [len(y)]
+    return [y[b[i]:b[i + 1]] for i in range(len(lines))], score, got
+
+
+def trim_lines(parts):
+    out = []
+    for p in parts:
+        on = np.where(np.abs(p) > 0.012)[0]
+        if len(on): p = p[max(0, on[0] - int(.06 * SR)): on[-1] + int(.22 * SR)].copy()  # keep the breath and the tail of the last syllable
+        f = min(len(p) // 4, int(.08 * SR)); p[-f:] *= np.linspace(1, 0, f) ** .7; p[:300] *= np.linspace(0, 1, 300); out.append(p)
+    return out
+
+
 def lines_in_one_take(lines, tone, tries=4):
     """All lines of one speaker read in one breath, then cut at the pauses, so pitch and mood stay the same from line to line.
     (2027-01-01, owner: lines made one by one jumped 225 -> 310 Hz in a quiet letter, and a dialogue sounded chopped.)
@@ -164,31 +190,16 @@ def lines_in_one_take(lines, tone, tries=4):
     t = None if tone == 'sohee' else json.load(open(TONES, encoding='utf-8'))[tone]
     if t and key not in _prompt: _prompt[key] = m.create_voice_clone_prompt(ref_audio=os.path.join(HERE, 'voices', t['ref']), ref_text=t['text'])
     ear = _models.setdefault('ear', None) or WhisperModel('large-v3-turbo', device='cpu', compute_type='int8'); _models['ear'] = ear
-    text = ' '.join(l.rstrip() + ('' if l.rstrip()[-1] in '.?!' else '.') for l in lines); want = [hangulize(l) for l in lines]; best = None
+    text = ' '.join(l.rstrip() + ('' if l.rstrip()[-1] in '.?!' else '.') for l in lines); best = None
     for _ in range(tries):
         n = int(12.5 * (4 + 0.34 * len(text)))
         if t: w, sr = m.generate_voice_clone(text=text, language='korean', voice_clone_prompt=_prompt[key], max_new_tokens=n)
         else: w, sr = m.generate_custom_voice(text=text, speaker='sohee', language='korean', max_new_tokens=n)
         y = librosa.resample(np.asarray(w[0], dtype=np.float32), orig_sr=sr, target_sr=SR); y16 = librosa.resample(y, orig_sr=SR, target_sr=16000)
-        ws = [x for s in ear.transcribe(y16, language='ko', word_timestamps=True, condition_on_previous_text=False)[0] for x in s.words]
-        got = hangulize(''.join(x.word for x in ws)); score = lcs_ratio(''.join(want), got)
-        # the word whose running length is closest to each line's end is where that line ends; cut in the middle of the quiet part after it
-        cuts, acc, run, k = [], 0, [], 0
-        for x in ws: k += len(hangulize(x.word)); run.append(k)
-        for l in want[:-1]:
-            acc += len(l); i = min(range(len(run)), key=lambda j: abs(run[j] * len(''.join(want)) / max(1, run[-1]) - acc))
-            a, b = ws[i].end - 0.15, ws[min(i + 1, len(ws) - 1)].start + 0.15
-            seg = y[int(a * SR):max(int(b * SR), int(a * SR) + 2000)]; h = 441; e = [float((seg[j:j + h] ** 2).mean()) for j in range(0, len(seg) - h, h)]
-            cuts.append(int(a * SR) + (int(np.argmin(np.convolve(e, np.ones(5) / 5, 'same'))) if len(e) > 4 else 0) * h)
-        b = [0] + cuts + [len(y)]; parts = [y[b[i]:b[i + 1]] for i in range(len(lines))]
+        parts, score, got = cut_at_pauses(y, y16, lines, ear, hangulize, lcs_ratio)
         if best is None or score > best[1]: best = (parts, score, got)
         if score >= 0.95: break
-    out = []
-    for p in best[0]:
-        on = np.where(np.abs(p) > 0.012)[0]
-        if len(on): p = p[max(0, on[0] - int(.06 * SR)): on[-1] + int(.22 * SR)].copy()  # keep the breath and the tail of the last syllable
-        f = min(len(p) // 4, int(.08 * SR)); p[-f:] *= np.linspace(1, 0, f) ** .7; p[:300] *= np.linspace(0, 1, 300); out.append(p)
-    return out, round(best[1], 2), best[2]
+    return trim_lines(best[0]), round(best[1], 2), best[2]
 
 
 def available():

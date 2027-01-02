@@ -10,6 +10,8 @@ Separate brand from Hangeul Village; it only shares this repository.
    (YouTube title/description/tags/pinned comment, Instagram and TikTok captions), `qa.png`
    (first frame, end of every scene, thumbnail) and `manifest.json` (`qa.pass`, `qa.issues`, voice check).
 
+**Since 2027-01-02 tomorrow's video is made at 16:37 by its own task with the acted voice: `radar/MAKE_DAILY.md`.** The 18:23 run uploads it and makes one itself only when it is missing.
+
 ## Run (since 2026-11-16: use the runner, not make.py directly)
 **Blog (2026-12-29):** every run also follows "Long Tistory posts" below (long post JSON before 5d, step 5g: 2 rewrites).
 **Precedence:** where a scheduled-task prompt still says `python3 radar/make.py CARD OUT …` or `python3 radar/blog.py …`,

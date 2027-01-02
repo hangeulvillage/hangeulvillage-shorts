@@ -141,6 +141,9 @@ def make_voice(card, voice, work):
     report = []
     for scene in ('hook', 'items', 'myth', 'check', 'steps', 'deadline', 'cta'):
         for k, b in enumerate(card['beats'].get(scene, [])):
+            if b.get('take'):  # acted line, already cut and checked by tools/acted_voice.py
+                y, _ = sf.read(os.path.join(os.path.dirname(HERE), b['take']), dtype='float32'); path = f'{work}/{scene}{k}.wav'; sf.write(path, y, SR)
+                b['wav'] = path; b['dur'] = round(len(y) / SR, 3); report.append({'beat': f'{scene}{k}', 'say': b['say'], 'heard': 'acted take', 'sim': 1.0, 'expect_ok': True}); continue
             target = hangulize(b['say']); best = None
             for attempt in range((4 if b.get('expect') else 3) if qv else (12 if b.get('expect') else 6)):
                 if qv:

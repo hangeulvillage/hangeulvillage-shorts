@@ -41,8 +41,8 @@ def check_look(card, cards_dir=os.path.join(HERE, 'cards')):
             if v not in have: E.append(f'number in no evidence quote (example figures go in world_card.assumed): {t}')
     for b in wc['beats']:
         if re.search(r'\d', b.get('say', '')): E.append(f'digits in say: {b["say"]}')
-    if wc.get('world') in ('chat', 'page', 'receipt') and {b.get('voice', wc.get('voice')) for b in wc['beats'] if b.get('say')} - {'calm', 'daughter', 'elder'}:
-        E.append('chat, page and receipt speak with a tone voice (daughter, elder, calm), one breath per speaker')
+    if wc.get('world') in ('chat', 'page', 'receipt') and {b.get('voice', wc.get('voice')) for b in wc['beats'] if b.get('say') and not b.get('take')} - {'calm', 'daughter', 'elder'}:
+        E.append('chat, page and receipt speak with a tone voice (daughter, elder, calm), one breath per speaker, or an acted "take"')
     if not any('출처' in str(wc.get(k, '')) for k in ('foot', 'brand')): E.append('the source must be on screen (foot or brand: "출처: …")')
     return E
 
