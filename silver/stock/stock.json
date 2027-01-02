@@ -74,6 +74,18 @@
    "status": "rejected",
    "senior_tag": true,
    "why": "second person in the foreground cut off by the crop (head out of frame), only 15 s"
+  },
+  {
+   "id": "px133333",
+   "theme": "mother",
+   "len": 30,
+   "tags": "road, walk, autumn, mother and daughter, autumn leaves, landscape",
+   "author": "KIMDAEJEUNG",
+   "page": "https://pixabay.com/videos/id-133333/",
+   "portrait": false,
+   "source": "pixabay",
+   "status": "pending",
+   "senior_tag": false
   }
  ],
  "supply": {
@@ -83,6 +95,14 @@
   },
   "couple": {
    "left": 2,
+   "portrait": 0
+  },
+  "mother": {
+   "left": 1,
+   "portrait": 0
+  },
+  "fun": {
+   "left": 0,
    "portrait": 0
   }
  },
