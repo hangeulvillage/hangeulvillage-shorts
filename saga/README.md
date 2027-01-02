@@ -38,6 +38,7 @@ Owner 2027-01-02 18:28: keep the paid Gemini voices for now ("일단은 유료 �
 Steps that worked for ep02 (saga/tools, written for ep02: paths point to a scratch folder, set them first): `rec2.py ask N [groups]` asks for all takes in one push -> `conv.py` moves every
 ~18 s piece to the colour of the speaker's reference take (OpenVoice v2 converter, MIT; pitch and acting stay; same person 0.50 -> 0.85) -> `segcut.py` cuts at pauses and reports wrong syllables.
 Two speakers must also differ from each other: similarity under 0.45, else lower one (ffmpeg rubberband pitch=0.84 made the older colleague 0.56 -> 0.18).
+Never delete a picture from art/ while its id is still in picture_jobs/*.json: the worker draws it again and it costs money (2027-01-02: 342 won lost).
 Pictures: look at everyone in the background (the aunt sat at the family dinner); write Korean text on pictures by code, never by the picture model.
 Credit: his prepaid Google credit only; about 2,000-2,800 won an episode. Say the real cost in the message.
 

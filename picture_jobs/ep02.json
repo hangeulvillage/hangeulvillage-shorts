@@ -15,10 +15,6 @@
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Close-up at the green metal door: the wrinkled hands of an old woman in a brown knitted cardigan sleeve hold out two peeled-warm boiled brown eggs in a small white cotton cloth, light steam. The courier's navy vest blurred behind."
   },
   {
-   "id": "scar",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Extreme close-up of the back of an old woman's wrinkled left hand with an old, pale, long-healed smooth burn scar, resting on a brown knitted cardigan. Soft light, respectful, no blood."
-  },
-  {
    "id": "truck1",
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) sits alone in the driver's seat of a parked delivery van at night, both hands on the wheel, staring ahead, shaken, street light on his face, two boiled eggs in a white cloth on the passenger seat."
   },
@@ -55,10 +51,6 @@
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. old Korean walk-up apartment building, fourth floor, worn concrete stairwell, green metal door: Mother (71, thin, white-grey hair tied in a small low bun, brown knitted cardigan over a flowered blouse, gentle wrinkled face) stands in the doorway and asks something shyly with a bright hopeful face; Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) holds a small box and answers, a little softer now. Both faces visible."
   },
   {
-   "id": "scarf",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Close-up: the wrinkled hands of an old woman hold out a hand-knitted bright yellow children's scarf with a small embroidered flower at the end, a courier's hands in fingerless gloves take it."
-  },
-  {
    "id": "home2",
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Warm living room at night: Daeun (9-year-old girl, two braids, sky-blue sweater) sleeps on the sofa wrapped in a hand-knitted bright yellow scarf; Mikyung (43, Taesu's wife, black bob hair, mustard sweater) sits beside her and talks quietly to Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie), who sits on the floor, lost in thought."
   },
@@ -77,14 +69,6 @@
   {
    "id": "room",
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) stands frozen in the doorway of a small room that is filled to the ceiling with hundreds of unopened plain brown cardboard boxes in neat stacks, only a narrow path and a thin mattress between them, a wall with a paper calendar at the back. Seen from inside, his face visible."
-  },
-  {
-   "id": "label",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Close-up of stacked unopened plain brown cardboard boxes, straight frontal view, the front of each box completely blank, soft window light."
-  },
-  {
-   "id": "calendar",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Straight frontal close-up of a blank old paper wall calendar on a faded wallpaper wall: a grid of empty squares without any numbers or letters, several squares with hand-drawn red circles, soft window light."
   },
   {
    "id": "floor",
@@ -113,14 +97,6 @@
   {
    "id": "shoe",
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Night, around 1991: a single small worn children's sneaker lies on the stone step in front of an old wooden house door, cold blue light, long shadow of a man."
-  },
-  {
-   "id": "hands",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Close-up at the hospital bed: Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) holds the scarred left hand of Mother (71, thin, white-grey hair tied in a small low bun, brown knitted cardigan over a flowered blouse, gentle wrinkled face) in both of his hands and presses it to his forehead, eyes closed; she looks at him, crying and smiling."
-  },
-  {
-   "id": "dinner",
-   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Warm family dinner at a low table with steaming soup: Mother (71, thin, white-grey hair tied in a small low bun, brown knitted cardigan over a flowered blouse, gentle wrinkled face), Mikyung (43, Taesu's wife, black bob hair, mustard sweater) and Daeun (9-year-old girl, two braids, sky-blue sweater), who wears a hand-knitted bright yellow scarf and leans on her grandmother; the grandmother looks at the girl, deeply happy; Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) watches them."
   },
   {
    "id": "last",
