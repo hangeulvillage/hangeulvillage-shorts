@@ -1,4 +1,49 @@
-{"episodes": [
- {"id": "ep01", "title": "\"어머님, 기초연금 3년째 받고 계신데요?\" 돈을 찾아간 건 며느리였다. 나는 모르는 척했다", "yt_id": "oqtv-S9Svwc", "channel": "은빛이야기", "published": "2027-01-02 17:00 KST", "minutes": 11.1, "known_faults": ["the heroine's voice changes (owner)", "over half narration"], "views_48h": null, "views_7d": null}
+{
+ "episodes": [
+  {
+   "id": "ep01",
+   "title": "\"어머님, 기초연금 3년째 받고 계신데요?\" 돈을 찾아간 건 며느리였다. 나는 모르는 척했다",
+   "yt_id": "oqtv-S9Svwc",
+   "channel": "은빛이야기",
+   "published": "2027-01-02 17:00 KST",
+   "minutes": 11.1,
+   "known_faults": [
+    "the heroine's voice changes (owner)",
+    "over half narration"
+   ],
+   "views_48h": null,
+   "views_7d": null
+  },
+  {
+   "id": "ep02",
+   "title": "(안) 손등의 흉터를 보고도 모르는 척했다. 삶은 달걀 두 개 두고 떠난 엄마였다",
+   "yt_id": null,
+   "status": "waiting for the owner's review; do not upload before he says so",
+   "minutes": 10.7,
+   "script_jury": "won 5 of 7, tie 1 against a 790,000-view hit",
+   "final_exam": "failed 3 times, passed the 4th (picture 8); small fixes after that were checked by me only",
+   "voice": "same person 0.79-0.89",
+   "cost_won": 3799,
+   "cost_note": "voices 1,120, pictures 2,679 incl. 342 wasted",
+   "views_48h": null,
+   "views_7d": null
+  }
  ],
- "team": [{"at": "2027-01-02", "what": "one-judge script check replaced by the blind jury", "why": "approved a script that was mostly explanation"}, {"at": "2027-01-02", "what": "word-only voice check replaced by the voice check", "why": "the owner heard the voice change, the check did not"}]}
+ "team": [
+  {
+   "at": "2027-01-02",
+   "what": "one-judge script check replaced by the blind jury",
+   "why": "approved a script that was mostly explanation"
+  },
+  {
+   "at": "2027-01-02",
+   "what": "word-only voice check replaced by the voice check",
+   "why": "the owner heard the voice change, the check did not"
+  },
+  {
+   "at": "2027-01-02",
+   "what": "listening check by Gemini (audio understanding) not used",
+   "why": "gave 10/10 on everything; a judge that never finds a fault is no judge"
+  }
+ ]
+}
