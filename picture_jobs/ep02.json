@@ -129,6 +129,14 @@
   {
    "id": "thumb",
    "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. Strong emotional close shot at a green metal door: on the left Mother (71, thin, white-grey hair tied in a small low bun, brown knitted cardigan over a flowered blouse, gentle wrinkled face) holds out two boiled eggs in a white cloth, her left hand with a pale old burn scar clearly visible, smiling kindly; on the right Taesu (45, parcel courier, short black hair with a little grey, light stubble, plain dark navy padded work vest over a grey hoodie) in profile stares at that hand, shocked, his eyes filling with tears."
+  },
+  {
+   "id": "scar2",
+   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Extreme close-up filling the frame: the back of an elderly Korean woman's wrinkled LEFT hand resting on a white cotton cloth with two brown eggs; across the whole back of the hand there is a large, clearly visible, old healed burn scar, shiny pinkish pale skin with uneven edges, the size of a coin to a palm. Brown knitted cardigan sleeve. Side light that makes the scar easy to see. Calm, respectful, long healed, no wound, no blood."
+  },
+  {
+   "id": "hands2",
+   "prompt": "Cinematic film still from a quiet Korean family drama, photorealistic, natural imperfect skin, real lived-in places, soft natural light, 35mm. All people are fictional Koreans. No text, no letters, no logos, no watermark. Keep the same people as in the attached character sheet. At a hospital bed: the courier Taesu (45, navy padded vest over grey hoodie) holds the left hand of his old mother (71, white-grey hair in a small low bun, light patterned hospital gown) in both of his hands against his cheek, eyes closed, tears; a large old pale burn scar is clearly visible on the back of her hand; she looks at him, crying and smiling. Close shot, both faces visible, daylight."
   }
  ]
 }
