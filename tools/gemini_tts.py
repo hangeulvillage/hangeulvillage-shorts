@@ -68,8 +68,23 @@ def credit_note():
 
 
 # ---------------- GitHub side ----------------
-def _call(text, voice, key):
-    body = {'model': MODEL, 'input': [{'type': 'user_input', 'content': [{'type': 'text', 'text': text}]}],
+def _voices(j, key):
+    """kind 'list' (free): the Korean voice library. kind 'design' (about 30 won): a new voice from a description of age, sound and way of speaking."""
+    url = 'https://generativelanguage.googleapis.com/v1beta/voices'; h = {'Content-Type': 'application/json', 'x-goog-api-key': key}
+    if j['kind'] == 'list':
+        out, tok = [], ''
+        while True:
+            d = json.load(urllib.request.urlopen(urllib.request.Request(f'{url}?language_code=ko-KR&page_size=100' + (f'&page_token={tok}' if tok else ''), headers=h), timeout=120))
+            out += d.get('voices', []); tok = d.get('next_page_token') or d.get('nextPageToken')
+            if not tok: return None, {'voices': [{k: v for k, v in x.items() if k != 'sample_audio'} for x in out]}
+    d = json.load(urllib.request.urlopen(urllib.request.Request(url, json.dumps({'store': True, 'voice': {'type': 'prompted', 'display_name': j['name'], 'gender': j['gender'], 'language_code': 'ko-KR', 'prompted': {'input': j['input']}}}).encode(), h), timeout=240))
+    a = (d.pop('sample_audio', None) or {}).get('data'); return base64.b64decode(a) if a else None, d
+
+
+def _call(text, voice, key, turns=None):
+    # turns: [{"text", "style"}]: the style is a direction and is not spoken; the text is read word for word
+    content = [{'type': 'text', 'text': t['text'], **({'annotations': [{'type': 'speech_metadata', 'style': t['style']}]} if t.get('style') else {})} for t in turns or [{'text': text}]]
+    body = {'model': MODEL, 'input': [{'type': 'user_input', 'content': content}],
             'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': [{'voice': voice}]}}
     req = urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/interactions', json.dumps(body).encode(),
                                  {'Content-Type': 'application/json', 'x-goog-api-key': key})
@@ -88,14 +103,19 @@ def work():
     done = sum(f.startswith(_today()) and f.endswith('.ogg') for f in os.listdir(JOBS))
     for f in sorted(os.listdir(JOBS)):
         b = f'{JOBS}/{f[:-5]}'
-        if not (f[:8].isdigit() and f.endswith('.json')) or os.path.exists(b + '.ogg') or os.path.exists(b + '.err'): continue
+        if not (f[:8].isdigit() and f.endswith('.json')) or os.path.exists(b + '.ogg') or os.path.exists(b + '.err') or os.path.exists(b + '.txt'): continue
         j = json.load(open(f'{JOBS}/{f}', encoding='utf-8'))
         try:
             if not key: raise ValueError('GEMINI_API_KEY secret is missing')
-            if len(j['text']) > MAX_CHARS: raise ValueError('text too long')
-            if done >= MAX_PER_DAY + (30 if _today() == '20270102' else 0):   # extra on 2027-01-02 only, for saga/ep01 and ep02 (owner: "될때까지")
+            if len(j.get('text', '')) > MAX_CHARS: raise ValueError('text too long')
+            if done >= MAX_PER_DAY + (90 if _today() == '20270102' else 0):   # extra on 2027-01-02 only, for saga (owner: "될때까지")
                  raise ValueError('daily limit of voice jobs reached')
-            wav = _call(j['text'], j['voice'], key); done += 1
+            if sum(spend.values()) >= CREDIT - 150: raise ValueError('the prepaid credit is nearly used up')
+            if j.get('kind'):
+                wav, info = _voices(j, key); json.dump(info, open(b + '.txt', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+                if not wav: continue
+            else: wav = _call(j['text'], j['voice'], key, j.get('turns'))
+            done += 1
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'pipe:0', '-c:a', 'libvorbis', '-q:a', '6', b + '.ogg'], input=wav, check=True)
             m = _today()[:6]; spend[m] = round(spend.get(m, 0) + (len(wav) - 44) / 48000 * WON_PER_SEC, 1)
         except urllib.error.HTTPError as e:
