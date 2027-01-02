@@ -76,7 +76,7 @@ def sound(L, S, dur, out):
         if s == 'phone':
             for r in range(3): u = np.arange(int(.55 * SR)) / SR; put(fx, np.sign(np.sin(2 * np.pi * 150 * u)) * np.sin(np.pi * u / .55) ** .4, l['at'] - .2 + r * .95, .035)
         if s == 'bell': put(fx, tone(659, 1.2, 3), l['at'] - 1.6, .12); put(fx, tone(523, 1.6, 2.6), l['at'] - 1.15, .12)
-    sf.write(f'{out}/vo.wav', vo, SR); mu += fx; sf.write(f'{out}/bed.wav', mu, SR)
+    sf.write(f'{out}/vo.wav', vo, SR); mu += fx; sf.write(f'{out}/bed.wav', mu * .8, SR)
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'{out}/vo.wav', '-i', f'{out}/bed.wav', '-filter_complex',
                     '[0]highpass=f=70,asplit[a][k];[1][k]sidechaincompress=threshold=0.03:ratio=3:attack=60:release=700[d];[a][d]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.2:LRA=9,aresample=48000[o]', '-map', '[o]', f'{out}/mix.wav'], check=True)
 
