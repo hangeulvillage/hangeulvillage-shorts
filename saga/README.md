@@ -9,8 +9,10 @@ Every episode says it is fiction and that pictures and voices are AI (label in t
 | 1 | 발굴 (scout) | every Monday: 10 Korean long videos of the last 30 days, channel under 30,000 subscribers, over 300,000 views; transcript and top comments of 3 | saga/refs.json: what happens in the first 60 s, the object, what viewers say about their own life | numbers checked on YouTube | share of its ideas that pass 3 |
 | 2 | 작가 (writer) | one story from everyday life | script.txt | rules below | first-try pass rate at 3 |
 | 3 | 맞대결 심사 (blind jury) | our script against the real hit of the week, names hidden, 7 viewers | votes, holes, better lines | wins or ties 5 of 7, every score >= 8, no serious hole | do its votes agree with real 7-day views? |
-| 4 | 성우 (casting + recording) | one voice per person, short takes, anchor sentence first | voice/line<i>.wav | 5 | retakes per episode |
-| 5 | 음성 검사 (voice check) | every take against the first take of the same person | table: similarity, pitch | same person: similarity >= 0.75, pitch within 10 % over the WHOLE video; no lost or extra word in any line | voice complaints by the owner (must be 0) |
+| 4a | 배역 (casting) | writes age, body, job and temper of every person, then auditions 3+ voices per role with two real lines: Korean library voices (`ko-kr-…`) and voices designed from that description | audition reel | 4b and the owner's ear | roles recast after the owner's review |
+| 4b | 나이 감별 (blind age judge) | hears clips without names, guesses age, sex, how real; an old rejected clip is always mixed in and must come out worst, otherwise the judge is fired | table | guess within 8 years of the role, real >= 8, next to a real hit's voice | age complaints (must be 0) |
+| 4c | 연기 (direction) | a short feeling for EVERY line (`turns: [{text, style}]`), 2 takes of the key lines | takes | the three turning points sound different from the calm lines | |
+| 5 | 음성 일관성 | every take against the first take of the same person; words; two people never alike | table | same person >= 0.75, pitch within 10 %, different people < 0.45 | voice complaints by the owner (must be 0) |
 | 6 | 그림 (pictures) | cast sheet first, then every scene named in the script | art/ | every object a line names is visible; nobody changes | pictures redrawn |
 | 7 | 편집 (edit) | shots.json, render | video.mp4 | no camera set-up over 9 s without a cut or move; no picture shows what comes later | |
 | 8 | 최종 검사 (final exam) | a fresh agent: real frames, loudness, reading time | pass or the list of blockers | picture >= 7, nothing a viewer would call a mistake | mistakes the owner still finds (must be 0) |
@@ -21,6 +23,14 @@ Every episode says it is fiction and that pictures and voices are AI (label in t
 move with real views, is removed or its instructions are rewritten from zero; write it in scores.json `team` with the reason.
 Fired so far: 2027-01-02 "대본 확인 1인" (one judge, liked everything after its own notes were applied) -> blind jury 3; "음성은 낱말만 확인" (only words were checked; the heroine's voice changed from 173 to
 147 Hz and nobody noticed until the owner did) -> voice check 5.
+
+Fired 2027-01-02 20:08 (owner: "연령대에 맞는 목소리라고 생각하는거야? … 잘라줘"): casting from the 30 multilingual stock voices, with no age, no direction; and the voice check that measured only sameness, never age or acting. Replaced by 4a, 4b, 4c.
+Also fired: the quiet thumbnail (two calm faces). New thumbnail rule: the cruellest sentence of the story as a quote, the hurt face and the harsh face very large, bright, two lines of heavy type (white, then yellow) as wide as the picture.
+
+## What gets views (saga/refs.json: all 30 videos of one AI drama channel, read 2027-01-02)
+Learning looked down on, then proved in front of everybody: 7 videos, mean 350,000, median 120,000. Everything else: 23 videos, mean 17,000, median 13,000. Four of thirty made 85 % of all views, all four of that kind
+("학교는 어디까지 나오셨어요?", "영어 못 하시잖아요", "산수는 하실 줄 아세요?"). Small sample, sorted after seeing the result: test with our own 3 videos. Use the FORM only, never their people, jobs, lines or plot.
+From ep03: title starts with the sneer as a quote; the same sentence comes back to the one who said it; public place, witnesses; pictures bright like a TV drama (ours were far too dark: gamma 1.22 was not enough).
 
 ## Writer's rules (from the scripts and comments of five hits, 2027-01-02)
 1. Show, do not tell. People never say what they feel; they ask "밥은 먹었니". Narration under a third of the text, third person, only what the eye cannot see.

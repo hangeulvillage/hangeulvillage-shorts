@@ -26,7 +26,8 @@
    "cost_won": 3799,
    "cost_note": "voices 1,120, pictures 2,679 incl. 342 wasted",
    "views_48h": null,
-   "views_7d": null
+   "views_7d": null,
+   "owner_review": "2027-01-02 20:08 rejected: voices do not fit the ages, thumbnail without a hook"
   }
  ],
  "team": [
@@ -44,6 +45,11 @@
    "at": "2027-01-02",
    "what": "listening check by Gemini (audio understanding) not used",
    "why": "gave 10/10 on everything; a judge that never finds a fault is no judge"
+  },
+  {
+   "at": "2027-01-02 20:08",
+   "what": "casting and voice check fired, replaced by casting + blind age judge + direction",
+   "why": "owner rejected the ages"
   }
  ]
 }
