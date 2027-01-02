@@ -132,6 +132,19 @@ In the proofreading gate check that no caption, number or box reaches the right 
 - Rotate patterns so each gets tried; the daily run records `title_pattern` per video and compares 48 h views and "계속 시청함" by pattern.
 - `hook_line` (≤ 16 chars) is the same hook in short form: it goes on the thumbnail (yellow line) and should match the first spoken line.
 
+## Title + first frame rules (2027-01-02, owner: "제목 썸네일 무조건 중요")
+Checked that day (YouTube search, read only): "기초연금에서 탈락하는 사람들 특징 7가지" 530k in 1 day, "65세 넘어도 기초연금 못 받거나
+깎이는 경우 10가지" 420k in 2 days, "65세 넘으면 신청해야 주는 돈 10가지" 260k, "65세 공짜 병원비 3가지" 210k, "몇 년생이 새로
+달라지나" 120k. But the same words on other channels got 25-1,000, so the title is needed and not enough. Ours that stayed
+under 100 views were story titles ("아버지가 전화를 안 받은 이유", "친구가 알려 준 한 가지") that did not say who it is for.
+1. Title starts with WHO: age, birth year or 부모님 / 기초연금 받는 분. Never start with a story or a person's name.
+2. Then ONE pull: a loss (못 받는, 깎이는, 떨어지는, 놓치는), an amount, or a question they must answer. A count (5~10가지) for lists.
+3. Frame 0 = the thumbnail and says the title again in two lines, line 1 who, line 2 the pull, ≥ 90 px, readable at phone-grid size.
+   List looks: `"band": [line1, line2]` in tools/worlds (red band, yellow line 2). Drama/call: the face plus the same two lines.
+4. Test: show only frame 0 + title. Is it clear who should stop and what they lose? If not, rewrite before rendering.
+5. Every word must be true for everyone the title addresses. Rejected that day: "기초연금 떨어졌어도 다시 신청 안 해도 돼요" (only for
+   people who signed up for 이력관리) and "알아서 안 줍니다" (장애인연금 수급자 are automatic from 2027-01-21).
+
 ## Opening hold
 The video opens on the thumbnail itself (slow zoom-out) while the first hook line is spoken, then cuts to the hook scene.
 Length = `intro_s` (default 1.2 s, `--intro` overrides, 0 = off), never longer than the first voice line or 2 s.

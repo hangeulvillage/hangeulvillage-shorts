@@ -94,6 +94,9 @@ Grandchild shorts every other day, another theme on the days between. Same slot 
 3. TITLE: must describe what the clip shows, action first, subject in the first word ("손녀 밥 먹는 걸 지켜보는 …" style, as in the
    two hits). Name the real subject: 강아지, 고양이, 할아버지, 엄마와 딸. Never "손녀" when no girl is visible, never a made-up story.
    Vague titles ("오래된 부부의 온기") are out.
+   Since 2027-01-02 (owner: titles and thumbnails first): title line 2 asks or hints at what the LAST story line answers, when the
+   clip and story really answer it ("할머니가 매일 창가에 앉는 이유", "강아지가 문 앞을 떠나지 않은 이유"). Same test as radar/README.md
+   "Title + first frame rules" 4: frame 0 + title alone must make one want the answer. No fake tragedy.
 
 ## Letter look (since 2027-01-01, owner: "영상마다 차별점을 더 주어서")
 Every other day the card sets `"look": "letter"`: no title on the picture; a cream note fills up line by line in serif type

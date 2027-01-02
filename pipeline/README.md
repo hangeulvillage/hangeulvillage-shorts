@@ -24,6 +24,7 @@ Every spoken syllable is regenerated until a Korean speech recognizer hears it (
 - **Pacing v3:** syllables land every 0.6 s (was 0.85), the word holds 2.0 s, end card 2.0 s, countdown 0.8 s per number. Shorts now run 8-12 s (were 11-14 s). QA accepts 6-35 s and flags anything over 12.5 s for review.
 - **Hook A/B/C test:** D/E/Q/V have 3 opening variants (on-screen line + Korean voice line). `job.hook` picks one; without it, a stable hash of the word does. The manifest records `hook` and `duration`. Localized videos always use variant 0.
 - **Titles:** YouTube titles prefer candidates of 60 chars or less (before ` #shorts`), so they aren't cut off in the Shorts feed.
+- **Titles + first frame (2027-01-02):** the first ~30 characters say what the viewer gets, with a number when there is one ("One Korean word, 10 meanings", "15 K-drama words you already know"), not a label ("Korean expressions"). Frame 0 shows the same promise in the biggest text on screen. Only count what is really shown.
 - **Japanese (ja) and German (de)** language packs: UI, copy, all vetted word meanings, local names, Noto Sans JP font.
 
 ## 2026-11-06 update: the first frame is the hook

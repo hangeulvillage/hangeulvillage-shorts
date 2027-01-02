@@ -2,10 +2,10 @@
  "id": "radar-toon-pension",
  "world": "toon",
  "title": [
-  "기초연금 떨어졌으면",
-  "끝일까?"
+  "기초연금 떨어진 분",
+  "‘이것’ 신청하셨어요?"
  ],
- "foot": "출처: 보건복지부 기초연금 누리집 | 지어낸 이야기 · AI 그림과 음성",
+ "foot": "출처: 보건복지부 · 정책브리핑 | 지어낸 이야기 · AI 그림과 음성",
  "panels": [
   {
    "img": "tools/worlds/art/toon_bench.jpg",
@@ -24,7 +24,7 @@
   },
   {
    "img": "tools/worlds/art/toon_hope.jpg",
-   "fact": "5년간 매년 소득·재산 다시 확인",
+   "fact": "이력관리 신청자는 재신청 없이 다시 심사",
    "fact_at": 0.5,
    "zoom": 0.1
   },
@@ -45,7 +45,7 @@
    "tx": 220,
    "tip": 250,
    "tl": 70,
-   "lead": 0.1,
+   "lead": 0.0,
    "hold": 0.25
   },
   {
@@ -144,5 +144,9 @@
    "lead": 0.4,
    "hold": 1.0
   }
+ ],
+ "title_fs": [
+  84,
+  98
  ]
 }
