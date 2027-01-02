@@ -95,6 +95,7 @@ def main():
         for w, art, cam in l.get('cuts', []): shots.append({'at': l['at'] + (l['end'] - l['at']) * l['say'].index(w) / len(l['say']) - .1, 'art': art, 'cam': cam, 'out': 0, 'fade': 0})
     dur = t + 2.0; sound(L, S, dur, out)
     art = {a: cv2.imread(f'{ep}/art/{a}.jpg') for a in {c['art'] for c in shots}}
+    lut = (255 * (np.arange(256) / 255) ** (1 / cfg.get('gamma', 1))).astype(np.uint8); art = {k: lut[v] for k, v in art.items()}
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .34 * np.clip((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2 * 1.7, 0, 1))[..., None]; dark = np.linspace(0, .55, 330)[:, None, None].astype(np.float32)
     subs = []
     for l in L:
