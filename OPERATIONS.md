@@ -256,3 +256,11 @@ For: 지원금 레이더 shorts and 은빛이야기 shorts. Not for Hangeul Vill
    the path in each beat as `take` (world card or classic card; `say` stays). 은빛: prefix = `<OUT>/line`.
 6. FALLBACK, always allowed: any step fails twice (tool missing, computer off, credit used up) → the free voice as before. The video is never skipped
    for the voice. Say it in the message in one line: "새 성우 녹음이 안 돼서 무료 음성으로 나갔어요: <why>". Two days in a row → PushNotification.
+
+## 15. Growth agent, brief and stop test (owner 2027-01-02: 500배까지 최적화) — READ BEFORE CHOOSING A TOPIC, NAME, CLIP OR TITLE
+- Every production run first reads `brief.<hv|radar|silver>` in growth/state.json and follows `do` and `dont`. The brief wins over rotations, plans and the
+  README on topic, format and title; it never wins over facts, safety (§3), the cuts of §13 or the owner.
+- After the quality gate and before the upload: the **stop test** of growth/README.md. After the upload: one line in `followed`, committed with the video.
+- Only the growth agent (14:03) changes briefs. Its Monday part replaces the old weekly HV report and the daily task's Monday benchmark.
+- Stopped on 2027-01-02: the weekly HV report and the Facebook slot task (no video had needed it since 11/22). When Facebook's own scheduler fails, the HV run posts that video
+  itself at once if nothing went up in the last 3 hours; otherwise it says so and the next HV run posts it first. Write no handoff items.

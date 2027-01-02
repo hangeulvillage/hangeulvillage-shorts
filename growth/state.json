@@ -1,0 +1,18 @@
+{
+ "_note": "Written only by the growth agent (growth/README.md). Every production run reads brief.<channel> before choosing anything and logs whether it followed it.",
+ "updated": "2027-01-02",
+ "baseline": {"hv": 230, "radar": 137, "silver": 11},
+ "steps": [2, 5, 20, 100, 500],
+ "brief": {
+  "hv": {"id": "hv-0102", "for": "videos made from 2027-01-02 on", "do": "Video 2 is ALWAYS format B (read this Korean name) or Q (guess the English word), one day B, next day Q. B uses a first name many K-pop fans know (idol_name_mix list; only the name, nobody's photo or group). Q uses an everyday word almost everybody knows (food, things at home).", "dont": "No A, E or V. C only when a viewer really asked for a name.", "why": "Facebook, last 3-16 days: Q median 894 (4 videos), B median 621 (9), all others 209-243 (27). Every video over 1,500 was a B.", "metric": "Facebook views, 3 days old", "decide_on": "2027-01-10"},
+  "radar": {"id": "radar-0102", "for": "videos made from 2027-01-02 on", "do": "Only topics for many people with little income or 60+: 기초연금, 생계·의료·주거급여, 병원비, 통신·전기요금, age or birth-year lists. Title: who first, then an amount or a loss.", "dont": "No topic for a small group (소상공인, 프리랜서, 출산 한정, 대학생) even if it is new. Nothing passes the fact gate -> no video that day, say so.", "why": "Of 56 videos the best seven are all 기초연금, 생계급여, 기초수급 or 의료급여 (895-1,409); 소상공인 3, 육아휴직 27, 프리랜서 출산 54, 대학생 장학금 70.", "metric": "YouTube views_48h", "decide_on": "2027-01-12"},
+  "silver": {"id": "silver-0102", "for": "videos made from 2027-01-02 on", "do": "Title line 2 raises a question that only the LAST line answers, and frame 0 shows the moment before the answer. One clip, one question.", "dont": "No title that only describes the picture (뜨개질하는 아내 곁에서…). No invented true story.", "why": "Since 12/27 titles that describe the scene got 0-23 views. In the niche a question title (…한 이유) got 4.9k and 31k in a day, plain affection 30-900.", "metric": "YouTube views at 48 h", "decide_on": "2027-01-07"}
+ },
+ "experiments": [
+  {"id": "hv-0102", "started": "2027-01-02", "change": "video 2 only B or Q", "compare": "B+Q median 1/2-1/9 against 230", "result": null},
+  {"id": "radar-0102", "started": "2027-01-02", "change": "only wide low-income and 60+ topics", "compare": "median views_48h against 137", "result": null},
+  {"id": "silver-0102", "started": "2027-01-02", "change": "question title answered by the last line", "compare": "median against 11", "result": null}
+ ],
+ "followed": [],
+ "log": []
+}
