@@ -6,7 +6,7 @@ GitHub side: python3 tools/gemini_img.py work   reads picture_jobs/*.json = {"ou
 import base64, json, os, subprocess, sys, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gemini_tts import JOBS as VOICE, ROOT, _today
-MODEL, WON, MAX_TOTAL = 'gemini-2.5-flash-image', 57, 32   # $0.039 a picture; for the whole pilot, retakes included (20 -> 32 on 2027-01-02: owner "테스트 통과해야 하고 될때까지 고칠거야", the final check failed on missing scenes)
+MODEL, WON, MAX_TOTAL = 'gemini-2.5-flash-image', 57, 66   # $0.039 a picture; all episodes together: ep01 32, ep02 34 (owner 2027-01-02: make another story). Raise only with his yes
 
 
 def draw(prompt, ref, key):
