@@ -58,8 +58,9 @@
    "page": "https://pixabay.com/videos/id-44096/",
    "portrait": false,
    "source": "pixabay",
-   "status": "pending",
-   "senior_tag": true
+   "status": "rejected",
+   "senior_tag": true,
+   "why": "crop cuts people off (arms, heads), mostly backs, faces not visible"
   },
   {
    "id": "px143440",
@@ -70,8 +71,9 @@
    "page": "https://pixabay.com/videos/id-143440/",
    "portrait": false,
    "source": "pixabay",
-   "status": "pending",
-   "senior_tag": true
+   "status": "rejected",
+   "senior_tag": true,
+   "why": "second person in the foreground cut off by the crop (head out of frame), only 15 s"
   }
  ],
  "supply": {

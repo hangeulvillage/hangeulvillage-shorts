@@ -13,6 +13,8 @@
   {"id": "radar-0102", "started": "2027-01-02", "change": "only wide low-income and 60+ topics", "compare": "median views_48h against 137", "result": null},
   {"id": "silver-0102", "started": "2027-01-02", "change": "question title answered by the last line", "compare": "median against 11", "result": null}
  ],
- "followed": [],
+ "followed": [
+  {"date": "2027-01-03", "ch": "silver", "video": "b8lCAazeA3w", "brief": "silver-0102", "ok": true, "why": "question title (…붙어 앉은 이유), last line answers it; stop test 4/10 twice (Western faces, dim frame, weak hook)", "judge": 4}
+ ],
  "log": []
 }
