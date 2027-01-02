@@ -1,0 +1,39 @@
+{
+ "ok": false,
+ "score": null,
+ "heard": null,
+ "stopped_at": "4 FETCH (device_list_dir / device_stage_files)",
+ "steps": [
+  {
+   "step": "setup",
+   "result": "ok"
+  },
+  {
+   "step": "2 LINES.json + prompt",
+   "result": "ok"
+  },
+  {
+   "step": "3 RECORD (Despina, run_9af55ca3)",
+   "result": "ok"
+  },
+  {
+   "step": "4 FETCH: open url in Chrome",
+   "result": "'ended without loading a page' (the normal download message); download itself not confirmed"
+  },
+  {
+   "step": "4 FETCH: device_list_dir Downloads",
+   "result": "Names only — this directory is not connected to this session, so file entries and contents are hidden. (get_device_info.connectedFolders = [])"
+  },
+  {
+   "step": "4 FETCH: device_request_folder_access",
+   "result": "The folder access dialog can't be shown right now because the Claude desktop window isn't available on the device. Ask the user to open the Claude desktop app, then retry this request."
+  },
+  {
+   "step": "5 CUT",
+   "result": "not run: no wav, so test_0.wav and test_1.wav do not exist"
+  }
+ ],
+ "note": "The TEST text arrived only after this firing had already made and registered the 2027-01-03 short (free voice, commit fb4b57a) and sent the owner a push and a message. That run also made one Charon recording (run_17c1daef), not fetched. Direct download from the workspace is refused by the network allowlist (403).",
+ "started": "2027-01-02T13:18:35+09:00",
+ "finished": "2027-01-02T13:19:07+09:00"
+}
