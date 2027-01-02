@@ -1,0 +1,29 @@
+# Google's acted voices for 지원금 레이더 and 은빛이야기 (owner 2027-01-01). Needs the repository secret GEMINI_API_KEY. See tools/gemini_tts.py.
+name: voice
+on:
+  push:
+    branches: [main]
+    paths: ['voice_jobs/*.json', '!voice_jobs/spend.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - run: command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)
+      - env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 tools/gemini_tts.py work
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A voice_jobs
+          git diff --cached --quiet && exit 0
+          git commit -qm 'voice: new recordings'
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1
