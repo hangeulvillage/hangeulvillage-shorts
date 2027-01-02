@@ -1,0 +1,33 @@
+{
+ "id": "voice_ao10taeb1g06",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:13:43.514647991Z",
+ "display_name": "saga-T1",
+ "prompted": {
+  "input": "45-year-old Korean parcel courier, tired working man. Low, slightly rough chest voice, blunt and quiet, few words, mumbles a little. Ordinary everyday Seoul Korean, like a real man at work, not an announcer."
+ },
+ "language_code": "ko-KR",
+ "gender": "male",
+ "usage": {
+  "total_tokens": 762,
+  "total_input_tokens": 328,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 178
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 434,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 434
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 216,
+  "initial_input_tokens": 328
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "id": "voice_b6qk97cw5erm",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:12:57.590852888Z",
+ "display_name": "saga-S2",
+ "prompted": {
+  "input": "An elderly Korean woman of 75 who worked hard in kitchens all her life. Low, rough, weathered and creaky voice, toothless softness in some consonants, slow and warm, natural everyday talk with small sighs. A real grandmother, never polished, never a voice actress."
+ },
+ "language_code": "ko-KR",
+ "gender": "female",
+ "usage": {
+  "total_tokens": 2791,
+  "total_input_tokens": 386,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 236
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 2405,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 2405
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 168,
+  "initial_input_tokens": 386
+ }
+}

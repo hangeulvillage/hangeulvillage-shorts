@@ -1,0 +1,33 @@
+{
+ "id": "voice_acys171rr98h",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:11:21.314793730Z",
+ "display_name": "saga-A1",
+ "prompted": {
+  "input": "Korean woman of 72, sharp, nasal, slightly shrill old voice, proud and defensive, used to giving orders to her family. Real elderly speech."
+ },
+ "language_code": "ko-KR",
+ "gender": "female",
+ "usage": {
+  "total_tokens": 1613,
+  "total_input_tokens": 346,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 196
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1267,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 1267
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 736,
+  "initial_input_tokens": 346
+ }
+}

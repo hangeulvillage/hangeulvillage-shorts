@@ -1,0 +1,33 @@
+{
+ "id": "voice_d10z5n721edc",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:11:44.688329321Z",
+ "display_name": "saga-H1",
+ "prompted": {
+  "input": "58-year-old Korean delivery veteran, loud, raspy, good-humoured gravelly voice, talks fast and rough like a neighbourhood big brother."
+ },
+ "language_code": "ko-KR",
+ "gender": "male",
+ "usage": {
+  "total_tokens": 1402,
+  "total_input_tokens": 361,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 211
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1041,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 1041
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 206,
+  "initial_input_tokens": 361
+ }
+}

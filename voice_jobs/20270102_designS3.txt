@@ -1,0 +1,33 @@
+{
+ "id": "voice_nmcg4e4tgqqw",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:13:29.527641190Z",
+ "display_name": "saga-S3",
+ "prompted": {
+  "input": "Seventy-two-year-old Korean mother, frail, quiet and husky; aged vocal cords that crack a little when she is moved. Plain, unhurried countryside-born speech, tender and timid."
+ },
+ "language_code": "ko-KR",
+ "gender": "female",
+ "usage": {
+  "total_tokens": 2416,
+  "total_input_tokens": 332,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 182
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 2084,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 2084
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 245,
+  "initial_input_tokens": 332
+ }
+}

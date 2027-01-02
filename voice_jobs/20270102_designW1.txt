@@ -1,0 +1,33 @@
+{
+ "id": "voice_9wn3995oxzr8",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:14:25.849825974Z",
+ "display_name": "saga-W1",
+ "prompted": {
+  "input": "43-year-old Korean wife, natural mid-low everyday voice, practical, a bit grumpy but warm, talks the way people talk in their own kitchen."
+ },
+ "language_code": "ko-KR",
+ "gender": "female",
+ "usage": {
+  "total_tokens": 1742,
+  "total_input_tokens": 329,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 179
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 1413,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 1413
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 174,
+  "initial_input_tokens": 329
+ }
+}

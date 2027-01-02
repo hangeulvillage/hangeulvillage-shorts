@@ -1,0 +1,33 @@
+{
+ "id": "voice_vhs4vys7m32e",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:12:22.916251494Z",
+ "display_name": "saga-S1",
+ "prompted": {
+  "input": "71-year-old Korean grandmother from a poor neighbourhood. Thin, dry, slightly hoarse old voice with a faint tremble and little breath; short of air at the end of sentences. Speaks slowly and softly in everyday Seoul Korean, kind, shy and apologetic. Sounds like a real old woman talking at her own front door, not like a narrator."
+ },
+ "language_code": "ko-KR",
+ "gender": "female",
+ "usage": {
+  "total_tokens": 1052,
+  "total_input_tokens": 355,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 205
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 697,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 697
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 874,
+  "initial_input_tokens": 355
+ }
+}

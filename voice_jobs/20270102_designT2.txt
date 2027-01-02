@@ -1,0 +1,33 @@
+{
+ "id": "voice_6alc9ax0g20w",
+ "model": "models/gemini-3.8-flash-tts",
+ "type": "prompted",
+ "expire_time": "2028-01-02T11:14:01.620529178Z",
+ "display_name": "saga-T2",
+ "prompted": {
+  "input": "Korean man in his mid forties, husky baritone worn by cold air and cigarettes, dry and reserved, speaks low and short, hides his feelings. Completely natural conversation."
+ },
+ "language_code": "ko-KR",
+ "gender": "male",
+ "usage": {
+  "total_tokens": 866,
+  "total_input_tokens": 357,
+  "input_tokens_by_modality": [
+   {
+    "modality": "text",
+    "tokens": 207
+   }
+  ],
+  "total_cached_tokens": 0,
+  "total_output_tokens": 509,
+  "output_tokens_by_modality": [
+   {
+    "modality": "audio",
+    "tokens": 509
+   }
+  ],
+  "total_tool_use_tokens": 0,
+  "total_thought_tokens": 845,
+  "initial_input_tokens": 357
+ }
+}
