@@ -93,7 +93,7 @@ def work():
         try:
             if not key: raise ValueError('GEMINI_API_KEY secret is missing')
             if len(j['text']) > MAX_CHARS: raise ValueError('text too long')
-            if done >= MAX_PER_DAY + (6 if _today() == '20270102' else 0):   # six extra on 2027-01-02 only, for saga/ep01
+            if done >= MAX_PER_DAY + (30 if _today() == '20270102' else 0):   # extra on 2027-01-02 only, for saga/ep01 and ep02 (owner: "될때까지")
                  raise ValueError('daily limit of voice jobs reached')
             wav = _call(j['text'], j['voice'], key); done += 1
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'pipe:0', '-c:a', 'libvorbis', '-q:a', '6', b + '.ogg'], input=wav, check=True)
