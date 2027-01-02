@@ -3,7 +3,7 @@
  "todo": [
   {"post": 60, "card": "senior-dental-implant-2026", "why": "2027-01-01 rule change for people with no teeth: open the NHIS page again", "done": "2027-01-01"},
   {"post": 12, "card": "national-scholarship-2027-1", "why": "closes 1/7", "done": "2027-01-01"},
-  {"post": 55, "card": "forest-welfare-voucher-2027h1", "why": "closes 1/7", "done": null},
+  {"post": 55, "card": "forest-welfare-voucher-2027h1", "why": "closes 1/7", "done": "2027-01-02"},
   {"post": 17, "card": "livelihood-benefit-2027", "why": "2027 amounts already final", "done": null},
   {"post": 27, "card": "housing-benefit-2027", "why": "2027 amounts already final", "done": null},
   {"post": 43, "card": "basic-pension-1215", "why": "after 1/1 only: 2027 amount; absorbs the hidden post 1", "done": null},
