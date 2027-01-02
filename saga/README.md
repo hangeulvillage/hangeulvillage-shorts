@@ -34,6 +34,11 @@ Fired so far: 2027-01-02 "대본 확인 1인" (one judge, liked everything after
 
 ## Voice rules
 Narrator and characters are different voices. A take is at most ~70 s (longer takes drift), begins with the speaker's anchor sentence, and is compared with that speaker's first take.
+Owner 2027-01-02 18:28: keep the paid Gemini voices for now ("일단은 유료 목소리로 사용하는걸로 해줘"). Cloning his own voice with the free Qwen3 is an option only if he asks.
+Steps that worked for ep02 (saga/tools, written for ep02: paths point to a scratch folder, set them first): `rec2.py ask N [groups]` asks for all takes in one push -> `conv.py` moves every
+~18 s piece to the colour of the speaker's reference take (OpenVoice v2 converter, MIT; pitch and acting stay; same person 0.50 -> 0.85) -> `segcut.py` cuts at pauses and reports wrong syllables.
+Two speakers must also differ from each other: similarity under 0.45, else lower one (ffmpeg rubberband pitch=0.84 made the older colleague 0.56 -> 0.18).
+Pictures: look at everyone in the background (the aunt sat at the family dinner); write Korean text on pictures by code, never by the picture model.
 Credit: his prepaid Google credit only; about 2,000-2,800 won an episode. Say the real cost in the message.
 
 ## Where the money is (checked 2027-01-02, say it as it is)

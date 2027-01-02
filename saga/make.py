@@ -7,7 +7,8 @@ import cv2, numpy as np, soundfile as sf
 from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1920, 1080, 24, 44100
 FD = '/usr/share/fonts/opentype/noto/'
-COL = {'N': (255, 255, 255), 'J': (170, 214, 255), 'M': (255, 222, 150), 'C': (200, 240, 200)}
+COL = {'N': (255, 255, 255), 'J': (170, 214, 255), 'M': (255, 222, 150), 'C': (200, 240, 200),
+       'T': (170, 214, 255), 'S': (255, 222, 150), 'W': (255, 200, 205), 'H': (200, 240, 200), 'A': (222, 205, 255)}
 
 
 def script(ep):
