@@ -60,3 +60,7 @@ Credit: his prepaid Google credit only; about 2,000-2,800 won an episode. Say th
 Ads on long videos: about 2,659 won per 1,000 views in Korea (one published source, differs by channel) -> 1억 a month = about 37.6 million views = eleven 3.45-million videos a month.
 Join first: 1,000 subscribers and 8,000 watch hours in 365 days (rule for new channels from 2027-02-01). One 11-minute video watched for 5 minutes needs about 96,000 views for 8,000 hours.
 Ladder: one video 1,000 in 7 days -> 10,000 -> 100,000 (then 2-3 a week, 15-30 min) -> 1,000,000 (then the same story new in Japanese and English).
+
+## ep03 script, blind jury against a 1,300,000-view video (2027-01-03)
+Round 1: 7 of 9 win or tie, 2 serious holes, too close to the hit in form. 2: 8 of 9, 4 serious holes. 3: 8 of 9, no serious hole, believable 7. 4: 7 of 9, no serious hole, believable 6 (the hit got 6 too). Rule "every score >= 8" NOT met;
+fixes of round 4 are in the script but not judged again. Every line has its feeling (4th field) for the voice direction. Comments under the hit complain: contrived, the mother too silent, the voice does not fit the role, too long, too many ads.
