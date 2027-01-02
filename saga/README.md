@@ -64,3 +64,10 @@ Ladder: one video 1,000 in 7 days -> 10,000 -> 100,000 (then 2-3 a week, 15-30 m
 ## ep03 script, blind jury against a 1,300,000-view video (2027-01-03)
 Round 1: 7 of 9 win or tie, 2 serious holes, too close to the hit in form. 2: 8 of 9, 4 serious holes. 3: 8 of 9, no serious hole, believable 7. 4: 7 of 9, no serious hole, believable 6 (the hit got 6 too). Rule "every score >= 8" NOT met;
 fixes of round 4 are in the script but not judged again. Every line has its feeling (4th field) for the voice direction. Comments under the hit complain: contrived, the mother too silent, the voice does not fit the role, too long, too many ads.
+
+## Free route (tested 2027-01-03 at the owner's request; sample saga/sample_free, 63 s)
+Voices cost nothing: Qwen3-TTS VoiceDesign (Apache-2.0) makes one line from a description of age and manner -> that line is the reference -> Qwen3-TTS Base 1.7B clones every other line of the person (3 tries each, best by similarity).
+VoiceDesign alone is useless for a whole role: the same description gives another person every time (0.1-0.6). Cloned: 0.72-0.90. About 6 s of computing per second of speech on 2 cores. References: saga/voices.
+Two people too alike: small pitch change (ffmpeg rubberband). Text on screens, paper, comparison cards: drawn by code, never by the picture model.
+Pictures: vidIQ free credits, 12 each (54 left on 2027-01-03, refill 01-30). Two rich wide pictures gave 25 camera set-ups. The picture model must be told who already holds what: a prop shown too early was the first blocker.
+

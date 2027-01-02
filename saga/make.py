@@ -8,7 +8,8 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SR = 1920, 1080, 24, 44100
 FD = '/usr/share/fonts/opentype/noto/'
 COL = {'N': (255, 255, 255), 'J': (170, 214, 255), 'M': (255, 222, 150), 'C': (200, 240, 200),
-       'T': (170, 214, 255), 'S': (255, 222, 150), 'W': (255, 200, 205), 'H': (200, 240, 200), 'A': (222, 205, 255)}
+       'T': (170, 214, 255), 'S': (255, 222, 150), 'W': (255, 200, 205), 'H': (200, 240, 200), 'A': (222, 205, 255),
+       'G': (255, 222, 150), 'B': (170, 214, 255), 'Y': (255, 170, 150), 'D': (200, 240, 200), 'K': (255, 200, 205), 'X': (222, 205, 255)}
 
 
 def script(ep):
@@ -103,7 +104,8 @@ def main():
     for l in L:
         c = chunks(l['say']); a = l['at']; tot = sum(len(x) for x in c)
         for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), [(x, (W // 2, 960), 100, COL[l['who']], 'NotoSansCJK-Black.ttc', 'mm')])); a = z
-    label = text_layer([('지어낸 이야기 · AI 그림과 음성', (44, 56), 40, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
+    label = text_layer([('지어낸 이야기 · AI 그림과 음성', (44, 1046), 34, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
+    y0, y1, c, al = label; x1 = int(np.where(al[..., 0].max(0) > 0)[0].max()) + 16; box = np.zeros_like(al); box[:, 28:x1] = .62; label = (y0, y1, c * al + 14 * (1 - al), np.maximum(al, box))   # a dark plate: readable on any picture
     cards = [(l['at'] + l.get('card_at', 0), l['end'] + .3, text_layer([(x, (W // 2, 250 + 110 * j), 84 if j == 0 else 60, (255, 222, 110) if j == 0 else (255, 255, 255), 'NotoSansCJK-Black.ttc', 'mm') for j, x in enumerate(l['card'])])) for l in L if l.get('card')]
     ease = lambda x: min(1, max(0, x)) ** 2 * (3 - 2 * min(1, max(0, x)))
     def shot(l, t, nxt):

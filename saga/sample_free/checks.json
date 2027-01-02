@@ -1,0 +1,30 @@
+{
+ "voice_same": {
+  "pass": true,
+  "by": "speaker model",
+  "evidence": "same person 0.72-0.88 to the first line, different people at most 0.34",
+  "sha": "17548cd16a58"
+ },
+ "words": {
+  "pass": true,
+  "by": "whisper",
+  "evidence": "13 lines; only the neighbour's 조합원 heard as 주합원 after the pitch change",
+  "sha": "17548cd16a58"
+ },
+ "final_exam": {
+  "pass": true,
+  "by": "fifth fresh agent (four before it said no)",
+  "evidence": "picture 8, tension 8, next 8",
+  "sha": "17548cd16a58"
+ },
+ "voice_age": {
+  "pass": false,
+  "by": "nobody yet",
+  "evidence": "no free blind judge; the owner's ear decides"
+ },
+ "voice_real": {
+  "pass": false,
+  "by": "nobody yet",
+  "evidence": "the owner's ear decides"
+ }
+}
