@@ -164,7 +164,7 @@ mass-produced videos from monetization. Looks live in `tools/worlds` (`flip`, `c
   (next entry of `worlds_bank.json`; commit the file). It writes video.mp4, copy.txt (same sections as batch.py), qa.jpg, manifest.json.
   shorts doc: format "W", world, bank_id. Video 2 = one old-look B or Q video as before (comment requests and remake_queue first): it is the
   comparison. No localized video (config.local_per_day = 0). Proofreading gate 3b for video 1: read qa.jpg and frame 0. YouTube, phone kit
-  and Facebook: video 1 goes first everywhere (YouTube every day; the every-other-day rule now covers only video 2).
+  and Facebook: video 1 goes first everywhere. YouTube is cut since 2027-01-02, see §13.
   `world_batch.py check` shows what is left; under 4 entries, write 6 more (checked Korean, neighbours differ) and, once a month, draw one new look.
 - **Radar daily:** every card has `world_card` or `"look": "classic"`; `run.py` refuses the same look twice in a row and classic more than
   once in 4. See radar/README.md "Looks".
@@ -195,7 +195,7 @@ niche (views ÷ days), their form; 2) our last 7 days: views at 48 h and "계속
 from the fastest growing form; 4) write in the report: what was tried, the number, what changes now. Repeat every week; never report "done".
 Main gate is "계속 시청함": HV 32 % now → 50 % → 70 %. A look under 40 % after 4 videos gets a new first frame before anything else.
 **Mini drama (`tools/drama/make.py`, sample `cards_emergency.json`):** painted scenes, camera moves, rain/phone/room sound, one-breath voices. The most
-work per video: at most one a week, made in a live session or the Monday loop, not in the daily runs. About 5 AI pictures (~55 won each, the
+work per video: PAUSED since 2027-01-02 until a restart signal (§13); then at most one a week, in a live session, not in the daily runs. About 5 AI pictures (~55 won each, the
 owner's prepaid Gemini credit; the first picture goes in as `files` for the next ones so the people stay the same). Crop the white frame Gemini adds.
 The title asks a question, the middle answers it, the facts come after the answer. Label it "재구성한 이야기 · AI 그림과 음성".
 **Acted voices (owner 2027-01-01: the Qwen voices still "sound like AI"; he wants people talking).** Stories, dialogues and letters use Gemini TTS
@@ -211,3 +211,25 @@ It costs prepaid credit: live sessions only until the owner approves it for the 
 now accepts a picture file as thumbnail (worked 2027-01-01): `cover` in the drama card is both frame 0 and the thumbnail. Typing a hashtag last in the description opens a
 suggestion list, and a click on the page then replaces the tag: end the description with a space.
 **Call and webtoon looks (tools/worlds `call`, `toon`; samples radar-call-longevity, radar-toon-pension):** need AI pictures and acted takes, so live sessions only, like the drama.
+
+## 13. What was cut, and when to grow it again (owner 2027-01-02) — THIS SECTION WINS OVER THE TASK PROMPTS
+Owner approved both cuts and added: "줄이는거 좋은데 나중에 늘려야할 때도 이야기해주도록 해". So every cut has a number that ends it.
+**Hangeul Village: Facebook first.** YouTube shorts get 4-19 views each, Facebook about 280-550. From the run of 2027-01-02:
+- YouTube: only video 1 (the new look), and only on ON days (`(publish date - 2026-12-14)` in days is even). Video 2 never goes to YouTube
+  (`yt_skipped: "facebook_first"`). No translations (`yt_translations` is false). Comment requests: the reply names the Facebook page.
+- Facebook: both videos every day, as before. Use the time saved on video 1: look at frame 0 at phone size, and if the hook cannot be read in one
+  second, fix it and render again before posting.
+**Mini drama: paused.** First one: 36 views in 19 h, next to 232 for a normal video of the same day.
+
+| What | Now | Say "늘릴 때가 됐어요" when | Then propose |
+|---|---|---|---|
+| HV YouTube | 1 new-look video every other day | one short reaches 500 views in 48 h, or the last 4 have a median of 100 or more | video 1 every day; translations again after two shorts over 1,000 |
+| HV Facebook | 2 a day | median 48 h views of the last 7 days is 600 or more | 3 a day |
+| Radar shorts | 1 a day | one video reaches 5,000, or the last 7 have a median 48 h of 1,000 or more | 2 a day |
+| Mini drama | paused | the drama passes 500 views, or call / webtoon beats the radar median (about 230 at 48 h) by 2x | 1 a week |
+| 은빛이야기 | 1 a day | 3 of the last 7 reach 1,000 | 2 a day, same theme |
+
+Who checks: each daily task checks its own channel's rows right after reading the views; the Monday growth loop checks all rows. When a row is met, put
+one line at the TOP of the message to the owner: "📈 늘릴 때가 됐어요: <what>, <the number>, <the proposal and its cost>", and send a PushNotification.
+Never increase anything without his yes. The same row is not repeated within 7 days. When nothing is met, say nothing (the Monday loop lists the
+five numbers next to their targets). The targets are our own working numbers, not promises.
