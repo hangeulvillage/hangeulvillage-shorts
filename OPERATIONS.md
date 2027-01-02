@@ -240,9 +240,15 @@ For: 지원금 레이더 shorts and 은빛이야기 shorts. Not for Hangeul Vill
    a comic friend = `Rasalgethi`. 은빛: letter = `Gacrux`; normal look = `Sulafat`. Two speakers never share a voice; the same lone narrator at most twice in a row.
 2. LINES.json per speaker: `[{"say": clean line, "speak": same line with <breath>, <sigh>, <short pause>}]`, written the way people talk.
    `python3 tools/acted_voice.py prompt LINES.json` prints the text. No stage directions: the model reads every word aloud.
-3. RECORD: ToolSearch `select:mcp__Zapier__execute_zapier_write_action`; selected_api `GoogleMakerSuiteCLIAPI`, action `generate_audio`, tool_name
+3. RECORD (since 2027-01-02, needs no PC, browser, Zapier or Downloads folder): save the text of step 2 in a file, then
+   `python3 tools/gemini_tts.py record VOICE TEXT_FILE TAKE.wav` (about 1 minute). GitHub records with the repository secret GEMINI_API_KEY and
+   hands the file back through voice_jobs/; the script commits and pushes its own job. For a second take add `1` at the end: the same call
+   again returns the same recording and costs nothing. Never print the key or ask for it in chat.
+   If it prints a line about the 충전금, put that line in the message and send a PushNotification. `NO RECORDING: HTTP 429` or anything about
+   billing, credit or quota: say "구글 충전금이 떨어졌을 수 있어요. 확인해 주세요." the same way. `NO RECORDING` for any reason → 4.
+4. OLD WAY, only if 3 gives no recording and your session has Zapier and the Downloads folder. Record: ToolSearch `select:mcp__Zapier__execute_zapier_write_action`; selected_api `GoogleMakerSuiteCLIAPI`, action `generate_audio`, tool_name
    `google_ai_studio_gemini_generate_audio`, connection_id `02f0c722-f79e-8193-9d8a-6dea3962fa88`, params {model `gemini-3.8-flash-tts`, apiVersion `v1beta`, voiceName, prompt}.
-4. FETCH: open the returned url in your Chrome tab (it downloads; "ended without loading a page" is normal). Wait 10 s, then `device_list_dir` on
+   Fetch: open the returned url in your Chrome tab (it downloads; "ended without loading a page" is normal). Wait 10 s, then `device_list_dir` on
    `C:\Users\user\Downloads` with name_contains ["generated_audio", ".tmp"]: the newest file by mtimeMs, either `generated_audio_*.wav` or still
    `<uuid>.tmp` (complete when its size no longer changes). `device_stage_files` that one file only. Never open, list further or stage anything else there
    (private documents). Record and fetch one at a time, so that the newest file is always yours.
