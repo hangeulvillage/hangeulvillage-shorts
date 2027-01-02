@@ -44,7 +44,7 @@ def tone(f, d, dec, h=(1, .35, .12)):
 
 def sound(L, S, dur, out):
     n = int(dur * SR); rng = np.random.default_rng(7); vo, mu, fx = (np.zeros(n, np.float32) for _ in range(3))
-    for l in L: v = l['y'][np.abs(l['y']) > .02]; put(vo, l['y'] * .12 / np.sqrt((v ** 2).mean()), l['at'])
+    for l in L: v = l['y'][np.abs(l['y']) > .02]; put(vo, l['y'] * l.get('gain', 1) * .12 / np.sqrt((v ** 2).mean()), l['at'])
     seg = []                                                     # music follows the tone of the scene
     for l in L:
         t = l['tone']
@@ -88,39 +88,39 @@ def main():
         l.update(cfg.get('lines', {}).get(str(i), {})); l['y'] = sf.read(f'{vd}/line{i}.wav', dtype='float32')[0]
         new = i and (L[i - 1]['scene'] != l['scene']); t += (.55 if new else 0) + l.get('before', 0); l['at'] = t; l['end'] = t + len(l['y']) / SR
         t = l['end'] + l.get('gap', .3 if i + 1 < len(L) and L[i + 1]['who'] != l['who'] else .38)
+    shots = []                                                   # one camera set-up per line, plus the "cuts" inside a line: [first words, art, cam]
+    for i, l in enumerate(L):
+        a = l['at'] - .2; shots.append({'at': a, 'art': l['art'], 'cam': l['cam'], 'out': l.get('out'), 'fade': .5 if i and l['scene'] != L[i - 1]['scene'] else 0})
+        for w, art, cam in l.get('cuts', []): shots.append({'at': l['at'] + (l['end'] - l['at']) * l['say'].index(w) / len(l['say']) - .1, 'art': art, 'cam': cam, 'out': 0, 'fade': 0})
     dur = t + 2.0; sound(L, S, dur, out)
-    art = {a: cv2.imread(f'{ep}/art/{a}.jpg') for a in {l['art'] for l in L}}
+    art = {a: cv2.imread(f'{ep}/art/{a}.jpg') for a in {c['art'] for c in shots}}
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vig = (1 - .34 * np.clip((xx / W - .5) ** 2 * 1.5 + (yy / H - .5) ** 2 * 1.7, 0, 1))[..., None]; dark = np.linspace(0, .55, 330)[:, None, None].astype(np.float32)
     subs = []
     for l in L:
         c = chunks(l['say']); a = l['at']; tot = sum(len(x) for x in c)
         for x in c: z = a + (l['end'] - l['at']) * len(x) / tot; subs.append((a, z + (.3 if x is c[-1] else 0), [(x, (W // 2, 970), 74, COL[l['who']], 'NotoSansCJK-Bold.ttc', 'mm')])); a = z
-    label = text_layer([('지어낸 이야기 · AI 그림과 음성', (40, 48), 28, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
+    label = text_layer([('지어낸 이야기 · AI 그림과 음성', (44, 56), 40, (255, 255, 255, 200), 'NotoSansCJK-Medium.ttc', 'lm')])
     cards = [(l['at'] + l.get('card_at', 0), l['end'] + .3, text_layer([(x, (W // 2, 250 + 110 * j), 84 if j == 0 else 60, (255, 222, 110) if j == 0 else (255, 255, 255), 'NotoSansCJK-Black.ttc', 'mm') for j, x in enumerate(l['card'])])) for l in L if l.get('card')]
-    def ink(t):   # written on the bankbook, which the camera holds in the middle of the picture
-        im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ImageDraw.Draw(im).text((W // 2, H // 2), t, font=ImageFont.truetype(FD + 'NotoSerifCJK-Bold.ttc', 92, index=1), fill=(28, 34, 74, 235), anchor='mm')
-        a = np.asarray(im.rotate(-4, center=(W // 2, H // 2), resample=Image.BICUBIC))[400:680].astype(np.float32); return 400, 680, a[..., 2::-1], a[..., 3:] / 255
-    cards += [(l['end'] - 1.3, l['end'] + l.get('gap', .3) - .25, ink(l['ink'])) for l in L if l.get('ink')]
     ease = lambda x: min(1, max(0, x)) ** 2 * (3 - 2 * min(1, max(0, x)))
     def shot(l, t, nxt):
-        A = art[l['art']]; ah, aw = A.shape[:2]; x, y, z = l['cam'][:3]; q = (t - l['at'] + .2) / max(3, nxt - l['at']); z *= 1 + .07 * q if not l.get('out') else 1.07 - .07 * q; x += .006 * np.sin(t * .5)
+        A = art[l['art']]; ah, aw = A.shape[:2]; x, y, z = l['cam'][:3]; q = (t - l['at']) / max(3, nxt - l['at']); z *= 1 + .07 * q if not l.get('out') else 1.07 - .07 * q; x += .006 * np.sin(t * .5)
         ch = ah / z; cw = ch * W / H
         if cw > aw: cw = aw; ch = cw * H / W
         cx = min(aw - cw / 2, max(cw / 2, x * aw)); cy = min(ah - ch / 2, max(ch / 2, y * ah)); g = W / cw
         return cv2.warpAffine(A, np.float32([[g, 0, W / 2 - cx * g], [0, g, H / 2 - cy * g]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     def over(im, l, a): y0, y1, c, al = l; im[y0:y1] = im[y0:y1] * (1 - al * a) + c * al * a
-    N = int(dur * FPS); k = si = 0; cur = (None, None); qa = []; marks = {int((l['at'] + min(1.2, (l['end'] - l['at']) * .6)) * FPS): i for i, l in enumerate(L)}
+    N = int(dur * FPS); k = si = 0; cur = (None, None); qa = []; marks = {int((c['at'] + 1) * FPS) for c in shots}
     ff = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{out}/mix.wav', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '21', '-maxrate', '3500k', '-bufsize', '7000k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', f'{out}/video.mp4'], stdin=subprocess.PIPE)
     for f in range(N):
         t = f / FPS
-        while k + 1 < len(L) and t >= L[k + 1]['at'] - .2: k += 1
-        nx = L[k + 1]['at'] if k + 1 < len(L) else dur; im = shot(L[k], t, nx).astype(np.float32); fade = .5 if k and L[k]['scene'] != L[k - 1]['scene'] else 0; q = (t - L[k]['at'] + .2) / fade if fade else 1
-        if q < 1: im = im * ease(q) + shot(L[k - 1], t, L[k]['at']).astype(np.float32) * (1 - ease(q))
+        while k + 1 < len(shots) and t >= shots[k + 1]['at']: k += 1
+        c = shots[k]; nx = shots[k + 1]['at'] if k + 1 < len(shots) else dur; im = shot(c, t, nx).astype(np.float32); q = (t - c['at']) / c['fade'] if c['fade'] else 1
+        if q < 1: im = im * ease(q) + shot(shots[k - 1], t, c['at']).astype(np.float32) * (1 - ease(q))
         im *= vig; im[H - 330:] *= 1 - dark
         while si + 1 < len(subs) and t >= subs[si + 1][0] - .05: si += 1
         if cur[0] != si: cur = (si, text_layer(subs[si][2]))   # drawn when needed: all at once does not fit in memory
         if subs[si][0] - .05 <= t < subs[si][1]: over(im, cur[1], ease((t - subs[si][0] + .05) / .1))
-        if t < 7: over(im, label, ease((7 - t) / .5))
+        if t < 8: over(im, label, ease((8 - t) / .5))
         for a, b, c in cards:
             if a <= t < b: over(im, c, ease((t - a) / .25))
         if t > dur - 1.2: im *= max(0, (dur - t) / 1.2)
