@@ -6,7 +6,7 @@ GitHub side: python3 tools/gemini_img.py work   reads picture_jobs/*.json = {"ou
 import base64, json, os, subprocess, sys, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gemini_tts import JOBS as VOICE, ROOT, _today
-MODEL, WON, MAX_TOTAL = 'gemini-2.5-flash-image', 57, 66   # $0.039 a picture; all episodes together: ep01 32, ep02 34 (owner 2027-01-02: make another story). Raise only with his yes
+MODEL, WON, MAX_TOTAL = 'gemini-2.5-flash-image', 57, 73   # $0.039 a picture; all episodes together: ep01 32, ep02 41 (owner 2027-01-02: fix until the test is passed; stay inside the prepaid credit)
 
 
 def draw(prompt, ref, key):
