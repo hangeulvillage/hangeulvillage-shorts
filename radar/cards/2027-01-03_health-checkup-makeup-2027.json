@@ -1,0 +1,277 @@
+{
+ "id": "health-checkup-makeup-2027",
+ "program": "일반건강검진 전년도 미수검자 추가 등록 (국민건강보험공단)",
+ "short_name": "건강검진 추가 등록",
+ "region": "전국",
+ "hook": "target",
+ "hook_note": "hooks_rotation[hook_next 57 % 3] = target; world card",
+ "look": "chat",
+ "mood": "저녁에 집에 있는 아버지와 따로 사는 딸이 전화하듯 편하게. 아버지는 느긋하고 살짝 투덜, 딸은 다정하고 또렷하게.",
+ "structure": "viral",
+ "style": "navy",
+ "format_v": 2,
+ "length_variant": "std",
+ "headline": [
+  "작년 검진 놓친 분",
+  "내년까지 기다린다?"
+ ],
+ "headline_type": "question",
+ "audience": "짝수년생 부모님",
+ "audience_sub": "작년 건강검진을 못 받은 분",
+ "amount": "올해 추가 등록",
+ "amount_short": "올해 추가 등록",
+ "deadline": "2027-12-31",
+ "deadline_text": "12월 31일까지 검진",
+ "publish_date": "2027-01-03",
+ "beats": {
+  "hook": [
+   {
+    "say": "작년 건강검진을 놓쳤으면, 내년까지 기다려야 할까요?",
+    "cap": "내년까지 기다려야 할까?"
+   }
+  ],
+  "myth": [
+   {
+    "wrong": "내년까지 기다려야 한다",
+    "say": "아니에요.",
+    "cap": "아니에요"
+   },
+   {
+    "right": "올해 추가 등록돼요",
+    "say": "공단에 신청하면 올해 대상으로 추가 등록돼요.",
+    "cap": "신청하면 올해 추가 등록"
+   }
+  ],
+  "steps": [
+   {
+    "main": "1577-1000",
+    "sub": "국민건강보험공단 또는 가까운 지사",
+    "say": "건강보험공단에 전화해서 신청하세요.",
+    "cap": "건보공단 1577-1000"
+   }
+  ],
+  "cta": [
+   {
+    "say": "검진은 올해 십이월 말까지예요.",
+    "cap": "검진은 12월 31일까지"
+   }
+  ]
+ },
+ "facts": {
+  "대상": "2026년 일반건강검진 대상이었는데 검진을 받지 못한 분 (전년도 미수검자)",
+  "내용": "국민건강보험공단에 신청하면 올해 검진 대상으로 추가 등록할 수 있어요. 암검진은 따로 문의하세요",
+  "검진 기간": "매년 1월 1일 ~ 12월 31일",
+  "원래 차례": "일반건강검진은 2년마다 1회(비사무직은 매년), 2027년은 홀수년도 출생자 차례",
+  "비용": "추가 등록한 분의 비용 부담은 달라질 수 있어 신청할 때 1577-1000이나 지사에 확인",
+  "신청": "국민건강보험공단 1577-1000 전화 또는 가까운 지사에 추가 등록 신청 (상담 평일 오전 9시~오후 6시)"
+ },
+ "evidence": [
+  {
+   "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do",
+   "quote": "일반건강검진의 검진기간은 매년 12.31.로 종료됩니다. 다만, 전년도 미수검자는 공단에 신청할 경우 금년도 검진대상으로 추가등록이 가능합니다.",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do",
+   "quote": "검진기간 : 매년 1.1. ~ 12.31. (확진검사는 다음연도 3.31.까지)",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/1.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do",
+   "quote": "매 2년마다 1회, 비사무직은 매년 실시",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/1.txt"
+  },
+  {
+   "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089645",
+   "quote": "2027년 국가건강검진 대상자는 출생연도 끝자리가 1·3·5·7·9인 홀수년생이다.",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/2.txt"
+  },
+  {
+   "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089645",
+   "quote": "2026년 검진을 받지 못한 짝수년생은 공단에 신청하면 올해 검진 대상으로 추가 등록할 수 있다. 공단은 추가 등록자의 비용 부담은 달라질 수 있으므로 1577-1000이나 가까운 지사로 문의하라고 안내한다.",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/2.txt"
+  },
+  {
+   "url": "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089645",
+   "quote": "공단 대표전화 1577-1000의 상담은 평일 오전 9시부터 오후 6시까지 운영한다.",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/2.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148865937",
+   "quote": "국민건강보험공단에 전화해 추가등록을 요청하세요",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/3.txt"
+  },
+  {
+   "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148865937",
+   "quote": "전화 문의 : 국민건강보험공단 ☎1577-1000",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/3.txt"
+  },
+  {
+   "url": "https://www.nhis.or.kr/static/alim/paper/oldpaper/202402/sub/section1_5.html",
+   "quote": "출생 연도 끝자리가 짝수면 짝수 연도, 홀수이면 홀수 연도에 받으면 된다.",
+   "snapshot": "radar/evidence/health-checkup-makeup-2027/4.txt"
+  }
+ ],
+ "source": "국민건강보험공단 일반건강검진 안내",
+ "source_urls": [
+  "https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do",
+  "https://www.korea.kr/multi/visualNewsView.do?newsId=148865937",
+  "https://www.newsclaim.co.kr/news/articleView.html?idxno=3089645"
+ ],
+ "verified": {
+  "at": "2027-01-02",
+  "official_page_opened": true,
+  "notes": "1/2 13시 KST Chrome: 국민건강보험공단 일반건강검진 안내 원문(흉부방사선 50세 이상으로 이미 2027 기준 반영)에서 전년도 미수검자 추가등록·검진기간 확인. 전화 신청은 정책브리핑 카드뉴스(2019)와 뉴스클레임(2027 기준 공단 안내)이 일치. 추가 등록자 비용은 달라질 수 있어 무료라고 쓰지 않음. 암검진 추가 등록은 절차가 달라 다루지 않음."
+ },
+ "tags": [
+  "건강검진",
+  "국가건강검진",
+  "짝수년생",
+  "건강검진추가등록",
+  "국민건강보험공단",
+  "부모님"
+ ],
+ "hashtags": [
+  "#건강검진",
+  "#국가건강검진",
+  "#짝수년생",
+  "#부모님",
+  "#지원금",
+  "#정부지원금"
+ ],
+ "review": {
+  "at": "2027-01-02",
+  "checker": "1 agent (fact+viewer)",
+  "result": "must-fix 2 (평일 전화, 일반건강검진 표시) + nice-to-have fixed; hook 4 / clarity 4 / action 4"
+ },
+ "title_candidates": [
+  {
+   "pattern": "loss",
+   "title": "짝수년생 작년 건강검진 놓쳤다면, 올해 추가 신청하세요"
+  },
+  {
+   "pattern": "surprise",
+   "title": "작년에 놓친 건강검진, 신청하면 올해 받을 수 있어요"
+  },
+  {
+   "pattern": "question",
+   "title": "작년 건강검진 놓친 부모님, 내년까지 기다려야 할까요?"
+  },
+  {
+   "pattern": "countdown",
+   "title": "작년 놓친 건강검진, 신청하면 올해 12월 31일까지"
+  },
+  {
+   "pattern": "check",
+   "title": "짝수년생 부모님, 작년 건강검진 받으셨는지 확인하세요"
+  },
+  {
+   "pattern": "warning",
+   "title": "작년 건강검진 놓친 부모님, 내년까지 기다리지 마세요"
+  }
+ ],
+ "title": "작년 건강검진 놓친 부모님, 내년까지 기다려야 할까요?",
+ "title_pattern": "question",
+ "hook_line": "내년까지 기다려요?",
+ "pill": "국민건강보험공단 · 일반건강검진",
+ "thumb_sub": "공단에 신청하면 추가 등록",
+ "world_card": {
+  "world": "chat",
+  "tone": "light",
+  "band": "#1e3a5f",
+  "accent": "#ffe14d",
+  "title": [
+   "작년 건강검진 놓쳤다면",
+   "내년까지 기다릴까?"
+  ],
+  "contact": "아버지",
+  "status": "예시 대화",
+  "avatar": "👴🏻",
+  "foot": "출처: 국민건강보험공단",
+  "beats": [
+   {
+    "v": "msg",
+    "who": "them",
+    "text": "작년 건강검진을 깜빡했다. 이제 내년까지 기다려야 하냐?",
+    "say": "작년 건강검진을 깜빡했다. 이제 내년까지 기다려야 하냐?",
+    "hold": 0.2,
+    "lead": 0.1,
+    "voice": "elder"
+   },
+   {
+    "v": "msg",
+    "who": "me",
+    "text": "아니에요, 아버지. 신청하면 올해 받을 수 있어요.",
+    "say": "아니에요, 아버지. 신청하면 올해 받을 수 있어요.",
+    "hold": 0.2,
+    "lead": 0.1,
+    "voice": "daughter"
+   },
+   {
+    "v": "card",
+    "big": "올해도 돼요",
+    "small": "공단에 신청하면 추가 등록",
+    "say": "작년 대상인데 못 받은 분은, 공단에 신청하면 추가로 등록해 줘요.",
+    "hold": 0.3,
+    "lead": 0.1,
+    "tiny": "일반건강검진 · 작년 대상이었는데 못 받은 분",
+    "voice": "daughter"
+   },
+   {
+    "v": "msg",
+    "who": "them",
+    "text": "난 짝수 해에 태어났는데? 올해는 홀수년생 차례잖냐.",
+    "say": "난 짝수 해에 태어났는데? 올해는 홀수년생 차례잖냐.",
+    "hold": 0.2,
+    "lead": 0.1,
+    "voice": "elder"
+   },
+   {
+    "v": "msg",
+    "who": "me",
+    "text": "그래서 꼭 신청하셔야 돼요.",
+    "say": "그래서 꼭 신청하셔야 돼요.",
+    "hold": 0.2,
+    "lead": 0.1,
+    "voice": "daughter"
+   },
+   {
+    "v": "msg",
+    "who": "them",
+    "text": "어디다 하면 되냐?",
+    "say": "어디다 하면 되냐?",
+    "hold": 0.2,
+    "lead": 0.1,
+    "voice": "elder"
+   },
+   {
+    "v": "card",
+    "big": "1577-1000",
+    "small": "공단 전화 · 평일 9시~6시",
+    "say": "건강보험공단에 전화하시면 돼요. 비용도 같이 물어보시고요.",
+    "hold": 0.3,
+    "lead": 0.1,
+    "tiny": "추가 등록하면 비용이 달라질 수 있어요",
+    "voice": "daughter"
+   },
+   {
+    "v": "card",
+    "big": "12월 31일",
+    "small": "올해 안에 검진까지",
+    "say": "검진은 올해 십이월 말까지예요.",
+    "hold": 0.3,
+    "lead": 0.1,
+    "voice": "daughter"
+   },
+   {
+    "v": "msg",
+    "who": "them",
+    "text": "그래, 평일에 바로 전화하마. 고맙다.",
+    "say": "그래, 평일에 바로 전화하마. 고맙다.",
+    "hold": 1.2,
+    "lead": 0.1,
+    "voice": "elder"
+   }
+  ]
+ }
+}
